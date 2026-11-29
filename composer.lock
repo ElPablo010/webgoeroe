@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "adc9e98d41dcd23a4f73e28314108182",
+    "content-hash": "ffa3552c92b8f7a66203a084ea4c483c",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -10040,22 +10040,22 @@
         },
         {
             "name": "webgoeroe/ai-builder",
-            "version": "v0.2.1",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/ai-builder.git",
-                "reference": "8e971a41f846a0c20e89e3b75f69a0ca6e713e84"
+                "reference": "1e135fe5ebb887c663ac96f4ca4731f8c9e46b37"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/ai-builder/zipball/8e971a41f846a0c20e89e3b75f69a0ca6e713e84",
-                "reference": "8e971a41f846a0c20e89e3b75f69a0ca6e713e84",
+                "url": "https://api.github.com/repos/ElPablo010/ai-builder/zipball/1e135fe5ebb887c663ac96f4ca4731f8c9e46b37",
+                "reference": "1e135fe5ebb887c663ac96f4ca4731f8c9e46b37",
                 "shasum": ""
             },
             "require": {
                 "laravel/framework": "^13.0",
                 "php": "^8.3",
-                "webgoeroe/core": ">=0.15.2 <1.0"
+                "webgoeroe/core": ">=0.60.0 <1.0"
             },
             "type": "library",
             "extra": {
@@ -10075,10 +10075,10 @@
             ],
             "description": "AI-paginabouwer van De WebGoeroe: pagina's schrijven, afwerken en aanpassen met de blokken van de site-basis (webgoeroe/core), met controleronde, versies en kostenlogging.",
             "support": {
-                "source": "https://github.com/ElPablo010/ai-builder/tree/v0.2.1",
+                "source": "https://github.com/ElPablo010/ai-builder/tree/v0.3.0",
                 "issues": "https://github.com/ElPablo010/ai-builder/issues"
             },
-            "time": "2026-11-16T23:13:32+00:00"
+            "time": "2026-11-28T20:08:37+00:00"
         },
         {
             "name": "webgoeroe/blog",
@@ -10211,16 +10211,16 @@
         },
         {
             "name": "webgoeroe/core",
-            "version": "v0.59.3",
+            "version": "v0.60.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/core.git",
-                "reference": "5d32f34057ed948d3995db34ae17e8b329481020"
+                "reference": "165aa4e9f9cf0e2c99df28a070ce0affad38b47d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/core/zipball/5d32f34057ed948d3995db34ae17e8b329481020",
-                "reference": "5d32f34057ed948d3995db34ae17e8b329481020",
+                "url": "https://api.github.com/repos/ElPablo010/core/zipball/165aa4e9f9cf0e2c99df28a070ce0affad38b47d",
+                "reference": "165aa4e9f9cf0e2c99df28a070ce0affad38b47d",
                 "shasum": ""
             },
             "require": {
@@ -10251,10 +10251,10 @@
             ],
             "description": "Site-basis van De WebGoeroe: page-builder met blokken, media, menu's, redirects, header/footer, SEO (sitemap, robots, llms.txt, JSON-LD) en formulieren voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/core/tree/v0.59.3",
+                "source": "https://github.com/ElPablo010/core/tree/v0.60.0",
                 "issues": "https://github.com/ElPablo010/core/issues"
             },
-            "time": "2026-11-28T14:41:09+00:00"
+            "time": "2026-11-28T20:07:33+00:00"
         },
         {
             "name": "webgoeroe/reviews",

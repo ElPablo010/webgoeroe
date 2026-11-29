@@ -19,11 +19,11 @@
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.3",
         "mallardduck/blade-lucide-icons": "^1.26",
-        "webgoeroe/ai-builder": "^0.2",
+        "webgoeroe/ai-builder": "^0.3",
         "webgoeroe/blog": "^0.2",
         "webgoeroe/cases": "^0.2",
         "webgoeroe/chat": "^0.2",
-        "webgoeroe/core": "^0.59.3",
+        "webgoeroe/core": "^0.60.0",
         "webgoeroe/reviews": "^0.3",
         "webgoeroe/seo-growth": "^0.14.2"
     },
