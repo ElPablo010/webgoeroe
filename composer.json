@@ -23,7 +23,7 @@
         "webgoeroe/blog": "^0.2",
         "webgoeroe/cases": "^0.2",
         "webgoeroe/chat": "^0.2",
-        "webgoeroe/core": "^0.60.0",
+        "webgoeroe/core": "^0.61",
         "webgoeroe/reviews": "^0.3",
         "webgoeroe/seo-growth": "^0.14.2"
     },
