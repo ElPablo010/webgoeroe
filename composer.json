@@ -23,9 +23,9 @@
         "webgoeroe/blog": "^0.2",
         "webgoeroe/cases": "^0.2",
         "webgoeroe/chat": "^0.2",
-        "webgoeroe/core": "^0.63",
-        "webgoeroe/reviews": "^0.3",
-        "webgoeroe/seo-growth": "^0.15.0"
+        "webgoeroe/core": "^0.64",
+        "webgoeroe/reviews": "^0.4",
+        "webgoeroe/seo-growth": "^0.16.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

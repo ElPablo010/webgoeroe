@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "31a8a4647c01f7363edae3b85697bb97",
+    "content-hash": "c2d11dfb7ae57183c1b5b41d2381d2ae",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -10212,16 +10212,16 @@
         },
         {
             "name": "webgoeroe/core",
-            "version": "v0.63.1",
+            "version": "v0.64.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/core.git",
-                "reference": "0ad9189e9863cf329935c161b3cd29406e1ecff6"
+                "reference": "ff087ed1a2d2b4ff22f7b33415c9b47b6ec3525d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/core/zipball/0ad9189e9863cf329935c161b3cd29406e1ecff6",
-                "reference": "0ad9189e9863cf329935c161b3cd29406e1ecff6",
+                "url": "https://api.github.com/repos/ElPablo010/core/zipball/ff087ed1a2d2b4ff22f7b33415c9b47b6ec3525d",
+                "reference": "ff087ed1a2d2b4ff22f7b33415c9b47b6ec3525d",
                 "shasum": ""
             },
             "require": {
@@ -10252,30 +10252,30 @@
             ],
             "description": "Site-basis van De WebGoeroe: page-builder met blokken, media, menu's, redirects, header/footer, SEO (sitemap, robots, llms.txt, JSON-LD) en formulieren voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/core/tree/v0.63.1",
+                "source": "https://github.com/ElPablo010/core/tree/v0.64.0",
                 "issues": "https://github.com/ElPablo010/core/issues"
             },
-            "time": "2026-11-30T09:08:52+00:00"
+            "time": "2026-11-30T15:49:28+00:00"
         },
         {
             "name": "webgoeroe/reviews",
-            "version": "v0.3.1",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/reviews.git",
-                "reference": "98537c268162c54071ce29e8f195f5690d80bdbe"
+                "reference": "9d6df2f09835cc5233534862b38cbbadb98ff49d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/reviews/zipball/98537c268162c54071ce29e8f195f5690d80bdbe",
-                "reference": "98537c268162c54071ce29e8f195f5690d80bdbe",
+                "url": "https://api.github.com/repos/ElPablo010/reviews/zipball/9d6df2f09835cc5233534862b38cbbadb98ff49d",
+                "reference": "9d6df2f09835cc5233534862b38cbbadb98ff49d",
                 "shasum": ""
             },
             "require": {
                 "filament/filament": "^5.0",
                 "laravel/framework": "^13.0",
                 "php": "^8.3",
-                "webgoeroe/core": ">=0.11.1 <1.0"
+                "webgoeroe/core": ">=0.64.0 <1.0"
             },
             "type": "library",
             "extra": {
@@ -10295,29 +10295,30 @@
             ],
             "description": "Reviews-module van De WebGoeroe: Google-reviews vragen aan contacten met persoonlijke link, klikregistratie, herinneringen en afmelden, voor Laravel + Filament-sites op webgoeroe/core.",
             "support": {
-                "source": "https://github.com/ElPablo010/reviews/tree/v0.3.1",
+                "source": "https://github.com/ElPablo010/reviews/tree/v0.4.0",
                 "issues": "https://github.com/ElPablo010/reviews/issues"
             },
-            "time": "2026-11-28T08:08:34+00:00"
+            "time": "2026-11-30T15:49:31+00:00"
         },
         {
             "name": "webgoeroe/seo-growth",
-            "version": "v0.14.2",
+            "version": "v0.16.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/seo-growth.git",
-                "reference": "7ea15dcbfa3ddf5f2cada89d04f30ce837952e8a"
+                "reference": "4d5899644fea4fe768f9391c6c5f64b16f8109a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/seo-growth/zipball/7ea15dcbfa3ddf5f2cada89d04f30ce837952e8a",
-                "reference": "7ea15dcbfa3ddf5f2cada89d04f30ce837952e8a",
+                "url": "https://api.github.com/repos/ElPablo010/seo-growth/zipball/4d5899644fea4fe768f9391c6c5f64b16f8109a6",
+                "reference": "4d5899644fea4fe768f9391c6c5f64b16f8109a6",
                 "shasum": ""
             },
             "require": {
                 "filament/filament": "^5.0",
                 "laravel/framework": "^13.0",
-                "php": "^8.3"
+                "php": "^8.3",
+                "webgoeroe/core": ">=0.64.0 <1.0"
             },
             "type": "library",
             "extra": {
@@ -10337,10 +10338,10 @@
             ],
             "description": "Groei-module van De WebGoeroe: Search Console, Google Analytics 4, leads-attributie, DataForSEO, AI-briefing en goedkeuringsdashboard voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/seo-growth/tree/v0.14.2",
+                "source": "https://github.com/ElPablo010/seo-growth/tree/v0.16.0",
                 "issues": "https://github.com/ElPablo010/seo-growth/issues"
             },
-            "time": "2026-11-28T14:39:26+00:00"
+            "time": "2026-11-30T15:49:38+00:00"
         }
     ],
     "packages-dev": [
