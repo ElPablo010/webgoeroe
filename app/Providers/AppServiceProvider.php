@@ -23,7 +23,6 @@ use App\Mcp\Tools\UploadMediaFile;
 use App\Models\Page;
 use App\Support\AdAttribution;
 use App\Support\AiCoaching;
-use App\Support\LandingPages;
 use App\Support\LeadCheck;
 use App\Support\LeadCheckExtensions;
 use Filament\Forms\Components\Repeater;
@@ -33,8 +32,6 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -94,8 +91,6 @@ class AppServiceProvider extends ServiceProvider
         Core::seo()->pageGraph(fn (array $nodes, $page): array => AiCoaching::graph($nodes, $page));
         // Startformulier van de landingspagina "Speed to lead elektriciens".
         Core::formTypes()->register('speed_to_lead_start', 'Speed to lead: starten', 'forms.speed-to-lead-start-form', [], 'Speed to lead: starten');
-        $this->registerGeneralSettings();
-        $this->registerPageTable();
     }
 
     /**
@@ -379,56 +374,6 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Instellingen → Algemeen. De CTA-banner onder blog en cases staat sinds
-     * november 2026 in Instellingen → Blog en → Cases (modules).
-     */
-    protected function registerGeneralSettings(): void
-    {
-        Core::generalSettings()->section(
-            fn () => Section::make('Landingspagina\'s')
-                ->description('Pagina\'s voor advertenties: zonder menu en footer, zodat de bezoeker op de pagina blijft. Onderaan blijven enkel de juridische links staan.')
-                ->schema([
-                    Select::make(LandingPages::KEY)
-                        ->label('Pagina\'s zonder menu en footer')
-                        ->multiple()
-                        ->options(fn (): array => Page::query()->orderBy('title')->pluck('title', 'id')->all())
-                        ->searchable(),
-                ]),
-            keys: [LandingPages::KEY],
-            fill: fn (): array => [LandingPages::KEY => LandingPages::ids()],
-        );
-    }
-
-    /**
-     * Paginatabel: vinkje "Landingspagina" naast "Gepubliceerd", en een filter
-     * op type (gewone pagina of landingspagina). Welke pagina's landingspagina's
-     * zijn, staat in Instellingen → Algemeen (LandingPages).
-     */
-    protected function registerPageTable(): void
-    {
-        Core::pageTable()
-            ->columns(fn (): array => [
-                IconColumn::make('landing_page')
-                    ->label('Landingspagina')
-                    ->state(fn (Page $record): bool => LandingPages::contains($record))
-                    ->boolean(),
-            ])
-            ->filters(fn (): array => [
-                SelectFilter::make('type')
-                    ->label('Type')
-                    ->options([
-                        'page' => 'Gewone pagina',
-                        'landing' => 'Landingspagina',
-                    ])
-                    ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
-                        'page' => $query->whereKeyNot(LandingPages::ids()),
-                        'landing' => $query->whereKey(LandingPages::ids()),
-                        default => $query,
-                    }),
-            ]);
-    }
-
-    /**
      * Landingspagina's hebben één doel: de chatwidget (webgoeroe/chat) hoort er
      * niet op, de gewone pagina's houden hem.
      */
@@ -439,10 +384,9 @@ class AppServiceProvider extends ServiceProvider
         }
 
         WidgetVisibility::hideWhen(function (Request $request): bool {
-            $ids = LandingPages::ids();
-
-            return $ids !== [] && Page::query()
-                ->whereIn('id', $ids)
+            // Landingspagina = het vinkje `is_landing` van de core (Page::isLanding()).
+            return Page::query()
+                ->where('is_landing', true)
                 ->where('slug', trim($request->path(), '/'))
                 ->exists();
         });

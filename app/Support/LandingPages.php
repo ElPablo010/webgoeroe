@@ -3,14 +3,15 @@
 namespace App\Support;
 
 use App\Models\Setting;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
- * Landingspagina's: pagina's voor advertentieverkeer zonder menu en footer,
- * zodat de bezoeker niet wegklikt en op de pagina blijft tot hij converteert.
- *
- * Welke pagina's dat zijn, kies je op Instellingen → Algemeen (pagina-ID's
- * onder de setting-sleutel 'landing_pages'). De layout toont dan geen header en
- * enkel een minimale footer met de verplichte juridische links.
+ * Verouderd: landingspagina's zijn sinds core 0.63 het vinkje `pages.is_landing`
+ * (Page::isLanding(); Pagina's in de admin). Deze klasse bestaat enkel nog voor de
+ * oude migraties die een pagina in de lijst `landing_pages` zetten; de migratie
+ * `move_landing_pages_to_core` zet die lijst om naar het vinkje. Gebruik in nieuwe
+ * code `$page->is_landing`.
  */
 class LandingPages
 {
@@ -26,13 +27,14 @@ class LandingPages
         return array_values(array_map('intval', is_array($stored) ? $stored : []));
     }
 
-    public static function contains(mixed $page): bool
-    {
-        return $page !== null && in_array((int) $page->getKey(), self::ids(), true);
-    }
-
     public static function add(int $pageId): void
     {
         Setting::set(self::KEY, array_values(array_unique([...self::ids(), $pageId])));
+
+        // Bestaat het vinkje van de core al (nieuwe installatie waar de oude migratie later loopt, of
+        // een test die zo'n migratie los uitvoert), zet het dan meteen.
+        if (Schema::hasColumn('pages', 'is_landing')) {
+            DB::table('pages')->where('id', $pageId)->update(['is_landing' => true]);
+        }
     }
 }

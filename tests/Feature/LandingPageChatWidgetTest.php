@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Page;
-use App\Support\LandingPages;
 use Webgoeroe\Chat\Support\ChatSettings;
 
 /**
@@ -12,7 +11,7 @@ it('hides the chat widget on landing pages but keeps it on normal pages', functi
     ChatSettings::save(['general' => ['enabled' => true]]);
     Page::create(['title' => 'Over ons', 'slug' => 'over-ons', 'published' => true]);
     $actie = Page::create(['title' => 'Website die verkoopt', 'slug' => 'actie', 'published' => true]);
-    LandingPages::add($actie->id);
+    $actie->update(['is_landing' => true]);
 
     $this->get('/over-ons')->assertOk()->assertSee('id="wg-chat"', false);
     $this->get('/actie')->assertOk()->assertDontSee('id="wg-chat"', false);

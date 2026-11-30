@@ -18,8 +18,8 @@
     // in één @graph.
     $graph = array_merge(\Webgoeroe\Core\Support\Seo::globalGraph(), $schema ?? []);
 
-    // Landingspagina (Instellingen → Algemeen): geen menu en footer, de bezoeker blijft op de pagina.
-    $isLanding = \App\Support\LandingPages::contains($page);
+    // Landingspagina (vinkje bij de pagina, core 0.63): geen menu en footer, de bezoeker blijft op de pagina.
+    $isLanding = $page !== null && method_exists($page, 'isLanding') && $page->isLanding();
 @endphp
 
 <!DOCTYPE html>

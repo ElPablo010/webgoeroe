@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Page;
-use App\Support\LandingPages;
 use Webgoeroe\Core\Core;
 use Webgoeroe\Core\Integrations\GoHighLevel\SubmissionSync;
 use App\Support\LeadCheck;
@@ -19,7 +18,7 @@ it('maakt de lekkencheck-pagina als landingspagina met 7 vragen', function () {
     $page = Page::query()->where('slug', 'lekkencheck-elektriciens')->sole();
     $section = $page->sections->firstWhere('section_type', 'lead_check');
 
-    expect(LandingPages::contains($page))->toBeTrue()
+    expect($page->isLanding())->toBeTrue()
         ->and($page->meta_robots)->toBe('noindex, nofollow')
         ->and(LeadCheck::questions($section->content))->toHaveCount(7)
         ->and(SubmissionSync::settingsFor('lead_check')['enabled'])->toBeTrue();
