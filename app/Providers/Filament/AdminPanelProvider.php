@@ -23,8 +23,6 @@ use Webgoeroe\Cases\CasesPlugin;
 use Webgoeroe\Core\CorePlugin;
 use Webgoeroe\Core\Filament\NavigationOrder;
 use Webgoeroe\Core\Support\SiteHeader;
-use Webgoeroe\Reviews\ReviewsPlugin;
-use Webgoeroe\SeoGrowth\SeoGrowthPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -59,11 +57,8 @@ class AdminPanelProvider extends PanelProvider
             // Console, Analytics, leads, SEO-advies en acties).
             ->plugins([
                 CorePlugin::make(),
-                SeoGrowthPlugin::make(),
-                ReviewsPlugin::make(),
                 BlogPlugin::make(),
                 CasesPlugin::make(),
-                \Webgoeroe\Chat\ChatPlugin::make(),
             ])
             ->middleware([
                 EncryptCookies::class,

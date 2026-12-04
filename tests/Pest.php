@@ -24,6 +24,7 @@ pest()->extend(TestCase::class)
             'it zet het contactformulier om' => 'Deze site registreert eigen vaste formuliertypes (groep "Vaste formulieren").',
             'it toont het focuspunt in de hero en een galerij met links' => 'Deze site heeft een eigen hero-view zonder het focuspunt-attribuut van de core (core 0.34).',
             'it toont de menu items van het hoofdmenu op de 404 pagina' => 'Deze site is eentalig: er is geen kolom label_en op menu_items (config/core.php: enkel nl).',
+            'it toont uit geen meetcode op de site' => 'De eigen Meta-pixel-attributie van deze site (tracking-attribution, data-analytics) staat los van Zichtbaarheid.',
         ];
         foreach ($skip as $needle => $reason) {
             if (str_contains(str_replace('_', ' ', $this->name()), $needle)) {
@@ -33,7 +34,16 @@ pest()->extend(TestCase::class)
     })
     // De standaardtests van de site-basis en de Groei-module draaien vanuit
     // de packages mee.
-    ->in('Feature', '../vendor/webgoeroe/core/tests/Feature', '../vendor/webgoeroe/seo-growth/tests/Feature', '../vendor/webgoeroe/reviews/tests/Feature', '../vendor/webgoeroe/ai-builder/tests/Feature', '../vendor/webgoeroe/blog/tests/Feature', '../vendor/webgoeroe/cases/tests/Feature', '../vendor/webgoeroe/chat/tests/Feature');
+    ->in('../vendor/webgoeroe/core/tests/Feature', '../vendor/webgoeroe/blog/tests/Feature', '../vendor/webgoeroe/cases/tests/Feature');
+
+// De eigen tests van deze site gaan uit van de modules die de site gebruikt (core 0.67:
+// Zichtbaarheid, Reviews, Chat en AI-paginabouwer staan hier aan, zoals in productie).
+pest()->extend(TestCase::class)
+    ->use(RefreshDatabase::class)
+    ->beforeEach(function () {
+        config(['core.modules.visibility' => true, 'core.modules.reviews' => true, 'core.modules.chat' => true, 'core.modules.ai_builder' => true]);
+    })
+    ->in('Feature');
 
 /*
 |--------------------------------------------------------------------------

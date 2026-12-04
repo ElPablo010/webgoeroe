@@ -19,13 +19,9 @@
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.3",
         "mallardduck/blade-lucide-icons": "^1.26",
-        "webgoeroe/ai-builder": "^0.3",
         "webgoeroe/blog": "^0.2",
         "webgoeroe/cases": "^0.2",
-        "webgoeroe/chat": "^0.2",
-        "webgoeroe/core": "^0.64",
-        "webgoeroe/reviews": "^0.4",
-        "webgoeroe/seo-growth": "^0.16.0"
+        "webgoeroe/core": "^0.67"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -108,29 +104,9 @@
     "prefer-stable": true,
     "repositories": [
         {
-            "name": "chat",
-            "type": "vcs",
-            "url": "https://github.com/ElPablo010/chat.git"
-        },
-        {
-            "name": "ai-builder",
-            "type": "vcs",
-            "url": "https://github.com/ElPablo010/ai-builder.git"
-        },
-        {
-            "name": "reviews",
-            "type": "vcs",
-            "url": "https://github.com/ElPablo010/reviews.git"
-        },
-        {
             "name": "core",
             "type": "vcs",
             "url": "https://github.com/ElPablo010/core.git"
-        },
-        {
-            "name": "seo-growth",
-            "type": "vcs",
-            "url": "https://github.com/ElPablo010/seo-growth.git"
         },
         {
             "name": "blog",
