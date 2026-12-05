@@ -10127,16 +10127,16 @@
         },
         {
             "name": "webgoeroe/core",
-            "version": "v0.68.4",
+            "version": "v0.68.6",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/core.git",
-                "reference": "88136ec4a3fce7da23508b0069b1b7535f3fb31b"
+                "reference": "cdacf08a78fc9c5779bb51c8317d6a67a58d9a72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/core/zipball/88136ec4a3fce7da23508b0069b1b7535f3fb31b",
-                "reference": "88136ec4a3fce7da23508b0069b1b7535f3fb31b",
+                "url": "https://api.github.com/repos/ElPablo010/core/zipball/cdacf08a78fc9c5779bb51c8317d6a67a58d9a72",
+                "reference": "cdacf08a78fc9c5779bb51c8317d6a67a58d9a72",
                 "shasum": ""
             },
             "require": {
@@ -10173,10 +10173,10 @@
             ],
             "description": "Site-basis van De WebGoeroe: page-builder met blokken, media, menu's, redirects, header/footer, SEO (sitemap, robots, llms.txt, JSON-LD) en formulieren voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/core/tree/v0.68.4",
+                "source": "https://github.com/ElPablo010/core/tree/v0.68.6",
                 "issues": "https://github.com/ElPablo010/core/issues"
             },
-            "time": "2026-12-05T07:13:32+00:00"
+            "time": "2026-12-05T12:23:25+00:00"
         }
     ],
     "packages-dev": [
