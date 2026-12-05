@@ -2,7 +2,6 @@
 
 @php
     $bg       = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($content['background'] ?? null);
-    $isDark   = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::isDark($content['background'] ?? null);
     $isFirst  = $content['is_first'] ?? false;
     $isHero   = ($content['layout'] ?? 'section') === 'hero';
     $benefits = $content['benefits'] ?? [];
@@ -11,7 +10,7 @@
     $url      = trim($content['url'] ?? '');
     $privacy  = trim((string) ($content['privacy_note'] ?? ''));
     // Vinkjes (✓) in de intro in de accentkleur: een vinkje = voordeel, zoals op de rest van de site.
-    $intro    = str_replace('✓', '<span class="'.($isDark ? 'text-cyan-400' : 'text-cyan-600').'">✓</span>', (string) ($content['intro'] ?? ''));
+    $intro    = str_replace('✓', '<span class="text-accent-600">✓</span>', (string) ($content['intro'] ?? ''));
 
     // Hero: de linkerkolom vertelt al wat de afspraak is — de widget toont
     // enkel de kalender. Voeg de embed-parameters zelf toe zodat een kale
@@ -47,41 +46,41 @@
                 primaire conversie.
      - section: gecentreerde kop met de kalender eronder. --}}
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="{{ $isHero ? 'mx-auto max-w-6xl px-6 py-14 md:py-20' : 'mx-auto max-w-5xl px-6 py-20 md:py-28' }}">
+    <div class="{{ $isHero ? 'mx-auto max-w-6xl px-6 py-14 md:py-20' : 'mx-auto max-w-5xl px-6 py-20 md:py-24' }}">
 
         @if ($isHero)
             <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
 
                 <div class="lg:pt-6">
                     @if (! empty($content['badge']))
-                        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-4 py-1.5">
-                            <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">{{ $content['badge'] }}</span>
+                        <div class="mb-6 inline-flex items-center gap-2 rounded-full bg-primary-100 px-4 py-1.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-primary-600"></span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-primary-700">{{ $content['badge'] }}</span>
                         </div>
                     @endif
 
                     @if (! empty($content['heading']))
                         @if ($isFirst)
-                            <h1 class="text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">{{ $content['heading'] }}</h1>
+                            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">{{ $content['heading'] }}</h1>
                         @else
-                            <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">{{ $content['heading'] }}</h2>
+                            <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
                         @endif
                     @endif
 
                     @if (! empty($content['intro']))
-                        <div class="prose prose-invert mt-5 max-w-lg prose-p:text-white/55">{!! $intro !!}</div>
+                        <div class="prose prose-lg mt-5 max-w-lg prose-p:leading-relaxed prose-p:text-slate-600">{!! $intro !!}</div>
                     @endif
 
                     @if (! empty($benefits))
                         <ul class="mt-8 space-y-3.5">
                             @foreach ($benefits as $benefit)
-                                <li class="flex items-center gap-3 text-white/70">
-                                    <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cyan-400/20 bg-cyan-400/[0.08]">
-                                        <svg class="h-3.5 w-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <li class="flex items-center gap-3 text-slate-700">
+                                    <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-100">
+                                        <svg class="h-3.5 w-3.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                         </svg>
                                     </span>
-                                    <span class="text-sm font-medium">{{ $benefit }}</span>
+                                    <span class="text-[15px] font-medium">{{ $benefit }}</span>
                                 </li>
                             @endforeach
                         </ul>
@@ -92,38 +91,36 @@
         @elseif (! empty($content['eyebrow']) || ! empty($content['heading']) || ! empty($content['intro']) || ! empty($content['badge']) || ! empty($benefits))
             <div class="mb-10 text-center">
                 @if (! empty($content['badge']))
-                    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-4 py-1.5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">{{ $content['badge'] }}</span>
+                    <div class="mb-6 inline-flex items-center gap-2 rounded-full bg-primary-100 px-4 py-1.5">
+                        <span class="h-1.5 w-1.5 rounded-full bg-primary-600"></span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-primary-700">{{ $content['badge'] }}</span>
                     </div>
                 @endif
                 @if (! empty($content['eyebrow']))
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-3 py-1">
-                        <span class="text-xs font-semibold tracking-wider text-cyan-400">{{ $content['eyebrow'] }}</span>
-                    </div>
+                    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
                 @endif
                 @if (! empty($content['heading']))
                     @if ($isFirst)
-                        <h1 class="text-4xl font-black tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }} md:text-5xl mb-8">{{ $content['heading'] }}</h1>
+                        <h1 class="mb-8 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">{{ $content['heading'] }}</h1>
                     @else
-                        <h2 class="text-3xl font-black tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }} md:text-4xl">{{ $content['heading'] }}</h2>
+                        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
                     @endif
                 @endif
                 @if (! empty($content['intro']))
-                    <div class="prose mx-auto mt-4 max-w-2xl {{ $isDark ? 'prose-invert prose-p:text-white/50' : '' }}">
+                    <div class="prose prose-lg mx-auto mt-4 max-w-2xl prose-p:leading-relaxed prose-p:text-slate-600">
                         {!! $intro !!}
                     </div>
                 @endif
                 @if (! empty($benefits))
                     <ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
                         @foreach ($benefits as $benefit)
-                            <li class="flex items-center gap-2 {{ $isDark ? 'text-white/70' : 'text-slate-700' }}">
-                                <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cyan-400/20 bg-cyan-400/[0.08]">
-                                    <svg class="h-3.5 w-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <li class="flex items-center gap-2 text-slate-700">
+                                <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-100">
+                                    <svg class="h-3.5 w-3.5 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
                                 </span>
-                                <span class="text-sm font-medium">{{ $benefit }}</span>
+                                <span class="text-[15px] font-medium">{{ $benefit }}</span>
                             </li>
                         @endforeach
                     </ul>
@@ -143,7 +140,7 @@
                             :note="$content['agenda_note'] ?? null"
                             :submit-label="$content['agenda_submit_label'] ?? null" />
                     @elseif (! $url)
-                        <p class="text-center text-sm text-red-500">Geen URL ingesteld.</p>
+                        <p class="text-center text-sm text-rose-600">Geen URL ingesteld.</p>
                     @elseif (\Webgoeroe\Core\Integrations\Scheduling\Tools::isOwn($content))
                         {{-- Eigen kalender op Calendly of Cal.com (core 0.57): vrije momenten en boeken via de API van de tool. --}}
                         <x-core::sections.booking-own :calendar-id="\Webgoeroe\Core\Http\Controllers\BookingController::calendarId($content)" :section-id="$section?->id" :fields="\Webgoeroe\Core\Support\BookingForm::fields($content)" :note="\Webgoeroe\Core\Http\Controllers\BookingController::note($content)" />
@@ -187,14 +184,13 @@
                                 @keydown.escape.window="open && close()"
                                 class="text-center">
                                 <button type="button" @click="show()"
-                                        class="inline-flex cursor-pointer items-center justify-center px-8 py-4 text-base font-semibold transition-all hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 bg-violet-600 text-white hover:bg-violet-500 hover:shadow-lg"
-                                        style="border-radius:100px;">
+                                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300">
                                     {{ $popupLabel }}
                                 </button>
 
                                 <template x-teleport="body">
                                     <div x-show="open" x-cloak x-transition.opacity
-                                         class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-3 sm:p-6"
+                                         class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-3 sm:p-6"
                                          role="dialog" aria-modal="true" aria-label="Kies een moment voor je gesprek"
                                          @click.self="close()">
                                         <div class="relative flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
@@ -240,7 +236,7 @@
                             }"
                             @omzetcheck-unlocked.window="prefill($event.detail)"
                             @message.window="onMessage($event)"
-                            class="relative overflow-hidden rounded-2xl bg-white px-3 sm:px-8" style="min-height:{{ $height }}px; scroll-margin-top:120px;">
+                            class="relative overflow-hidden rounded-2xl bg-white px-3 shadow-sm ring-1 ring-slate-200 sm:px-8" style="min-height:{{ $height }}px; scroll-margin-top:120px;">
                             <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
                                 <svg class="h-6 w-6 animate-spin text-slate-300" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -254,7 +250,7 @@
                         @endif
                     @elseif ($provider === 'calcom' && $calLink)
                         {{-- Cal.com inline embed --}}
-                        <div id="{{ $uid }}" class="w-full overflow-hidden rounded-2xl" style="height:{{ $height }}px;"></div>
+                        <div id="{{ $uid }}" class="w-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200" style="height:{{ $height }}px;"></div>
                         <script type="text/javascript">
                             (function (C, A, L) {
                                 let p = function (a, ar) { a.q.push(ar); };
@@ -280,7 +276,7 @@
                              Preconnect scheelt DNS/TLS-tijd op de trage embed. --}}
                         <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
                         <link rel="preconnect" href="https://calendly.com">
-                        <div class="relative overflow-hidden rounded-2xl bg-white" style="min-height:{{ $height }}px;">
+                        <div class="relative overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200" style="min-height:{{ $height }}px;">
                             <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
                                 <svg class="h-6 w-6 animate-spin text-slate-300" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -298,7 +294,7 @@
                     @endif
 
                     @if (filled($content['after_text'] ?? null))
-                        <div class="mx-auto mt-5 max-w-3xl space-y-2 text-center text-sm {{ $isHero || $isDark ? 'text-white/50' : 'text-slate-500' }}">
+                        <div class="mx-auto mt-5 max-w-3xl space-y-2 text-center text-sm text-slate-500">
                             @foreach (preg_split('/\R{2,}/', trim((string) $content['after_text'])) as $paragraph)
                                 <p>{{ trim($paragraph) }}</p>
                             @endforeach
@@ -306,7 +302,7 @@
                     @endif
 
                     @if ($privacy !== '' && $provider !== 'agenda')
-                        <p class="mt-4 text-center text-xs {{ $isHero || $isDark ? 'text-white/40' : 'text-slate-500' }}">{{ $privacy }}</p>
+                        <p class="mt-4 text-center text-sm text-slate-500">{{ $privacy }}</p>
                     @endif
 
         @if ($isHero)

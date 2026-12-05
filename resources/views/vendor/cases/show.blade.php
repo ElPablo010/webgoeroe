@@ -17,7 +17,7 @@
     @auth
         <a
             href="{{ route('filament.admin.resources.cases.edit', ['record' => $case, 'tab' => 'sections']) }}"
-            class="fixed right-4 top-20 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg transition hover:bg-violet-700"
+            class="fixed right-4 top-20 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg transition hover:bg-primary-700"
             title="Bewerk deze case study"
             aria-label="Bewerk case study"
         >
@@ -26,20 +26,13 @@
     @endauth
 
     {{-- ── HERO ──────────────────────────────────────────────────── --}}
-    <section class="relative overflow-hidden bg-[#050507] pt-10 md:pt-16 lg:pt-20">
-        <div
-            class="absolute inset-0"
-            style="background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 60px 60px;"
-        ></div>
-        <div class="pointer-events-none absolute -right-48 -top-48 h-[600px] w-[600px] animate-glow-drift rounded-full bg-cyan-400/[0.08] blur-[120px]"></div>
-        <div class="pointer-events-none absolute -bottom-32 -left-48 h-[500px] w-[500px] animate-glow-drift-alt rounded-full bg-primary-600/[0.10] blur-[120px]"></div>
-
-        <div class="relative mx-auto max-w-4xl px-6 pb-16 pt-8">
+    <section class="bg-white pt-10 md:pt-14">
+        <div class="mx-auto max-w-4xl px-6 pb-12 pt-4">
 
             {{-- Terug-link --}}
             <a
                 href="{{ route('case-studies.index') }}"
-                class="mb-8 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-white/40 transition-colors hover:text-white/70"
+                class="mb-8 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary-700 transition-colors hover:text-primary-900"
             >
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
@@ -51,7 +44,7 @@
             @if (! empty($case->tags))
                 <div class="mb-5 flex flex-wrap gap-2">
                     @foreach ($case->tags as $tag)
-                        <span class="rounded-full border border-white/[0.12] bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/70">
+                        <span class="rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
                             {{ $tag }}
                         </span>
                     @endforeach
@@ -59,30 +52,30 @@
             @endif
 
             {{-- Titel --}}
-            <h1 class="text-4xl font-black leading-[1.08] tracking-[-0.02em] text-white md:text-5xl lg:text-6xl">
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
                 {{ $case->title }}
             </h1>
 
             {{-- Excerpt --}}
             @if ($case->excerpt)
-                <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/50">
+                <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
                     {{ $case->excerpt }}
                 </p>
             @endif
 
             {{-- Meta-balk --}}
             @if ($case->client || $case->industry)
-                <div class="mt-8 flex flex-wrap gap-6 border-t border-white/[0.08] pt-6 text-sm text-white/40">
+                <div class="mt-8 flex flex-wrap gap-6 border-t border-slate-200 pt-6 text-sm text-slate-500">
                     @if ($case->client)
                         <div>
-                            <span class="block text-xs font-semibold uppercase tracking-wider text-white/25">Klant</span>
-                            <span class="mt-0.5 block font-medium text-white/60">{{ $case->client }}</span>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-primary-600">Klant</span>
+                            <span class="mt-0.5 block font-semibold text-slate-900">{{ $case->client }}</span>
                         </div>
                     @endif
                     @if ($case->industry)
                         <div>
-                            <span class="block text-xs font-semibold uppercase tracking-wider text-white/25">Sector</span>
-                            <span class="mt-0.5 block font-medium text-white/60">{{ $case->industry }}</span>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-primary-600">Sector</span>
+                            <span class="mt-0.5 block font-semibold text-slate-900">{{ $case->industry }}</span>
                         </div>
                     @endif
                 </div>
@@ -91,8 +84,8 @@
 
         {{-- Cover-afbeelding --}}
         @if ($case->cover_url)
-            <div class="relative mx-auto max-w-5xl px-6 pb-0">
-                <div class="overflow-hidden rounded-t-2xl border border-b-0 border-white/[0.08]">
+            <div class="mx-auto max-w-5xl px-6 pb-0">
+                <div class="overflow-hidden rounded-3xl bg-slate-100 shadow-sm ring-1 ring-slate-200">
                     <picture>
                         <source srcset="{{ $case->cover_url }}" type="image/webp">
                         <img
@@ -109,11 +102,11 @@
 
     {{-- ── UITDAGING ─────────────────────────────────────────────── --}}
     @if (! empty($c['challenge']['body']))
-        <section class="bg-[#050507] py-20 md:py-28">
+        <section class="bg-white py-20 md:py-24">
             <div data-reveal class="mx-auto max-w-3xl px-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-400">De uitdaging</p>
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">Waar stonden we?</h2>
-                <div class="prose prose-invert mt-6 max-w-none prose-p:text-white/60 prose-p:leading-relaxed">
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">De uitdaging</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Waar stonden we?</h2>
+                <div class="prose prose-lg mt-6 max-w-none prose-p:leading-relaxed prose-p:text-slate-600">
                     {!! nl2br(e($c['challenge']['body'])) !!}
                 </div>
             </div>
@@ -122,18 +115,18 @@
 
     {{-- ── PROJECTDOELEN ──────────────────────────────────────────── --}}
     @if (! empty($c['goals']))
-        <section class="bg-[#0c0c10] py-20 md:py-28">
+        <section class="bg-slate-100 py-20 md:py-24">
             <div class="mx-auto max-w-3xl px-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-400">Projectdoelen</p>
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">Wat wilden we bereiken?</h2>
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">Projectdoelen</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Wat wilden we bereiken?</h2>
                 <ol class="mt-8 space-y-4">
                     @foreach ($c['goals'] as $i => $goal)
                         @if (! empty($goal['text']))
                             <li data-reveal style="animation-delay: {{ min($i, 5) * 70 }}ms" class="flex items-start gap-4">
-                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-600/20 text-sm font-bold text-primary-400 ring-1 ring-primary-500/30">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-black text-white">
                                     {{ $i + 1 }}
                                 </span>
-                                <span class="pt-1 text-base leading-relaxed text-white/70">{{ $goal['text'] }}</span>
+                                <span class="pt-1.5 text-base leading-relaxed text-slate-700">{{ $goal['text'] }}</span>
                             </li>
                         @endif
                     @endforeach
@@ -144,21 +137,21 @@
 
     {{-- ── AANPAK ─────────────────────────────────────────────────── --}}
     @if (! empty($c['approach']['steps']))
-        <section class="bg-[#050507] py-20 md:py-28">
+        <section class="bg-white py-20 md:py-24">
             <div class="mx-auto max-w-3xl px-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-400">Onze aanpak</p>
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">Hoe hebben we dit aangepakt?</h2>
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">Onze aanpak</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Hoe hebben we dit aangepakt?</h2>
                 <div class="mt-10 space-y-10">
                     @foreach ($c['approach']['steps'] as $index => $step)
                         @if (! empty($step['title']))
                             <div data-reveal style="animation-delay: {{ min($index, 5) * 90 }}ms" class="relative pl-8">
-                                <div class="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-primary-500 ring-4 ring-primary-500/20"></div>
+                                <div class="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-primary-600 ring-4 ring-primary-100"></div>
                                 @if (! $loop->last)
-                                    <div class="absolute left-[5px] top-5 h-full w-px bg-white/[0.06]"></div>
+                                    <div class="absolute left-[5px] top-5 h-full w-px bg-slate-200"></div>
                                 @endif
-                                <h3 class="text-lg font-bold text-white">{{ $step['title'] }}</h3>
+                                <h3 class="text-lg font-bold text-slate-900">{{ $step['title'] }}</h3>
                                 @if (! empty($step['body']))
-                                    <p class="mt-2 leading-relaxed text-white/55">{{ $step['body'] }}</p>
+                                    <p class="mt-2 leading-relaxed text-slate-600">{{ $step['body'] }}</p>
                                 @endif
                             </div>
                         @endif
@@ -170,16 +163,16 @@
 
     {{-- ── OPLOSSING ──────────────────────────────────────────────── --}}
     @if (! empty($c['solution']['body']))
-        <section class="bg-[#0c0c10] py-20 md:py-28">
+        <section class="bg-slate-100 py-20 md:py-24">
             <div data-reveal class="mx-auto max-w-3xl px-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-400">De oplossing</p>
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">Wat hebben we gebouwd?</h2>
-                <div class="prose prose-invert mt-6 max-w-none prose-p:text-white/60 prose-p:leading-relaxed">
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">De oplossing</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Wat hebben we gebouwd?</h2>
+                <div class="prose prose-lg mt-6 max-w-none prose-p:leading-relaxed prose-p:text-slate-600">
                     {!! nl2br(e($c['solution']['body'])) !!}
                 </div>
 
                 @if (! empty($c['solution']['image_url']))
-                    <div data-reveal-scale class="mt-10 overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl">
+                    <div data-reveal-scale class="mt-10 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
                         <picture>
                             <source srcset="{{ $c['solution']['image_url'] }}" type="image/webp">
                             <img
@@ -197,22 +190,22 @@
 
     {{-- ── RESULTAAT ──────────────────────────────────────────────── --}}
     @if (! empty($c['results']['metrics']) || ! empty($c['results']['intro']))
-        <section class="bg-[#050507] py-20 md:py-28">
+        <section class="bg-white py-20 md:py-24">
             <div class="mx-auto max-w-3xl px-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-400">Het resultaat</p>
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">Wat heeft het opgeleverd?</h2>
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">Het resultaat</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Wat heeft het opgeleverd?</h2>
 
                 @if (! empty($c['results']['intro']))
-                    <p class="mt-5 leading-relaxed text-white/55">{{ $c['results']['intro'] }}</p>
+                    <p class="mt-5 text-lg leading-relaxed text-slate-600">{{ $c['results']['intro'] }}</p>
                 @endif
 
                 @if (! empty($c['results']['metrics']))
                     <div class="mt-10 grid gap-4 {{ count($c['results']['metrics']) === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-2' }}">
                         @foreach ($c['results']['metrics'] as $index => $metric)
                             @if (! empty($metric['label']) && ! empty($metric['value']))
-                                <div data-reveal style="animation-delay: {{ min($index, 5) * 80 }}ms" class="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-                                    <div data-count-up class="text-2xl font-black text-white">{{ $metric['value'] }}</div>
-                                    <div class="mt-1 text-sm text-white/50">{{ $metric['label'] }}</div>
+                                <div data-reveal style="animation-delay: {{ min($index, 5) * 80 }}ms" class="min-w-0 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-slate-200">
+                                    <div data-count-up class="break-words text-2xl font-extrabold tracking-tight text-primary-700 sm:text-4xl">{{ $metric['value'] }}</div>
+                                    <div class="mt-1 text-sm text-slate-500">{{ $metric['label'] }}</div>
                                 </div>
                             @endif
                         @endforeach
@@ -224,47 +217,48 @@
 
     {{-- ── GETUIGENIS ─────────────────────────────────────────────── --}}
     @if (! empty($c['testimonial']['quote']))
-        <section class="relative overflow-hidden py-20 md:py-28" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #164e63 100%);">
-            <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(124,58,237,0.08) 0%, transparent 70%);"></div>
-            <div data-reveal-scale class="relative mx-auto max-w-3xl px-6 text-center">
-                <svg class="mx-auto mb-6 h-10 w-10 text-white/20" fill="currentColor" viewBox="0 0 32 32">
-                    <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z"/>
-                </svg>
-                <blockquote class="text-xl font-medium leading-relaxed text-white md:text-2xl">
-                    "{{ $c['testimonial']['quote'] }}"
-                </blockquote>
-                <div class="mt-8 flex items-center justify-center gap-4">
-                    @if (! empty($c['testimonial']['avatar_url']))
-                        <picture>
-                            <source srcset="{{ $c['testimonial']['avatar_url'] }}" type="image/webp">
-                            <img
-                                src="{{ $c['testimonial']['avatar_url'] }}"
-                                alt="{{ $c['testimonial']['name'] ?? '' }}"
-                                class="h-12 w-12 rounded-full object-cover ring-2 ring-white/20"
-                                loading="lazy"
-                            >
-                        </picture>
-                    @endif
-                    <div class="text-left">
-                        @if (! empty($c['testimonial']['name']))
-                            <div class="font-semibold text-white">{{ $c['testimonial']['name'] }}</div>
+        <section class="bg-slate-100 py-20 md:py-24">
+            <div data-reveal-scale class="mx-auto max-w-3xl px-6">
+                <figure class="rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200 md:p-12">
+                    <svg class="mx-auto mb-6 h-10 w-10 text-primary-200" fill="currentColor" viewBox="0 0 32 32">
+                        <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z"/>
+                    </svg>
+                    <blockquote class="text-xl font-medium leading-relaxed text-slate-900 md:text-2xl">
+                        "{{ $c['testimonial']['quote'] }}"
+                    </blockquote>
+                    <div class="mt-8 flex items-center justify-center gap-4">
+                        @if (! empty($c['testimonial']['avatar_url']))
+                            <picture>
+                                <source srcset="{{ $c['testimonial']['avatar_url'] }}" type="image/webp">
+                                <img
+                                    src="{{ $c['testimonial']['avatar_url'] }}"
+                                    alt="{{ $c['testimonial']['name'] ?? '' }}"
+                                    class="h-12 w-12 rounded-full object-cover ring-2 ring-slate-200"
+                                    loading="lazy"
+                                >
+                            </picture>
                         @endif
-                        @if (! empty($c['testimonial']['role']))
-                            <div class="text-sm text-white/50">{{ $c['testimonial']['role'] }}</div>
-                        @endif
+                        <div class="text-left">
+                            @if (! empty($c['testimonial']['name']))
+                                <div class="font-semibold text-slate-900">{{ $c['testimonial']['name'] }}</div>
+                            @endif
+                            @if (! empty($c['testimonial']['role']))
+                                <div class="text-sm text-slate-500">{{ $c['testimonial']['role'] }}</div>
+                            @endif
+                        </div>
                     </div>
-                </div>
+                </figure>
             </div>
         </section>
     @endif
 
     {{-- ── REFLECTIE ──────────────────────────────────────────────── --}}
     @if (! empty($c['reflection']['body']))
-        <section class="bg-[#0c0c10] py-20 md:py-28">
+        <section class="bg-white py-20 md:py-24">
             <div data-reveal class="mx-auto max-w-3xl px-6">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-400">Reflectie</p>
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">Waarom werkte dit?</h2>
-                <div class="prose prose-invert mt-6 max-w-none prose-p:text-white/60 prose-p:leading-relaxed">
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">Reflectie</p>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Waarom werkte dit?</h2>
+                <div class="prose prose-lg mt-6 max-w-none prose-p:leading-relaxed prose-p:text-slate-600">
                     {!! nl2br(e($c['reflection']['body'])) !!}
                 </div>
 
@@ -273,7 +267,7 @@
                         href="{{ $c['reflection']['website_url'] }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="mt-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-primary-400 transition-colors hover:text-primary-300"
+                        class="mt-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-primary-700 transition-colors hover:text-primary-900"
                     >
                         Bekijk het project
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -288,11 +282,6 @@
     {{-- ── CTA ────────────────────────────────────────────────────── --}}
     {{-- CTA-banner: Instellingen → Cases of de eigen knoppen van deze case;
          ontwerp: vendor/core/components/cta-banner. --}}
-    {{-- De banner heeft enkel ruimte onderaan (blog loopt in dezelfde kleur door);
-         hier volgt hij op een sectie met een andere achtergrond, dus ruimte erboven. --}}
-    @if ($cta)
-        <div class="bg-[#050507] pt-16 md:pt-24"></div>
-    @endif
     <x-core::cta-banner :cta="$cta" />
 
 </x-layouts.site>

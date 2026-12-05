@@ -15,7 +15,7 @@
             <a href="{{ $link['url'] }}"
                title="{{ $link['label'] }}"
                aria-label="{{ $link['label'] }}"
-               class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg transition hover:bg-violet-700">
+               class="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg transition hover:bg-primary-700">
                 <x-dynamic-component :component="'lucide-'.$link['icon']" class="h-4 w-4" />
             </a>
         @endforeach

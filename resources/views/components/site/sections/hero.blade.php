@@ -29,126 +29,108 @@
     $height   = in_array($content['height'] ?? null, ['compact', 'medium', 'tall'], true) ? $content['height'] : 'tall';
     $sectionHeight = match ($height) {
         'compact' => 'items-center',
-        'medium'  => 'min-h-[60vh] items-center',
-        default   => 'min-h-[90vh] items-center',
+        'medium'  => 'min-h-[55vh] items-center',
+        default   => 'min-h-[calc(100vh-4.5rem)] items-center',
     };
+    // De menubalk staat boven de hero (niet meer erover), dus geen extra ruimte bovenaan.
     $innerPadding = match ($height) {
-        'compact' => 'pt-24 pb-12 md:pt-32 md:pb-20',
-        'medium'  => 'pt-32 pb-20 md:pt-40 md:pb-28',
-        default   => 'py-28 md:py-36',
+        'compact' => 'py-10 md:py-20',
+        'medium'  => 'py-16 md:py-24',
+        default   => 'py-20 md:py-28',
     };
-    // Lange titels (± 48+ tekens) passen op 72px niet op twee regels; één maat
-    // kleiner op grote schermen houdt ze op twee i.p.v. drie regels.
+    // Lange titels (± 48+ tekens) één maat kleiner, zodat ze op twee regels blijven.
     $longHeading  = mb_strlen(trim((string) ($content['heading'] ?? ''))) >= 48;
     $headingSize  = $side
-        ? 'md:text-5xl lg:text-6xl'
-        : ($longHeading ? 'md:text-6xl' : 'md:text-6xl lg:text-7xl');
+        ? 'sm:text-[2.6rem] lg:text-[2.85rem] xl:text-5xl'
+        : ($longHeading ? 'md:text-5xl' : 'md:text-5xl lg:text-6xl');
     // Compact = voor advertentiepagina's: op een gsm moeten titel, tekst en knop
-    // samen in het eerste scherm passen. Tablet en desktop blijven zoals ze waren.
+    // samen in het eerste scherm passen.
     $compact      = $height === 'compact';
-    $headingBase  = $compact ? 'text-4xl' : 'text-5xl';
-    $eyebrowGap   = $compact ? 'mb-5 md:mb-8' : 'mb-8';
+    $headingBase  = $compact ? 'text-[2rem]' : 'text-4xl';
+    $eyebrowGap   = $compact ? 'mb-4 md:mb-6' : 'mb-6';
     $subtitleGap  = $compact ? 'mt-4 text-base md:mt-6 md:text-lg' : 'mt-6 text-lg';
-    $ctaGap       = $compact ? 'mt-6 md:mt-10' : 'mt-10';
+    $ctaGap       = $compact ? 'mt-6 md:mt-8' : 'mt-8';
+    $btn  = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700';
+    $btn2 = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400';
 @endphp
 
 <section
     @if (! empty($content['section_id'])) id="{{ $content['section_id'] }}" @endif
-    class="relative flex overflow-hidden bg-[#050507] {{ $sectionHeight }}"
+    class="relative flex overflow-hidden bg-gradient-to-b from-primary-100 via-primary-50 to-white {{ $sectionHeight }}"
 >
-    {{-- Subtiel grid-patroon --}}
-    <div
-        class="absolute inset-0 opacity-100"
-        style="background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 60px 60px;"
-    ></div>
-
     @if ($bgImage)
-        {{-- Achtergrondafbeelding met donker scrim --}}
+        {{-- Achtergrondafbeelding, sterk verzacht zodat de tekst leesbaar blijft --}}
         <picture>
             <source srcset="{{ $image['src'] }}" type="image/webp">
             <img
                 src="{{ $image['src'] }}"
                 alt="{{ $image['alt'] ?? '' }}"
-                class="absolute inset-0 h-full w-full object-cover opacity-20"
+                class="absolute inset-0 h-full w-full object-cover opacity-[0.14]"
                 style="object-position: {{ $image['position'] ?? 'center 50%' }};"
                 fetchpriority="high"
             >
         </picture>
-        <div class="absolute inset-0 bg-gradient-to-b from-[#050507]/60 via-transparent to-[#050507]"></div>
-    @else
-        {{-- Cyan orb — rechts boven --}}
-        <div class="pointer-events-none absolute -right-48 -top-48 h-[700px] w-[700px] animate-glow-drift rounded-full bg-cyan-400/[0.10] blur-[120px]"></div>
-        {{-- Violet orb — links onder --}}
-        <div class="pointer-events-none absolute -bottom-48 -left-48 h-[600px] w-[600px] animate-glow-drift-alt rounded-full bg-primary-600/[0.12] blur-[120px]"></div>
-        {{-- Subtiel middenglans --}}
-        <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124,58,237,0.06) 0%, transparent 70%);"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-50/70 via-white/40 to-white"></div>
     @endif
 
     <div class="relative mx-auto w-full max-w-6xl px-6 {{ $innerPadding }}">
-        {{-- Tekstkolom zo breed als de sectie zelf, zodat een titel op twee regels kan i.p.v. drie.
-             Met beeld naast de tekst: twee kolommen, tekst links uitgelijnd. --}}
-        <div class="{{ $side ? 'grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]' : 'mx-auto max-w-6xl text-center' }}">
+        {{-- Met beeld naast de tekst: twee kolommen, tekst links uitgelijnd. --}}
+        <div class="{{ $side ? 'grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]' : 'mx-auto max-w-4xl text-center' }}">
         <div class="{{ $side ? 'text-left' : '' }}">
 
             @if (! empty($content['eyebrow']))
-                <div class="{{ $eyebrowGap }} inline-flex animate-hero-enter items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-4 py-1.5">
-                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-                    <span class="text-xs font-semibold tracking-wider text-cyan-400">{{ $content['eyebrow'] }}</span>
+                <div class="{{ $eyebrowGap }} inline-flex animate-hero-enter items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-primary-700 ring-1 ring-primary-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-primary-600"></span>
+                    <span>{{ $content['eyebrow'] }}</span>
                 </div>
             @endif
 
             @if (! empty($content['heading']))
-                <h1 class="animate-hero-enter {{ $headingBase }} font-black leading-[1.05] tracking-[-0.02em] [animation-delay:110ms] {{ $headingSize }}">
-                    <span class="bg-gradient-to-b from-white to-white/50 bg-clip-text text-transparent">
-                        {!! nl2br(e($content['heading'])) !!}
-                    </span>
+                <h1 class="animate-hero-enter text-balance {{ $headingBase }} font-extrabold leading-[1.08] tracking-tight text-slate-900 [animation-delay:110ms] {{ $headingSize }}">
+                    {!! nl2br(e($content['heading'])) !!}@if (! empty($content['heading_accent']))<br><span class="text-primary-600">{{ $content['heading_accent'] }}</span>@endif
                 </h1>
             @endif
 
             @if (! empty($content['subtitle']))
-                <div class="{{ $side ? '' : 'mx-auto ' }}{{ $subtitleGap }} max-w-2xl animate-hero-enter leading-relaxed text-white/55 [animation-delay:210ms] [&_a]:underline [&_strong]:font-semibold [&_strong]:text-white/90">
+                <div class="{{ $side ? 'max-w-xl' : 'mx-auto max-w-2xl' }} {{ $subtitleGap }} animate-hero-enter leading-relaxed text-slate-600 [animation-delay:210ms] [&_a]:text-primary-700 [&_a]:underline [&_strong]:font-semibold [&_strong]:text-slate-900">
                     {!! $content['subtitle'] !!}
                 </div>
             @endif
 
             @if (! empty($ctas))
-                <div class="{{ $ctaGap }} flex animate-hero-enter flex-wrap {{ $side ? 'justify-start' : 'justify-center' }} gap-3 [animation-delay:300ms]">
+                <div class="{{ $ctaGap }} flex animate-hero-enter flex-col {{ $side ? 'sm:justify-start' : 'sm:justify-center' }} gap-3 [animation-delay:300ms] sm:flex-row sm:flex-wrap">
                     @foreach ($ctas as $cta)
                         @php $variant = $cta['variant'] ?? 'primary'; @endphp
-
-                        @if ($variant === 'primary')
-                            {{-- Exacte leadexpert btn-primary: wit, zwart, pill, hover-glow + lift --}}
-                            <a
-                                href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}"
-                                class="cursor-pointer px-7 py-3.5 text-sm font-semibold transition-all"
-                                style="background:#fff; color:#000; border-radius:100px; box-shadow:0 0 rgba(255,255,255,0);"
-                                onmouseenter="this.style.background='rgba(255,255,255,0.92)'; this.style.boxShadow='0 0 40px rgba(255,255,255,0.2),0 8px 30px rgba(0,0,0,0.4)'; this.style.transform='translateY(-1px)'"
-                                onmouseleave="this.style.background='#fff'; this.style.boxShadow='0 0 rgba(255,255,255,0)'; this.style.transform=''"
-                            >{{ $cta['label'] ?? '' }}</a>
-
-                        @elseif ($variant === 'ghost' || $variant === 'secondary')
-                            {{-- Exacte leadexpert btn-secondary: donker-transparant, witte rand --}}
-                            <a
-                                href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}"
-                                class="cursor-pointer px-7 py-3.5 text-sm font-semibold transition-all"
-                                style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); border-radius:100px;"
-                                onmouseenter="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='#fff'; this.style.transform='translateY(-1px)'"
-                                onmouseleave="this.style.background='rgba(255,255,255,0.06)'; this.style.borderColor='rgba(255,255,255,0.1)'; this.style.color='rgba(255,255,255,0.7)'; this.style.transform=''"
-                            >{{ $cta['label'] ?? '' }}</a>
-
-                        @else
-                            <a href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}" class="cursor-pointer rounded-full bg-primary-600 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-primary-500">{{ $cta['label'] ?? '' }}</a>
-                        @endif
+                        <a href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}" class="{{ in_array($variant, ['ghost', 'secondary'], true) ? $btn2 : $btn }}">{{ $cta['label'] ?? '' }}</a>
                     @endforeach
                 </div>
             @endif
 
             @if (! empty($content['cta_note']))
-                <p class="mt-4 animate-hero-enter text-sm text-white/45 [animation-delay:340ms] {{ $side ? 'text-left' : 'text-center' }}">{{ $content['cta_note'] }}</p>
+                <p class="mt-4 flex animate-hero-enter items-center gap-2 text-sm text-slate-500 [animation-delay:340ms] {{ $side ? 'justify-start' : 'justify-center' }}"><x-lucide-check class="h-4 w-4 shrink-0 text-accent-600" /> {{ $content['cta_note'] }}</p>
+            @endif
+
+            @if (! empty($content['trust_name']) || ! empty($content['trust_text']) || ! empty($content['trust_score']))
+                {{-- Vertrouwensregel: foto, Google-score en één zin --}}
+                <div class="mt-10 flex animate-hero-enter items-center gap-4 border-t border-slate-200 pt-6 text-left [animation-delay:380ms] {{ $side ? '' : 'mx-auto max-w-xl' }}">
+                    @if (! empty($content['trust_image']))
+                        <img src="{{ $content['trust_image'] }}" alt="{{ $content['trust_name'] ?? '' }}" class="h-14 w-14 shrink-0 rounded-full object-cover shadow ring-2 ring-white">
+                    @endif
+                    <div class="text-sm leading-snug">
+                        @if (! empty($content['trust_score']))
+                            <div class="flex items-center gap-1 text-[#D9A441]" aria-label="{{ $content['trust_score'] }} op 5 op Google">
+                                @for ($i = 0; $i < 5; $i++) <x-lucide-star class="h-4 w-4 fill-current" stroke-width="1" /> @endfor
+                                <span class="ml-2 font-semibold text-slate-900">{{ $content['trust_score'] }}</span>
+                                @if (! empty($content['trust_count']))<span class="text-slate-500">· {{ $content['trust_count'] }} Google-reviews</span>@endif
+                            </div>
+                        @endif
+                        <p class="mt-1 text-slate-600">@if (! empty($content['trust_name']))<strong class="text-slate-900">{{ $content['trust_name'] }}</strong>@endif{{ ! empty($content['trust_name']) && ! empty($content['trust_text']) ? ', ' : '' }}{{ $content['trust_text'] ?? '' }}</p>
+                    </div>
+                </div>
             @endif
 
             @if ($formComponent)
-                <div class="{{ $side ? '' : 'mx-auto ' }}mt-10 max-w-3xl animate-hero-enter rounded-2xl border border-white/[0.08] bg-[#0b0b10]/80 p-6 text-left text-white shadow-2xl shadow-black/40 backdrop-blur [animation-delay:360ms]">
+                <div class="{{ $side ? '' : 'mx-auto ' }}mt-10 max-w-3xl animate-hero-enter rounded-3xl bg-white p-6 text-left text-slate-900 shadow-xl shadow-primary-900/10 ring-1 ring-slate-200 [animation-delay:360ms]">
                     @livewire($formComponent, [...\Webgoeroe\Core\Core::formTypes()->params($formType, $content, $section), 'layout' => ($content['form_mode'] ?? 'brief') === 'full' ? 'inline' : 'brief'], key('hero-form-'.($section?->getKey() ?? $formType)))
                 </div>
             @endif
@@ -156,20 +138,26 @@
 
         @if ($side)
             <div class="relative animate-hero-enter [animation-delay:250ms]">
-                <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-primary-600/20 blur-3xl"></div>
+                <div class="pointer-events-none absolute -inset-4 rounded-[2rem] bg-primary-200/50 blur-2xl"></div>
                 @if ($videoEmbed)
-                    <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50">
+                    <div class="relative aspect-video w-full overflow-hidden rounded-3xl shadow-2xl shadow-primary-900/20 ring-1 ring-slate-900/5">
                         <iframe src="{{ $videoEmbed }}" title="{{ $image['alt'] ?? 'Video' }}" class="absolute inset-0 h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                     </div>
                 @elseif ($videoFile)
-                    <video src="{{ $videoFile }}" controls playsinline poster="{{ $image['src'] }}" class="relative w-full rounded-2xl border border-white/10 shadow-2xl shadow-black/50"></video>
+                    <video src="{{ $videoFile }}" controls playsinline poster="{{ $image['src'] }}" class="relative w-full rounded-3xl shadow-2xl shadow-primary-900/20 ring-1 ring-slate-900/5"></video>
                 @else
                 <img
                     src="{{ $image['src'] }}"
                     alt="{{ $image['alt'] ?? '' }}"
-                    class="relative h-auto max-h-[75vh] w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/50"
+                    class="relative h-auto max-h-[75vh] w-full rounded-3xl object-cover shadow-2xl shadow-primary-900/20 ring-1 ring-slate-900/5"
                     fetchpriority="high"
                 >
+                @endif
+                @if (! empty($content['badge_title']))
+                    <div class="absolute -bottom-5 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-900/5 sm:left-auto sm:right-6 sm:max-w-[290px]">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-100 text-accent-700"><x-lucide-phone-call class="h-5 w-5" /></span>
+                        <p class="text-sm leading-snug text-slate-700"><strong class="block text-slate-900">{{ $content['badge_title'] }}</strong>{{ $content['badge_text'] ?? '' }}</p>
+                    </div>
                 @endif
             </div>
         @endif
@@ -181,7 +169,7 @@
         <button
             type="button"
             onclick="this.closest('section').nextElementSibling?.scrollIntoView({ behavior: 'smooth' })"
-            class="absolute inset-x-0 bottom-8 z-10 flex animate-hero-enter cursor-pointer flex-col items-center gap-2 text-white/40 transition-colors [animation-delay:500ms] hover:text-white/70"
+            class="absolute inset-x-0 bottom-6 z-10 hidden animate-hero-enter cursor-pointer flex-col items-center gap-2 text-slate-400 transition-colors [animation-delay:500ms] hover:text-primary-600 md:flex"
             aria-label="Scroll naar beneden"
         >
             <span class="flex h-9 w-6 items-start justify-center rounded-full border-2 border-current p-1.5">

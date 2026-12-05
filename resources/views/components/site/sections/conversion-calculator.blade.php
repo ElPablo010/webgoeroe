@@ -27,22 +27,20 @@
     $config['endpoint'] = route('omzetcheck.store');
     $config['section'] = $section?->getKey();
     $ctaHref  = \Webgoeroe\Core\Support\Url::resolveCtaHref($content, '');
-    $numCls   = 'w-20 sm:w-24 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2 text-right text-lg font-semibold text-white outline-none transition focus:border-cyan-400/50 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none';
-    $inputCls = 'mt-2 block w-full min-w-0 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-lg font-semibold text-white outline-none transition focus:border-cyan-400/50';
+    $numCls   = 'w-20 sm:w-24 rounded-lg border border-slate-300 bg-white px-3 py-2 text-right text-lg font-semibold text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none';
+    $inputCls = 'mt-2 block w-full min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg font-semibold text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200';
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="mx-auto max-w-5xl px-6 py-20 md:py-28">
+    <div class="mx-auto max-w-5xl px-6 py-20 md:py-24">
         @if (! empty($content['heading']))
             <div class="mx-auto mb-12 max-w-3xl text-center">
                 @if (! empty($content['eyebrow']))
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-3 py-1">
-                        <span class="text-xs font-semibold tracking-wider text-cyan-400">{{ $content['eyebrow'] }}</span>
-                    </div>
+                    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
                 @endif
-                <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">{{ $content['heading'] }}</h2>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
                 @if (! empty($content['intro']))
-                    <div class="prose prose-invert mx-auto mt-4 prose-p:text-white/50">{!! $content['intro'] !!}</div>
+                    <div class="prose prose-lg mx-auto mt-4 prose-p:leading-relaxed prose-p:text-slate-600">{!! $content['intro'] !!}</div>
                 @endif
             </div>
         @endif
@@ -102,52 +100,52 @@
                 fmt(n) { return new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n) },
                 num(n, d = 0) { return new Intl.NumberFormat('nl-BE', { maximumFractionDigits: d }).format(n) }
             }"
-            class="grid gap-8 rounded-3xl border border-white/[0.08] bg-white/[0.04] p-6 md:grid-cols-2 md:p-10"
+            class="grid gap-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:grid-cols-2 md:p-10"
         >
             <div class="min-w-0 space-y-6">
                 @if ($sectors->isNotEmpty())
-                    <label class="block min-w-0 text-sm font-medium text-white/60">Wat doe je?
-                        <select x-model="sector" @change="pick(sector)" class="{{ $inputCls }} cursor-pointer [&>option]:bg-[#0b0b10]">
+                    <label class="block min-w-0 text-sm font-semibold text-slate-800">Wat doe je?
+                        <select x-model="sector" @change="pick(sector)" class="{{ $inputCls }} cursor-pointer">
                             @foreach ($sectors as $s)
                                 <option value="{{ $s['key'] }}">{{ $s['label'] }}</option>
                             @endforeach
                         </select>
                     </label>
                 @endif
-                <div class="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08]">
+                <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200">
                     <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
                         <span class="min-w-0">
-                            <span class="block text-sm font-medium text-white/80">Websitebezoekers per maand</span>
-                            <span class="block text-xs text-white/40">Zie Google Analytics, of schat het</span>
+                            <span class="block text-sm font-semibold text-slate-800">Websitebezoekers per maand</span>
+                            <span class="block text-sm text-slate-500">Zie Google Analytics, of schat het</span>
                         </span>
-                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-white/50">
+                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
                             <span class="w-3 text-right"></span><input type="number" min="0" inputmode="numeric" x-model.number="visitors" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
                     </label>
                     <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
                         <span class="min-w-0">
-                            <span class="block text-sm font-medium text-white/80">Aanvragen per maand</span>
-                            <span class="block text-xs text-white/40">Via formulier, mail of telefoon</span>
+                            <span class="block text-sm font-semibold text-slate-800">Aanvragen per maand</span>
+                            <span class="block text-sm text-slate-500">Via formulier, mail of telefoon</span>
                         </span>
-                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-white/50">
+                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
                             <span class="w-3 text-right"></span><input type="number" min="0" inputmode="numeric" x-model.number="leads" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
                     </label>
                     <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
                         <span class="min-w-0">
-                            <span class="block text-sm font-medium text-white/80">Wordt klant</span>
-                            <span class="block text-xs text-white/40">Van die aanvragen</span>
+                            <span class="block text-sm font-semibold text-slate-800">Wordt klant</span>
+                            <span class="block text-sm text-slate-500">Van die aanvragen</span>
                         </span>
-                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-white/50">
+                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
                             <span class="w-3 text-right"></span><input type="number" min="0" max="100" inputmode="numeric" x-model.number="close" class="{{ $numCls }}"><span class="w-3">%</span>
                         </span>
                     </label>
                     <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
                         <span class="min-w-0">
-                            <span class="block text-sm font-medium text-white/80">Waarde per klant</span>
-                            <span class="block text-xs text-white/40">Gemiddelde opdracht</span>
+                            <span class="block text-sm font-semibold text-slate-800">Waarde per klant</span>
+                            <span class="block text-sm text-slate-500">Gemiddelde opdracht</span>
                         </span>
-                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-white/50">
+                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
                             <span class="w-3 text-right">€</span><input type="number" min="0" inputmode="numeric" x-model.number="value" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
                     </label>
@@ -156,48 +154,46 @@
 
             <div class="min-w-0">
             @if ($requireContact)
-                <form x-show="! unlocked" @submit.prevent="submit()" class="flex h-full min-w-0 flex-col justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-primary-600/10 p-6 sm:p-8">
-                    <p class="text-lg font-bold text-white">Je resultaat is klaar</p>
-                    <p class="mt-1 text-sm text-white/60">Waar mogen we het naartoe sturen? Je ziet het meteen op het scherm en krijgt het ook per mail.</p>
-                    <label class="mt-5 block min-w-0 text-sm font-medium text-white/60">Voornaam
+                <form x-show="! unlocked" @submit.prevent="submit()" class="flex h-full min-w-0 flex-col justify-center rounded-2xl bg-primary-50 p-6 ring-1 ring-primary-100 sm:p-8">
+                    <p class="text-lg font-bold text-slate-900">Je resultaat is klaar</p>
+                    <p class="mt-1 text-sm text-slate-600">Waar mogen we het naartoe sturen? Je ziet het meteen op het scherm en krijgt het ook per mail.</p>
+                    <label class="mt-5 block min-w-0 text-sm font-semibold text-slate-800">Voornaam
                         <input type="text" x-model="first_name" required maxlength="80" autocomplete="given-name" class="{{ $inputCls }}">
                     </label>
-                    <label class="mt-4 block min-w-0 text-sm font-medium text-white/60">E-mail
+                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">E-mail
                         <input type="email" x-model="email" required maxlength="191" autocomplete="email" class="{{ $inputCls }}">
                     </label>
-                    <label class="mt-4 block min-w-0 text-sm font-medium text-white/60">Gsm
+                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Gsm
                         <input type="tel" x-model="phone" required maxlength="30" autocomplete="tel" inputmode="tel" class="{{ $inputCls }}">
                     </label>
                     <input type="text" x-model="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0">
-                    <p x-show="error" x-text="error" class="mt-3 text-sm text-red-400" role="alert"></p>
+                    <p x-show="error" x-text="error" class="mt-3 text-sm text-rose-600" role="alert"></p>
                     <button type="submit" :disabled="sending"
-                            class="mt-6 cursor-pointer px-7 py-3.5 text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60"
-                            style="background:#fff; color:#000; border-radius:100px;">
+                            class="mt-6 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
                         <span x-show="! sending">Toon mijn resultaat</span><span x-show="sending">Even geduld...</span>
                     </button>
-                    <p class="mt-3 text-center text-xs text-white/30">Geen spam. Afmelden kan altijd.</p>
+                    <p class="mt-3 text-center text-sm text-slate-500">Geen spam. Afmelden kan altijd.</p>
                 </form>
             @endif
-            <div x-show="unlocked" @if ($requireContact) style="display:none" @endif class="flex h-full min-w-0 flex-col justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-primary-600/10 p-6 text-center sm:p-8">
-                <p class="text-sm font-medium text-white/60">Met dezelfde bezoekers loop je naar schatting mis</p>
-                <p class="mt-2 text-4xl font-black tracking-tight text-white sm:text-5xl" x-text="fmt(yearly)" aria-live="polite"></p>
-                <p class="mt-1 text-sm text-white/60">per jaar</p>
-                <p class="mt-4 text-sm text-white/50">
-                    Dat zijn <span class="font-semibold text-white" x-text="num(extraLeads, 1)"></span> extra aanvragen per maand.<br>
+            <div x-show="unlocked" @if ($requireContact) style="display:none" @endif class="flex h-full min-w-0 flex-col justify-center rounded-2xl bg-primary-50 p-6 text-center ring-1 ring-primary-100 sm:p-8">
+                <p class="text-sm font-medium text-slate-600">Met dezelfde bezoekers loop je naar schatting mis</p>
+                <p class="mt-2 text-4xl font-extrabold tracking-tight text-primary-700 sm:text-5xl" x-text="fmt(yearly)" aria-live="polite"></p>
+                <p class="mt-1 text-sm text-slate-600">per jaar</p>
+                <p class="mt-4 text-sm text-slate-600">
+                    Dat zijn <span class="font-semibold text-slate-900" x-text="num(extraLeads, 1)"></span> extra aanvragen per maand.<br>
                     Waar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.
                 </p>
 
                 @if (! empty($content['cta_label']) && $ctaHref !== '')
                     <a href="{{ $ctaHref }}" :href="ctaUrl(@js($ctaHref))"
-                       class="mx-auto mt-8 inline-block cursor-pointer px-7 py-3.5 text-sm font-semibold transition-all"
-                       style="background:#fff; color:#000; border-radius:100px;">{{ $content['cta_label'] }}</a>
+                       class="mx-auto mt-8 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700">{{ $content['cta_label'] }}</a>
                 @endif
             </div>
             </div>
         </div>
 
         @if (! empty($content['disclaimer']))
-            <p class="mt-5 text-center text-xs text-white/30">{{ $content['disclaimer'] }}</p>
+            <p class="mt-5 text-center text-sm text-slate-500">{{ $content['disclaimer'] }}</p>
         @endif
     </div>
 </x-site.sections.wrapper>

@@ -207,6 +207,12 @@ class AppServiceProvider extends ServiceProvider
             // Levert aanvragen van type omzetcheck: tags, bron en deal per blok (core).
             ->ghl('conversion_calculator', 'omzetcheck')
             ->register('case_results', 'Case-resultaten', CaseResultsFields::class)
+            // Blokken van de homepage rond de cyclus (licht design, 12/2026).
+            ->register('client_logos', 'Klantenstrook (logo\'s)', \App\Filament\Schemas\Sections\ClientLogosFields::class)
+            ->register('comparison', 'Vergelijking (twee kaarten)', \App\Filament\Schemas\Sections\ComparisonFields::class)
+            ->register('cycle', 'Cyclus (cirkel met stappen)', \App\Filament\Schemas\Sections\CycleFields::class)
+            ->register('packages', 'Pakketten (prijskaarten)', \App\Filament\Schemas\Sections\PackagesFields::class)
+            ->register('feature_band', 'Donkere band (tekst + tegels)', \App\Filament\Schemas\Sections\FeatureBandFields::class)
             // Cases-grid komt uit de module webgoeroe/cases (eigen ontwerp in
             // components/site/sections/cases-grid).
             // Contactgegevens naast het formulier (e-mail, telefoon, adres), net
@@ -243,6 +249,26 @@ class AppServiceProvider extends ServiceProvider
                     ->label('Tekst onder de knoppen (optioneel)')
                     ->helperText('Bv. de prijs, kort en op één regel.')
                     ->maxLength(160);
+                // Licht design: tweede deel van de titel in paars, vertrouwensregel
+                // (foto + Google-score) onder de knoppen en een kaartje op het beeld.
+                $fields[] = TextInput::make('heading_accent')
+                    ->label('Tweede deel van de titel, in paars (optioneel)')
+                    ->maxLength(160);
+                $fields[] = Section::make('Vertrouwensregel onder de knoppen (optioneel)')
+                    ->collapsed()
+                    ->schema([
+                        \Webgoeroe\Core\Filament\Schemas\Components\MediaPickerField::make('trust_image', 'Foto', false),
+                        Grid::make(['default' => 1, 'md' => 2])->schema([
+                            TextInput::make('trust_score')->label('Google-score')->placeholder('4,9')->maxLength(8),
+                            TextInput::make('trust_count')->label('Aantal reviews')->placeholder('32')->maxLength(8),
+                        ]),
+                        TextInput::make('trust_name')->label('Naam (vet)')->maxLength(80),
+                        TextInput::make('trust_text')->label('Tekst')->maxLength(160),
+                    ]);
+                $fields[] = Grid::make(['default' => 1, 'md' => 2])->schema([
+                    TextInput::make('badge_title')->label('Kaartje op het beeld: titel (optioneel)')->maxLength(60),
+                    TextInput::make('badge_text')->label('Kaartje op het beeld: tekst')->maxLength(100),
+                ]);
 
                 return $fields;
             })

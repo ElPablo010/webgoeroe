@@ -10,10 +10,10 @@
 @endphp
 
 @if ($forms->count() > 1)
-    <div class="mb-6 grid grid-cols-2 gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] p-1" role="tablist">
+    <div class="mb-6 grid grid-cols-2 gap-1 rounded-full border border-slate-200 bg-slate-100 p-1" role="tablist">
         @foreach ($forms as $index => $tab)
             <button type="button" role="tab" wire:click="show({{ $index }})" aria-selected="{{ $index === $active ? 'true' : 'false' }}"
-                    class="cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors {{ $index === $active ? 'bg-white text-[#050507]' : 'text-white/60 hover:text-white' }}">
+                    class="cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors {{ $index === $active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900' }}">
                 {{ $tab->tab_label ?: $tab->name }}
             </button>
         @endforeach
@@ -24,12 +24,12 @@
 <form wire:submit="submit" wire:key="custom-form-{{ $id }}-{{ $context }}" class="grid gap-4 sm:grid-cols-2">
     @if (count($steps) > 1)
         <div class="sm:col-span-2" data-core-form-progress>
-            <p class="mb-2 text-sm font-medium text-white/70">
+            <p class="mb-2 text-sm font-medium text-slate-700">
                 {{ __('Stap :current van :total', ['current' => $step + 1, 'total' => count($steps)]) }}
-                @if (filled($steps[$step]['title'] ?? null))<span class="text-white/40">— {{ $steps[$step]['title'] }}</span>@endif
+                @if (filled($steps[$step]['title'] ?? null))<span class="text-slate-500">— {{ $steps[$step]['title'] }}</span>@endif
             </p>
-            <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]" role="progressbar" aria-valuemin="1" aria-valuemax="{{ count($steps) }}" aria-valuenow="{{ $step + 1 }}">
-                <div class="h-full rounded-full bg-cyan-400" style="width: {{ round((($step + 1) / count($steps)) * 100) }}%"></div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin="1" aria-valuemax="{{ count($steps) }}" aria-valuenow="{{ $step + 1 }}">
+                <div class="h-full rounded-full bg-primary-600" style="width: {{ round((($step + 1) / count($steps)) * 100) }}%"></div>
             </div>
         </div>
     @endif
@@ -45,13 +45,13 @@
 
     <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
         @if ($step > 0)
-            <button type="button" wire:click="back" class="cursor-pointer rounded-full border border-white/10 bg-white/[0.06] px-6 py-3.5 text-sm font-semibold text-white/70 transition-colors hover:bg-white/10 hover:text-white">
+            <button type="button" wire:click="back" class="cursor-pointer rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400">
                 {{ __('Vorige') }}
             </button>
         @endif
 
         <button type="submit" wire:loading.attr="disabled" wire:target="submit,next"
-                class="relative flex-1 cursor-pointer rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#050507] transition-all hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60">
+                class="relative inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
             @if ($step < $last)
                 <span>{{ __('Volgende') }}</span>
             @else

@@ -5,11 +5,11 @@
      via /boeking/tijdstippen en /boeking (BookingController). Alle tijden zijn Brusselse tijd. --}}
 <div x-data="ownBooking({ calendar: @js($calendarId), section: @js($sectionId), fields: @js(collect($fields)->map(fn ($f) => ['key' => $f['key'], 'target' => $f['target']])->values()), prefill: @js($prefill), urls: { slots: @js(route('booking.slots')), store: @js(route('booking.store')) } })"
      @omzetcheck-unlocked.window="applyPrefill($event.detail)"
-     class="mx-auto w-full max-w-3xl rounded-2xl bg-white p-5 text-left text-slate-900 shadow-xl sm:p-8">
+     class="mx-auto w-full max-w-3xl rounded-2xl bg-white p-5 text-left text-slate-900 shadow-sm ring-1 ring-slate-200 sm:p-8">
 
     {{-- Gelukt --}}
     <div x-show="done" x-cloak class="py-8 text-center" aria-live="polite">
-        <div class="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+        <div class="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent-100 text-accent-600">
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
         </div>
         <h3 class="text-xl font-extrabold">Je gesprek is ingepland</h3>
@@ -36,7 +36,7 @@
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
-                    <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-slate-400">
+                    <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-slate-500">
                         <template x-for="d in ['ma','di','wo','do','vr','za','zo']" :key="d"><span x-text="d"></span></template>
                     </div>
                     <div class="mt-1 grid grid-cols-7 gap-1" :class="loading ? 'opacity-50' : ''">
@@ -44,11 +44,11 @@
                             {{-- Lege cellen vóór de 1e van de maand blijven in de grid (invisible, niet x-show), anders schuift de weekdag op. --}}
                             <button type="button" :disabled="! cell || ! cell.available" @click="cell && pickDay(cell.date)"
                                     class="aspect-square rounded-full text-sm font-semibold transition"
-                                    :class="! cell ? 'invisible' : cell.date === day ? 'bg-violet-600 text-white' : (cell && cell.available ? 'cursor-pointer bg-violet-50 text-violet-700 hover:bg-violet-100' : 'text-slate-300')"
+                                    :class="! cell ? 'invisible' : cell.date === day ? 'bg-primary-600 text-white' : (cell && cell.available ? 'cursor-pointer bg-primary-50 text-primary-700 hover:bg-primary-100' : 'text-slate-300')"
                                     x-text="cell ? cell.n : ''"></button>
                         </template>
                     </div>
-                    <p x-show="error" x-cloak class="mt-3 text-sm text-red-600" x-text="error"></p>
+                    <p x-show="error" x-cloak class="mt-3 text-sm text-rose-600" x-text="error"></p>
                     <p x-show="! loading && ! error && ! anyAvailable" x-cloak class="mt-3 text-sm text-slate-500">Geen vrije momenten in deze maand. Probeer de volgende maand.</p>
                 </div>
 
@@ -58,7 +58,7 @@
                     <div class="grid grid-cols-3 gap-2 md:grid-cols-2">
                         <template x-for="s in (days[day] || [])" :key="s">
                             <button type="button" @click="pickSlot(s)"
-                                    class="cursor-pointer rounded-full border border-violet-300 px-2 py-2.5 text-sm font-bold text-violet-700 transition hover:bg-violet-600 hover:text-white"
+                                    class="cursor-pointer rounded-full border border-primary-300 px-2 py-2.5 text-sm font-bold text-primary-700 transition hover:bg-primary-600 hover:text-white"
                                     x-text="timeLabel(s)"></button>
                         </template>
                     </div>
@@ -73,7 +73,7 @@
                     <h3 class="text-lg font-extrabold">Bijna klaar</h3>
                     <p class="mt-1 text-sm text-slate-600" x-text="longLabel(chosen)"></p>
                 </div>
-                <button type="button" @click="chosen = null; formError = ''" class="cursor-pointer text-sm font-semibold text-violet-700 hover:underline">Ander moment</button>
+                <button type="button" @click="chosen = null; formError = ''" class="cursor-pointer text-sm font-semibold text-primary-700 hover:text-primary-900">Ander moment</button>
             </div>
 
             {{-- Velden uit de admin (boeking-blok → Formuliervelden), elk gekoppeld aan een GHL-veld. --}}
@@ -84,13 +84,13 @@
                         @unless ($field['required'])<span class="font-normal text-slate-400">(optioneel)</span>@endunless
                         @if ($field['type'] === 'textarea')
                             <textarea x-model="answers[@js($field['key'])]" rows="3" maxlength="2000" @required($field['required'])
-                                      placeholder="{{ $field['placeholder'] }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200"></textarea>
+                                      placeholder="{{ $field['placeholder'] }}" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200"></textarea>
                         @else
                             {{-- Website-adres als tekstveld: type="url" weigert "www.voorbeeld.be" zonder https://. --}}
                             <input type="{{ $field['type'] === 'url' ? 'text' : $field['type'] }}" @if ($field['type'] === 'url') inputmode="url" @endif x-model="answers[@js($field['key'])]" @required($field['required'])
                                    maxlength="255" placeholder="{{ $field['placeholder'] }}"
                                    autocomplete="{{ ['first_name' => 'given-name', 'last_name' => 'family-name', 'email' => 'email', 'phone' => 'tel', 'website' => 'url'][$field['target']] ?? 'off' }}"
-                                   class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200">
+                                   class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200">
                         @endif
                     </label>
                 @endforeach
@@ -98,11 +98,10 @@
             {{-- Honeypot --}}
             <input type="text" x-model="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0">
 
-            <p x-show="formError" x-cloak class="text-sm font-semibold text-red-600" x-text="formError" role="alert"></p>
+            <p x-show="formError" x-cloak class="text-sm font-semibold text-rose-600" x-text="formError" role="alert"></p>
 
             <button type="submit" :disabled="sending"
-                    class="inline-flex w-full cursor-pointer items-center justify-center bg-violet-600 px-8 py-4 text-base font-semibold text-white transition-all hover:-translate-y-px hover:bg-violet-500 hover:shadow-lg disabled:cursor-wait disabled:opacity-60 {{ $buttonClass }}"
-                    style="border-radius:100px;">
+                    class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-wait disabled:opacity-60 {{ $buttonClass }}">
                 <span x-text="sending ? 'Even geduld…' : 'Bevestig mijn gesprek'"></span>
             </button>
         </form>

@@ -17,20 +17,8 @@
         // doorlopend genummerd, ongeacht of ze later van plaats wisselen.
         $sectionNumber = 0;
 
-        // De header is fixed (zweeft over de content). Een hero compenseert dat
-        // met eigen top-padding; begint een pagina zonder hero, dan zou de eerste
-        // sectie onder de menubalk schuiven. Compenseer met een spacer die de
-        // achtergrondkleur van de eerste sectie overneemt, zodat er geen andere
-        // kleurstrook boven de sectie verschijnt. Mobiel hoger: daar neemt de
-        // zwevende menubalk relatief meer ruimte in.
-        $firstSection   = $page->sections->first();
-        $startsWithHero = optional($firstSection)->section_type === 'hero';
-        $spacerBg       = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($firstSection?->content['background'] ?? null);
+        // De header is sticky (staat boven de inhoud), dus geen extra ruimte nodig.
     @endphp
-
-    @unless ($startsWithHero)
-        <div class="h-24 md:h-16 lg:h-20 {{ $spacerBg }}"></div>
-    @endunless
 
     @php
         // Verborgen blokken (schakelaar "Verbergen op de site") vallen weg; de rest kan
@@ -81,14 +69,14 @@
                 x-init="const h = location.hash.slice(1); if (anchors.includes(h)) active = h"
             >
                 <div class="relative z-10 {{ \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($swap['background']) }} px-6 pt-16 md:pt-20">
-                    <div class="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1" role="tablist">
+                    <div class="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm" role="tablist">
                         @foreach ($swap['members'] as $member)
                             <button
                                 type="button"
                                 role="tab"
                                 :aria-selected="active === @js($member['anchor'])"
                                 @click="active = @js($member['anchor'])"
-                                :class="active === @js($member['anchor']) ? 'bg-white text-[#050507]' : 'text-white/60 hover:text-white'"
+                                :class="active === @js($member['anchor']) ? 'bg-primary-600 text-white' : 'text-slate-600 hover:text-slate-900'"
                                 class="cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition-colors"
                             >{{ $member['label'] }}</button>
                         @endforeach

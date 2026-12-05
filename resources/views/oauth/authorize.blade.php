@@ -10,29 +10,29 @@
         * { box-sizing: border-box; }
         body {
             margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            background: #0f1117; color: #e5e7eb; padding: 24px;
+            background: #f1f5f9; color: #1e293b; padding: 24px;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
         }
         .card {
-            width: 100%; max-width: 440px; background: #171a23; border: 1px solid rgba(255,255,255,.08);
-            border-radius: 16px; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,.4);
+            width: 100%; max-width: 440px; background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 16px; padding: 32px; box-shadow: 0 10px 30px #cbd5e199;
         }
         .badge {
             width: 48px; height: 48px; border-radius: 12px; background: var(--brand);
             display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
             font-size: 22px; font-weight: 800; color: #fff;
         }
-        h1 { font-size: 20px; margin: 0 0 8px; color: #fff; }
-        p { font-size: 14px; line-height: 1.55; color: #9ca3af; margin: 0 0 16px; }
-        strong { color: #e5e7eb; }
+        h1 { font-size: 20px; margin: 0 0 8px; color: #0f172a; }
+        p { font-size: 14px; line-height: 1.55; color: #475569; margin: 0 0 16px; }
+        strong { color: #0f172a; }
         .scopes { list-style: none; padding: 0; margin: 0 0 24px; }
         .scopes li {
-            display: flex; align-items: center; gap: 10px; font-size: 14px; color: #d1d5db;
-            padding: 10px 14px; background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.25);
+            display: flex; align-items: center; gap: 10px; font-size: 14px; color: #334155;
+            padding: 10px 14px; background: #f5f3ff; border: 1px solid #ddd6fe;
             border-radius: 10px; margin-bottom: 8px;
         }
         .scopes li::before { content: "✓"; color: var(--brand); font-weight: 800; }
-        .who { font-size: 13px; color: #6b7280; margin-bottom: 24px; }
+        .who { font-size: 13px; color: #64748b; margin-bottom: 24px; }
         .actions { display: flex; gap: 12px; }
         button {
             flex: 1; cursor: pointer; border: none; border-radius: 10px; padding: 12px 16px;
@@ -40,8 +40,8 @@
         }
         .approve { background: var(--brand); color: #fff; }
         .approve:hover { background: var(--brand-dark); }
-        .deny { background: transparent; color: #9ca3af; border: 1px solid rgba(255,255,255,.15); }
-        .deny:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+        .deny { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+        .deny:hover { color: #0f172a; border-color: #94a3b8; }
         form { margin: 0; flex: 1; display: flex; }
     </style>
 </head>

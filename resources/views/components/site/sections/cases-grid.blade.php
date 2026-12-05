@@ -28,22 +28,20 @@
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
 
         @if (! empty($content['heading']))
-            <div class="mx-auto mb-14 max-w-4xl text-center">
+            <div class="mx-auto mb-12 max-w-3xl text-center">
                 @if (! empty($content['eyebrow']))
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-3 py-1">
-                        <span class="text-xs font-semibold tracking-wider text-cyan-400">{{ $content['eyebrow'] }}</span>
-                    </div>
+                    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
                 @endif
                 @if ($isFirst)
-                    <h1 class="text-4xl font-black tracking-tight text-white md:text-5xl mb-8">{{ $content['heading'] }}</h1>
+                    <h1 class="mb-8 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">{{ $content['heading'] }}</h1>
                 @else
-                    <h2 class="text-3xl font-black tracking-tight text-white md:text-4xl">{{ $content['heading'] }}</h2>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
                 @endif
                 @if (! empty($content['intro']))
-                    <div class="prose prose-invert mx-auto mt-4 prose-p:text-white/50">{!! $content['intro'] !!}</div>
+                    <div class="prose prose-lg mx-auto mt-5 prose-p:leading-relaxed prose-p:text-slate-600">{!! $content['intro'] !!}</div>
                 @endif
             </div>
         @endif
@@ -53,10 +51,10 @@
                 @foreach ($cases as $case)
                     <a
                         href="{{ $case->publicUrl() }}"
-                        class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.06] hover:shadow-[0_0_0_1px_rgba(34,211,238,0.1),0_8px_40px_rgba(34,211,238,0.04)]"
+                        class="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary-300"
                     >
                         @if ($case->featured)
-                            <div class="absolute right-3 top-3 z-10 rounded-full bg-primary-600/90 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur-sm">
+                            <div class="absolute right-3 top-3 z-10 rounded-full bg-primary-600 px-2.5 py-0.5 text-xs font-semibold text-white">
                                 Uitgelicht
                             </div>
                         @endif
@@ -73,35 +71,35 @@
                                 </picture>
                             </div>
                         @else
-                            <div class="aspect-video w-full bg-gradient-to-br from-primary-600/20 to-cyan-400/10"></div>
+                            <div class="aspect-video w-full bg-primary-100"></div>
                         @endif
 
                         <div class="flex flex-1 flex-col p-6">
                             @if ($case->industry)
-                                <div class="mb-3 inline-flex items-center gap-1.5 self-start rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-2.5 py-0.5">
-                                    <span class="text-xs font-semibold tracking-wide text-cyan-400">{{ $case->industry }}</span>
+                                <div class="mb-3 inline-flex items-center gap-1.5 self-start rounded-full bg-primary-100 px-2.5 py-0.5">
+                                    <span class="text-xs font-semibold tracking-wide text-primary-700">{{ $case->industry }}</span>
                                 </div>
                             @endif
 
-                            <h3 class="text-lg font-bold text-white">{{ $case->title }}</h3>
+                            <h3 class="text-lg font-bold text-slate-900">{{ $case->title }}</h3>
 
                             @if ($case->client)
-                                <p class="mt-0.5 text-sm text-white/40">{{ $case->client }}</p>
+                                <p class="mt-0.5 text-sm text-slate-500">{{ $case->client }}</p>
                             @endif
 
                             @if ($case->excerpt)
-                                <p class="mt-3 flex-1 text-sm leading-relaxed text-white/50 line-clamp-3">{{ $case->excerpt }}</p>
+                                <p class="mt-3 line-clamp-3 flex-1 leading-relaxed text-slate-600">{{ $case->excerpt }}</p>
                             @endif
 
                             @if (! empty($case->tags))
                                 <div class="mt-4 flex flex-wrap gap-1.5">
                                     @foreach ($case->tags as $tag)
-                                        <span class="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs text-white/50">{{ $tag }}</span>
+                                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{{ $tag }}</span>
                                     @endforeach
                                 </div>
                             @endif
 
-                            <div class="mt-5 flex items-center gap-1.5 text-sm font-semibold text-white/50 transition-colors group-hover:text-white">
+                            <div class="mt-5 flex items-center gap-1.5 text-sm font-semibold text-primary-700 transition-colors group-hover:text-primary-900">
                                 Lees case study
                                 <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -114,24 +112,18 @@
         @endif
 
         @if (! empty($ctas))
-            <div class="mt-12 flex flex-wrap justify-center gap-3">
+            <div class="mt-12 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                 @foreach ($ctas as $cta)
                     @php $variant = $cta['variant'] ?? 'primary'; @endphp
                     @if ($variant === 'primary')
                         <a
                             href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}"
-                            class="cursor-pointer px-7 py-3.5 text-sm font-semibold transition-all"
-                            style="background:#fff; color:#000; border-radius:100px;"
-                            onmouseenter="this.style.background='rgba(255,255,255,0.92)'; this.style.boxShadow='0 0 40px rgba(255,255,255,0.2),0 8px 30px rgba(0,0,0,0.4)'; this.style.transform='translateY(-1px)'"
-                            onmouseleave="this.style.background='#fff'; this.style.boxShadow=''; this.style.transform=''"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700"
                         >{{ $cta['label'] ?? '' }}</a>
                     @else
                         <a
                             href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}"
-                            class="cursor-pointer px-7 py-3.5 text-sm font-semibold transition-all"
-                            style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); border-radius:100px;"
-                            onmouseenter="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='#fff'; this.style.transform='translateY(-1px)'"
-                            onmouseleave="this.style.background='rgba(255,255,255,0.06)'; this.style.borderColor='rgba(255,255,255,0.1)'; this.style.color='rgba(255,255,255,0.7)'; this.style.transform=''"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400"
                         >{{ $cta['label'] ?? '' }}</a>
                     @endif
                 @endforeach

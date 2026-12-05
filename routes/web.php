@@ -25,6 +25,27 @@ Route::post('/omzetcheck', [OmzetcheckController::class, 'store'])
     ->middleware('throttle:20,1')
     ->name('omzetcheck.store');
 
+// VOORBEELD (lokaal): lichte homepage, naast het donkere ontwerp. Enkel in local.
+Route::get('/voorbeeld-licht', function () {
+    abort_unless(app()->environment('local'), 404);
+
+    return view('pages.previews.licht-home');
+});
+
+// VOORBEELD (lokaal): lichte homepage rond de cyclus. Enkel in local.
+Route::get('/voorbeeld-cyclus', function () {
+    abort_unless(app()->environment('local'), 404);
+
+    return view('pages.previews.cyclus-home');
+});
+
+// VOORBEELD (lokaal): pagina Pakketten in het lichte design. Enkel in local.
+Route::get('/voorbeeld-pakketten', function () {
+    abort_unless(app()->environment('local'), 404);
+
+    return view('pages.previews.cyclus-pakketten');
+});
+
 // Eigen kalender (GET /boeking/tijdstippen, POST /boeking) komt uit de core.
 
 // Filament is het enige login-systeem; de korte /login redirect ernaartoe.

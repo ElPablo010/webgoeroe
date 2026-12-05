@@ -12,18 +12,18 @@ return [
         'nl' => 'NL',
     ],
 
-    // Dark-mode design: 'dark' is de standaard. 'light' is een iets lichtere
-    // donkere tint (kaarten), 'white' de uitzondering. Alles behalve wit is donker.
     'backgrounds' => [
+        // Licht design (12/2026). De sleutels blijven zoals ze in de database staan
+        // ('dark' is de standaard en is nu wit): nooit hernoemen, enkel de kleuren.
         'default' => 'dark',
         'options' => [
-            'dark' => ['label' => 'Donker (standaard)', 'classes' => 'bg-[#050507] text-white'],
-            'light' => ['label' => 'Donker licht (kaarten)', 'classes' => 'bg-[#0c0c10] text-white'],
-            'primary' => ['label' => 'Primair (merkkleur)', 'classes' => 'bg-[#050507] text-white'],   // donker, consistentie over de pagina
-            'white' => ['label' => 'Wit (uitzonderlijk)', 'classes' => 'bg-white text-slate-900'],
-            'transparent' => ['label' => 'Transparant', 'classes' => 'bg-transparent text-white'],
+            'dark' => ['label' => 'Wit (standaard)', 'classes' => 'bg-white text-slate-900'],
+            'light' => ['label' => 'Lichtgrijs', 'classes' => 'bg-slate-100 text-slate-900'],
+            'primary' => ['label' => 'Lichtpaars (merkkleur)', 'classes' => 'bg-primary-50 text-slate-900'],
+            'white' => ['label' => 'Wit', 'classes' => 'bg-white text-slate-900'],
+            'transparent' => ['label' => 'Transparant', 'classes' => 'bg-transparent text-slate-900'],
         ],
-        'dark' => ['dark', 'light', 'primary', 'transparent'],
+        'dark' => [],
     ],
 
     // Blokken: calculator, case_results en cases_grid (eigen aan deze site) en de

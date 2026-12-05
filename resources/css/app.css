@@ -24,6 +24,14 @@
     --color-primary-900: #4c1d95;
     --color-primary-950: #2e1065;
 
+    /* Tweede merkkleur: het blauw van de pijl in het logo (#17a5d6). Vervangt
+       groen op vinkjes en positieve labels; knoppen en titels blijven paars. */
+    --color-accent-50:  #ecf8fd;
+    --color-accent-100: #d3effa;
+    --color-accent-500: #17a5d6;
+    --color-accent-600: #0e8bb9;
+    --color-accent-700: #0b6f95;
+
     /* Cyan accent — gebruik als highlight naast primary */
     --color-cyan-300: #67e8f9;
     --color-cyan-400: #22d3ee;
@@ -115,12 +123,11 @@ html { scroll-behavior: smooth; }
 /* Verberg Alpine.js x-cloak elementen tot Alpine initialiseert */
 [x-cloak] { display: none !important; }
 
-/* Opsommingen: overal een bolletje in de accentkleur (cyaan), iets groter dan
-   standaard, zodat lijsten op de donkere achtergrond leesbaar zijn. Bewust een
-   bolletje en geen vinkje: een vinkje betekent "goed/voordeel" en hoort enkel
-   bij lijsten met voordelen (zoals bij de boeking). Op wit een donkerdere tint. */
-.prose { --tw-prose-bullets: var(--color-cyan-600); }
-.prose.prose-invert { --tw-prose-bullets: var(--color-cyan-400); }
+/* Opsommingen: overal een bolletje in de merkkleur (paars), iets groter dan
+   standaard. Bewust een bolletje en geen vinkje: een vinkje betekent
+   "goed/voordeel" en hoort enkel bij lijsten met voordelen (zoals bij de boeking). */
+.prose { --tw-prose-bullets: var(--color-primary-600); --tw-prose-links: var(--color-primary-700); }
+.prose.prose-invert { --tw-prose-bullets: var(--color-primary-300); }
 .prose ul > li::marker { font-size: 1.25em; }
 
 /* De editor (Tiptap) zet de tekst van elk lijstitem in een <p>. Typography ziet
@@ -139,8 +146,8 @@ html { scroll-behavior: smooth; }
     --cmp-line: var(--color-slate-200);
     --cmp-bg: #fff;
     --cmp-hover: var(--color-slate-50);
-    --cmp-accent: var(--color-cyan-600);
-    --cmp-accent-bg: color-mix(in srgb, var(--color-cyan-500) 9%, #fff);
+    --cmp-accent: var(--color-primary-600);
+    --cmp-accent-bg: color-mix(in srgb, var(--color-primary-500) 8%, #fff);
 }
 .wg-compare--dark {
     --cmp-text: rgb(255 255 255 / 0.85);
@@ -174,7 +181,7 @@ html { scroll-behavior: smooth; }
     position: absolute; left: 50%; top: -0.6rem; transform: translate(-50%, -100%);
     padding: 0.15rem 0.7rem; border-radius: 999px; white-space: nowrap;
     font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-    background: var(--cmp-accent); color: var(--color-slate-950);
+    background: var(--cmp-accent); color: #fff;
 }
 .wg-compare tbody tr:last-child td.is-featured { border-bottom: 2px solid var(--cmp-accent); border-bottom-left-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
 .wg-compare__check { display: flex; align-items: baseline; gap: 0.55rem; }
@@ -205,4 +212,19 @@ html { scroll-behavior: smooth; }
         background: linear-gradient(to right, transparent, var(--cmp-bg));
     }
     .wg-compare.is-end::after { opacity: 0; }
+}
+
+/* Klantenstrook: één rij die doorschuift, met zachte randen links en rechts. */
+.wg-logo-slider {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.wg-logo-track { animation: wg-logo-slide var(--wg-logo-duration, 35s) linear infinite; }
+.wg-logo-slider:hover .wg-logo-track { animation-play-state: paused; }
+@keyframes wg-logo-slide {
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wg-logo-slider { overflow-x: auto; }
+    .wg-logo-track { animation: none; }
 }

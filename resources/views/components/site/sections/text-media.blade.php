@@ -2,7 +2,6 @@
 
 @php
     $bg        = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($content['background'] ?? null);
-    $isDark    = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::isDark($content['background'] ?? null);
     $isFirst   = $content['is_first'] ?? false;
     $mediaType = $content['media_type'] ?? 'image';
     $mediaSide = $content['media_side'] ?? 'right';
@@ -23,44 +22,35 @@
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
 
         {{-- Tekst --}}
         <div class="{{ $textOrder }}">
             @if (! empty($content['eyebrow']))
-                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.07] px-3 py-1">
-                    <span class="text-xs font-semibold tracking-wider text-cyan-400">{{ $content['eyebrow'] }}</span>
-                </div>
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
             @endif
             @if (! empty($content['heading']))
                 @if ($isFirst)
-                    <h1 class="text-4xl font-black tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }} md:text-5xl mb-8">{{ $content['heading'] }}</h1>
+                    <h1 class="mb-8 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">{{ $content['heading'] }}</h1>
                 @else
-                    <h2 class="text-3xl font-black tracking-tight {{ $isDark ? 'text-white' : 'text-slate-900' }} md:text-4xl">{{ $content['heading'] }}</h2>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
                 @endif
             @endif
             @if (! empty($content['intro']))
-                <div class="prose mt-4 max-w-none {{ $isDark ? 'prose-invert prose-p:text-white/50' : '' }}">{!! $content['intro'] !!}</div>
+                <div class="prose prose-lg mt-5 max-w-none prose-p:leading-relaxed prose-p:text-slate-600">{!! $content['intro'] !!}</div>
             @endif
             @if (! empty($ctas))
-                <div class="mt-8 flex flex-wrap gap-3">
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     @foreach ($ctas as $cta)
                         @php
                             $btnClass = match ($cta['variant'] ?? 'primary') {
-                                'secondary' => $isDark
-                                    ? 'bg-white/[0.08] border border-white/15 text-white hover:bg-white/[0.14]'
-                                    : 'bg-slate-100 text-slate-900 hover:bg-slate-200',
-                                'ghost' => $isDark
-                                    ? 'border border-white/20 text-white/70 hover:bg-white/[0.06] hover:text-white'
-                                    : 'border border-slate-300 text-slate-700 hover:border-primary-400 hover:text-primary-700',
-                                default => $isDark
-                                    ? 'bg-white text-[#050507] hover:bg-white/90'
-                                    : 'bg-primary-600 text-white hover:bg-primary-700',
+                                'secondary', 'ghost' => 'border border-slate-300 bg-white text-slate-800 hover:border-slate-400',
+                                default => 'bg-primary-600 text-white shadow-lg shadow-primary-600/25 hover:bg-primary-700',
                             };
                         @endphp
                         <a
                             href="{{ \Webgoeroe\Core\Support\Url::resolveCtaHref($cta) }}"
-                            class="cursor-pointer rounded-full px-6 py-3 text-sm font-semibold transition-all {{ $btnClass }}"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center px-7 py-3.5 text-[15px] font-semibold transition hover:-translate-y-0.5 {{ $btnClass }}"
                         >{{ $cta['label'] ?? '' }}</a>
                     @endforeach
                 </div>
@@ -75,7 +65,7 @@
                     $ytId = $m[1] ?? null;
                 @endphp
                 @if ($ytId)
-                    <div class="aspect-video overflow-hidden rounded-2xl {{ $isDark ? 'shadow-[0_0_0_1px_rgba(255,255,255,0.06)]' : 'shadow-lg' }}">
+                    <div class="aspect-video overflow-hidden rounded-2xl shadow-lg">
                         <iframe
                             src="https://www.youtube.com/embed/{{ $ytId }}"
                             class="h-full w-full"
@@ -105,12 +95,12 @@
                     <img
                         src="{{ $mediaSrc }}"
                         alt="{{ $content['media']['alt'] ?? '' }}"
-                        class="w-full rounded-2xl object-cover {{ $isDark ? 'shadow-[0_0_0_1px_rgba(255,255,255,0.06)]' : 'shadow-lg' }}"
+                        class="w-full rounded-2xl object-cover shadow-lg"
                         loading="lazy"
                     >
                 </picture>
             @else
-                <div class="aspect-video w-full rounded-2xl {{ $isDark ? 'border border-white/[0.06] bg-white/[0.03]' : 'bg-slate-100' }}"></div>
+                <div class="aspect-video w-full rounded-2xl bg-slate-100"></div>
             @endif
         </div>
     </div>

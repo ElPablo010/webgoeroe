@@ -23,7 +23,7 @@
                     @endforeach
                     <div>
                         <button type="submit" wire:loading.attr="disabled" wire:target="expand"
-                                class="cursor-pointer rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#050507] transition-all hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60">
+                                class="cursor-pointer rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
                             {{ $form->brief_label ?: __('Verder') }}
                         </button>
                     </div>
@@ -37,13 +37,13 @@
              x-effect="document.body.classList.toggle('overflow-hidden', $wire.open)"
              @keydown.escape.window="$wire.open = false"
              @if ($layout === 'popup') @core-form-open.window="if ($event.detail.id == {{ $form->getKey() }}) $wire.open = true" @endif
-             class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm sm:items-center"
+             class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center"
              role="dialog" aria-modal="true" aria-label="{{ $form->name }}" data-core-form-popup="{{ $form->getKey() }}">
-            <div class="relative my-8 w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#0b0b10] p-6 text-left text-white shadow-2xl sm:p-8" @click.outside="$wire.open = false">
-                <button type="button" @click="$wire.open = false" class="absolute right-4 top-4 cursor-pointer rounded-full p-2 text-white/50 hover:bg-white/[0.06] hover:text-white" aria-label="{{ __('Sluiten') }}">
+            <div class="relative my-8 w-full max-w-2xl rounded-2xl bg-white p-6 text-left text-slate-900 shadow-2xl ring-1 ring-slate-200 sm:p-8" @click.outside="$wire.open = false">
+                <button type="button" @click="$wire.open = false" class="absolute right-4 top-4 cursor-pointer rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="{{ __('Sluiten') }}">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h2 class="mb-6 pr-8 text-xl font-bold">{{ $form->name }}</h2>
+                <h2 class="mb-6 pr-8 text-xl font-bold text-slate-900">{{ $form->name }}</h2>
 
                 @if ($sent)
                     @include('livewire.forms.partials.custom-form-success')

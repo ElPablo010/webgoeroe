@@ -45,7 +45,7 @@ it('renders the text, reviews and booking blocks', function () {
 
     get('/core')
         ->assertOk()
-        ->assertSee('min-h-[60vh]', escape: false)
+        ->assertSee('min-h-[55vh]', escape: false)
         ->assertSee('Doorlopende inhoud.')
         ->assertSee('Van 3 naar 14 aanvragen')
         ->assertSee('Kevin D.')

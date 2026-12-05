@@ -97,25 +97,25 @@
     aria-label="Cookievoorkeuren"
 >
     <div @class([
-        'w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#0a0a0d] shadow-2xl shadow-black/50',
+        'w-full max-w-2xl rounded-2xl bg-white shadow-2xl shadow-slate-900/20 ring-1 ring-slate-200',
         'p-4' => $compact,
         'p-6' => ! $compact,
     ])>
         @if ($compact)
-        <p class="text-sm text-white/60">
+        <p class="text-[15px] text-slate-600">
             We gebruiken cookies voor statistieken en advertenties.
-            <a href="/cookiebeleid" class="text-cyan-400 hover:underline">Cookiebeleid</a>
+            <a href="/cookiebeleid" class="font-semibold text-primary-700 hover:text-primary-900">Cookiebeleid</a>
         </p>
         @else
         <div class="mb-3 flex items-start gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-cyan-400">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
                 <x-lucide-cookie class="h-4.5 w-4.5" />
             </span>
             <div>
-                <div class="font-semibold text-white">Wij respecteren jouw privacy</div>
-                <p class="mt-1 text-sm text-white/50">
+                <div class="font-bold text-slate-900">Wij respecteren jouw privacy</div>
+                <p class="mt-1 text-[15px] leading-relaxed text-slate-600">
                     We gebruiken cookies om onze site goed te laten werken en, met jouw toestemming, om bezoekersstatistieken
-                    te verzamelen. Lees ons <a href="/cookiebeleid" class="text-cyan-400 hover:underline">cookiebeleid</a> voor meer info.
+                    te verzamelen. Lees ons <a href="/cookiebeleid" class="font-semibold text-primary-700 hover:text-primary-900">cookiebeleid</a> voor meer info.
                 </p>
             </div>
         </div>
@@ -126,19 +126,19 @@
                  banner als geheel, niet als een tweede animatie erbovenop. --}}
             x-show="detailed"
             x-cloak
-            class="mt-4 space-y-3 rounded-xl border border-white/[0.06] bg-white/[0.03] p-4"
+            class="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
         >
             <div class="flex items-center justify-between gap-4">
                 <div>
-                    <div class="text-sm font-medium text-white/80">Functionele cookies</div>
-                    <div class="text-xs text-white/40">Noodzakelijk voor de werking van de website</div>
+                    <div class="text-sm font-semibold text-slate-800">Functionele cookies</div>
+                    <div class="text-sm text-slate-500">Noodzakelijk voor de werking van de website</div>
                 </div>
-                <span class="text-xs font-medium text-white/30">Altijd actief</span>
+                <span class="text-sm font-medium text-slate-500">Altijd actief</span>
             </div>
             <div class="flex items-center justify-between gap-4">
                 <div>
-                    <div class="text-sm font-medium text-white/80">Analytische cookies</div>
-                    <div class="text-xs text-white/40">Helpen ons begrijpen hoe bezoekers de site gebruiken</div>
+                    <div class="text-sm font-semibold text-slate-800">Analytische cookies</div>
+                    <div class="text-sm text-slate-500">Helpen ons begrijpen hoe bezoekers de site gebruiken</div>
                 </div>
                 <button
                     type="button"
@@ -146,15 +146,15 @@
                     :aria-checked="prefs.analytics"
                     @click="prefs.analytics = ! prefs.analytics"
                     class="relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors"
-                    :class="prefs.analytics ? 'bg-cyan-500' : 'bg-white/10'"
+                    :class="prefs.analytics ? 'bg-primary-600' : 'bg-slate-300'"
                 >
                     <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform" :class="prefs.analytics ? 'translate-x-5' : 'translate-x-0'"></span>
                 </button>
             </div>
             <div class="flex items-center justify-between gap-4">
                 <div>
-                    <div class="text-sm font-medium text-white/80">Marketing cookies</div>
-                    <div class="text-xs text-white/40">Worden gebruikt om gepersonaliseerde advertenties te tonen</div>
+                    <div class="text-sm font-semibold text-slate-800">Marketing cookies</div>
+                    <div class="text-sm text-slate-500">Worden gebruikt om gepersonaliseerde advertenties te tonen</div>
                 </div>
                 <button
                     type="button"
@@ -162,7 +162,7 @@
                     :aria-checked="prefs.marketing"
                     @click="prefs.marketing = ! prefs.marketing"
                     class="relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors"
-                    :class="prefs.marketing ? 'bg-cyan-500' : 'bg-white/10'"
+                    :class="prefs.marketing ? 'bg-primary-600' : 'bg-slate-300'"
                 >
                     <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform" :class="prefs.marketing ? 'translate-x-5' : 'translate-x-0'"></span>
                 </button>
@@ -173,7 +173,7 @@
             <button
                 type="button"
                 @click="detailed = ! detailed"
-                class="flex cursor-pointer items-center gap-1 text-sm font-medium text-white/50 transition-colors hover:text-white"
+                class="flex cursor-pointer items-center gap-1 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900"
             >
                 <x-lucide-chevron-up x-show="detailed" class="h-4 w-4" />
                 <x-lucide-chevron-down x-show="! detailed" class="h-4 w-4" />
@@ -181,13 +181,13 @@
             </button>
 
             <div class="flex flex-wrap gap-2">
-                <button x-show="detailed" type="button" @click="savePreferences()" @class(["cursor-pointer rounded-lg border border-white/10 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06]", "px-3 py-1.5" => $compact, "px-4 py-2" => ! $compact])>
+                <button x-show="detailed" type="button" @click="savePreferences()" @class(["cursor-pointer rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-800 transition hover:border-slate-400", "px-4 py-1.5" => $compact, "px-5 py-2" => ! $compact])>
                     Voorkeuren opslaan
                 </button>
-                <button type="button" @click="rejectAll()" @class(["cursor-pointer rounded-lg border border-white/10 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06]", "px-3 py-1.5" => $compact, "px-4 py-2" => ! $compact])>
+                <button type="button" @click="rejectAll()" @class(["cursor-pointer rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-800 transition hover:border-slate-400", "px-4 py-1.5" => $compact, "px-5 py-2" => ! $compact])>
                     Weigeren
                 </button>
-                <button type="button" @click="acceptAll()" @class(["cursor-pointer rounded-lg bg-cyan-400 text-sm font-semibold text-[#050507] transition-colors hover:bg-cyan-300", "px-3 py-1.5" => $compact, "px-4 py-2" => ! $compact])>
+                <button type="button" @click="acceptAll()" @class(["cursor-pointer rounded-full bg-primary-600 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:bg-primary-700", "px-4 py-1.5" => $compact, "px-5 py-2" => ! $compact])>
                     Accepteren
                 </button>
             </div>

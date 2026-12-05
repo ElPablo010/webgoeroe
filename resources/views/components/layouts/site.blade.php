@@ -51,7 +51,7 @@
     <x-core::meta-pixel />
     <x-site.tracking-attribution />
 </head>
-<body class="min-h-screen bg-[#050507] text-white antialiased">
+<body class="min-h-screen bg-white text-slate-900 antialiased">
     @if ($isLanding)
         <x-site.landing-header />
     @else
@@ -65,7 +65,7 @@
         @auth
             <a
                 href="{{ $editUrl }}"
-                class="fixed right-4 top-20 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg transition hover:bg-violet-700"
+                class="fixed right-4 top-20 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg transition hover:bg-primary-700"
                 title="Bewerk deze pagina"
                 aria-label="Bewerk pagina"
             >
