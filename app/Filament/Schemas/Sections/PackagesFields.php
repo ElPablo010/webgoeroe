@@ -23,6 +23,10 @@ class PackagesFields
             ...HeadingFields::make(),
             TextInput::make('cta_label')->label('Linktekst naast de titel (optioneel)')->maxLength(60),
             PageLinkField::make(required: false),
+            TextInput::make('choose_field')
+                ->label('Knop "Kies …" op elke kaart (optioneel)')
+                ->helperText('Sleutel van het veld in het bestelformulier op de pagina, bv. websitepakket. De knop kiest dat pakket vooraf en brengt de bezoeker naar het formulier. Leeg = geen knop.')
+                ->maxLength(60),
             Repeater::make('packages')
                 ->label('Pakketten')
                 ->collapsible()->collapsed()

@@ -7,22 +7,27 @@
     $inputId = "cf-{$id}-{$field['key']}-{$context}";
     $input = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200';
     $custom = \Webgoeroe\Core\Core::formFields()->get($field['type']);
+    // Hangt een ander veld van dit antwoord af (voorwaarde), dan meteen bijwerken (core 0.69).
+    $live = collect($fields ?? [])->contains(fn ($other) => ($other['show_if']['field'] ?? null) === $field['key']);
+    $wire = $live ? 'wire:model.live' : 'wire:model';
 @endphp
-<div class="{{ $field['width'] === 'half' ? '' : 'sm:col-span-2' }}">
-    @if ($field['type'] === 'checkboxes')
+<div wire:key="field-{{ $id }}-{{ $field['key'] }}-{{ $context }}" class="{{ $field['width'] === 'half' ? '' : 'sm:col-span-2' }}">
+    @if ($custom && $custom::ownsLabel())
+        @include($custom::view(), ['field' => $field, 'model' => $model, 'inputId' => $inputId, 'classes' => $input, 'context' => $context, 'live' => $live, 'formId' => $id, 'formFields' => $fields ?? [], 'formAnswers' => (array) ($answers[$id] ?? [])])
+    @elseif ($field['type'] === 'checkboxes')
         <p class="mb-1.5 block text-sm font-semibold text-slate-800">
             {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
         </p>
         <div class="grid gap-2 sm:grid-cols-2">
             @foreach ($field['options'] as $option)
                 <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
-                    <input type="checkbox" value="{{ $option }}" wire:model="{{ $model }}" class="h-4 w-4 rounded border-slate-300 bg-white text-primary-600 focus:ring-primary-200">
+                    <input type="checkbox" value="{{ $option }}" {!! $wire !!}="{{ $model }}" class="h-4 w-4 rounded border-slate-300 bg-white text-primary-600 focus:ring-primary-200">
                     {{ $option }}
                 </label>
             @endforeach
         </div>
     @else
-        @if ($custom && $custom::hasOptions())
+        @if ($custom && $custom::hasOptions() && ! $custom::ownsLabel())
             <p class="mb-1.5 block text-sm font-semibold text-slate-800">
                 {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
             </p>
@@ -33,11 +38,11 @@
         @endif
 
         @if ($custom)
-            @include($custom::view(), ['field' => $field, 'model' => $model, 'inputId' => $inputId, 'classes' => $input, 'context' => $context])
+            @include($custom::view(), ['field' => $field, 'model' => $model, 'inputId' => $inputId, 'classes' => $input, 'context' => $context, 'live' => $live])
         @elseif ($field['type'] === 'textarea')
             <textarea id="{{ $inputId }}" rows="4" wire:model="{{ $model }}" placeholder="{{ $field['placeholder'] }}" class="{{ $input }}"></textarea>
         @elseif ($field['type'] === 'select')
-            <select id="{{ $inputId }}" wire:model="{{ $model }}" class="{{ $input }}">
+            <select id="{{ $inputId }}" {!! $wire !!}="{{ $model }}" class="{{ $input }}">
                 <option value="">Maak een keuze</option>
                 @foreach ($field['options'] as $option)
                     <option value="{{ $option }}">{{ $option }}</option>

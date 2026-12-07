@@ -75,4 +75,15 @@
         </script>
         @endscript
     @endif
+
+    @script
+    <script>
+        // Knoppen als "Kies Groei" (browserevent core-form-preset) kiezen een antwoord vooraf (core 0.69).
+        window.addEventListener('core-form-preset', async (event) => {
+            await $wire.preset(event.detail.key, event.detail.value);
+            // Livewire laat de reeds aangeraakte keuzerondjes staan: zet ze gelijk met wat de server koos.
+            $wire.$el.querySelectorAll('input[type=radio], input[type=checkbox]').forEach((input) => { input.checked = input.hasAttribute('checked'); });
+        });
+    </script>
+    @endscript
 </div>

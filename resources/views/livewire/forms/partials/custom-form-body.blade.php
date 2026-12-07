@@ -23,7 +23,7 @@
 
 <form wire:submit="submit" wire:key="custom-form-{{ $id }}-{{ $context }}" class="grid gap-4 sm:grid-cols-2">
     @if (count($steps) > 1)
-        <div class="sm:col-span-2" data-core-form-progress>
+        <div class="scroll-mt-24 sm:col-span-2" data-core-form-progress>
             <p class="mb-2 text-sm font-medium text-slate-700">
                 {{ __('Stap :current van :total', ['current' => $step + 1, 'total' => count($steps)]) }}
                 @if (filled($steps[$step]['title'] ?? null))<span class="text-slate-500">— {{ $steps[$step]['title'] }}</span>@endif
