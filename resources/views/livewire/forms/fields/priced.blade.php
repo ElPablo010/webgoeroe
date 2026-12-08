@@ -27,17 +27,19 @@
         @foreach ($choices as $choice)
             @php $price = \Webgoeroe\Core\Support\FormPricing::tile($field, $choice, $visibleAnswers); @endphp
             <label class="{{ $tile }}">
-                <span class="flex items-center gap-2.5">
+                <span class="flex items-start gap-2.5">
                     @if ($multiple)
-                        <input type="checkbox" value="{{ $choice['label'] }}" @checked(in_array($choice['label'], (array) $current, true)) wire:model.live="{{ $model }}" class="h-4 w-4 rounded accent-primary-600">
+                        <input type="checkbox" value="{{ $choice['label'] }}" @checked(in_array($choice['label'], (array) $current, true)) wire:model.live="{{ $model }}" class="mt-1 h-4 w-4 shrink-0 rounded accent-primary-600">
                     @else
-                        <input type="radio" name="{{ $inputId }}" value="{{ $choice['label'] }}" @checked($current === $choice['label']) wire:model.live="{{ $model }}" class="h-4 w-4 accent-primary-600">
+                        <input type="radio" name="{{ $inputId }}" value="{{ $choice['label'] }}" @checked($current === $choice['label']) wire:model.live="{{ $model }}" class="mt-1 h-4 w-4 shrink-0 accent-primary-600">
                     @endif
-                    {{ $choice['label'] }}
+                    <span class="flex flex-col">
+                        <span>{{ $choice['label'] }}</span>
+                        @if ($price['text'] !== '')
+                            <span class="whitespace-nowrap text-sm font-medium {{ $price['free'] ? 'text-accent-700' : 'text-slate-500' }}">{{ $price['text'] }}</span>
+                        @endif
+                    </span>
                 </span>
-                @if ($price['text'] !== '')
-                    <span class="text-sm font-medium {{ $price['free'] ? 'text-accent-700' : 'text-slate-500' }}">{{ $price['text'] }}</span>
-                @endif
             </label>
         @endforeach
     </div>
