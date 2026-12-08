@@ -60,8 +60,10 @@
                     @endif
                     @if (! empty($content['choose_field']))
                         {{-- Kiest het pakket vooraf in het bestelformulier (browserevent van de core, 0.69). --}}
+                        <div class="{{ empty($p['term']) ? 'mt-auto pt-8' : 'mt-5' }}">
                         <a href="#aanvraag" onclick="window.dispatchEvent(new CustomEvent('core-form-preset', { detail: { key: @js($content['choose_field']), value: @js($p['name']) } }))"
-                           class="{{ empty($p['term']) ? 'mt-auto pt-6' : 'mt-5' }} inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold transition hover:-translate-y-0.5 {{ $hl ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/25 hover:bg-primary-700' : 'border border-slate-300 bg-white text-slate-800 hover:border-slate-400' }}">Kies {{ $p['name'] }}</a>
+                           class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold transition hover:-translate-y-0.5 {{ $hl ? 'border border-transparent bg-primary-600 text-white shadow-lg shadow-primary-600/25 hover:bg-primary-700' : 'border border-slate-300 bg-white text-slate-800 hover:border-slate-400' }}">Kies {{ $p['name'] }}</a>
+                        </div>
                     @endif
                 </article>
             @endforeach
