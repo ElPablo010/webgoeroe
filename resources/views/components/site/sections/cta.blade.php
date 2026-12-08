@@ -4,6 +4,11 @@
     $bgKey   = $content['background'] ?? 'primary';
     $bg      = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($bgKey);
     $isFirst = $content['is_first'] ?? false;
+    // De pagina vergelijkt met de standaardachtergrond als er niets gekozen is,
+    // maar dit blok valt dan terug op 'primary'. Enkel inkorten als de echte
+    // achtergrond dezelfde is, anders kleeft het blok tegen de vorige sectie.
+    $sameBg  = ! empty($content['same_bg_as_previous'])
+        && ($bgKey === (\Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::default()) || ! empty($content['background']));
     $ctas    = $content['ctas'] ?? [];
     $note    = $content['note'] ?? '';
     // Optionele afbeelding: tekst links, beeld rechts (op gsm erboven).
@@ -13,7 +18,7 @@
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="px-6 {{ ! empty($content['same_bg_as_previous']) ? 'pt-0 pb-20 md:pb-24' : 'py-20 md:py-24' }}">
+    <div class="px-6 {{ $sameBg ?'pt-0 pb-20 md:pb-24' : 'py-20 md:py-24' }}">
 
         {{-- Afsluitend paars CTA-blok --}}
         <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-primary-600 px-8 py-14 text-white shadow-2xl shadow-primary-600/30 {{ $hasImage ? 'text-center md:px-12 md:text-left' : 'text-center md:px-16' }}">
