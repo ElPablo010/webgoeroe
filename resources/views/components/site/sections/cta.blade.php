@@ -23,7 +23,7 @@
             <div>
             {{-- Eyebrow --}}
             @if (! empty($content['eyebrow']))
-                <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-100">{{ $content['eyebrow'] }}</p>
+                <x-core::eyebrow :content="$content" class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-100" />
             @endif
 
             {{-- Heading --}}

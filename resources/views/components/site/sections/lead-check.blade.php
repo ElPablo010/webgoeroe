@@ -11,7 +11,7 @@
     <div class="mx-auto max-w-3xl px-6 py-20 md:py-24">
         <div class="text-center">
             @if (! empty($content['eyebrow']))
-                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
+                <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
             @endif
             @if (! empty($content['heading']))
                 @if ($isFirst)

@@ -15,7 +15,7 @@
         @if (! empty($content['heading']))
             <div class="mx-auto mb-12 max-w-3xl text-center">
                 @if (! empty($content['eyebrow']))
-                    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
+                    <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
                 @endif
                 <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
                 @if (! empty($content['intro']))

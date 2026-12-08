@@ -12,7 +12,7 @@
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
             @if (! empty($content['eyebrow']))
-                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-300">{{ $content['eyebrow'] }}</p>
+                <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-300" />
             @endif
             @if (! empty($content['heading']))
                 @if ($isFirst)

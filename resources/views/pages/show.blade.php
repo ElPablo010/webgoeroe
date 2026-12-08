@@ -36,7 +36,8 @@
             $content = $section->content ?? [];
             $swap = $swapGroups[$loop->index] ?? null;
 
-            $content['is_first'] = $loop->first;
+            // Eerste blok levert de H1: de titel, of de boventitel als het blok dat instelt (core 0.70).
+            $content = \Webgoeroe\Core\Support\SectionHeading::prepare($content, $loop->first);
             // Zelfde achtergrond als het vorige blok? Dan kan een blok zijn
             // bovenmarge inkorten, anders stapelen twee paddings zich op. In een
             // wisselpaar is "het vorige" voor beide blokken het blok vóór het paar.

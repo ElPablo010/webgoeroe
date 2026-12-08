@@ -33,7 +33,7 @@
         @if (! empty($content['heading']))
             <div class="mx-auto mb-12 max-w-3xl text-center">
                 @if (! empty($content['eyebrow']))
-                    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
+                    <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
                 @endif
                 @if ($isFirst)
                     <h1 class="mb-8 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">{{ $content['heading'] }}</h1>

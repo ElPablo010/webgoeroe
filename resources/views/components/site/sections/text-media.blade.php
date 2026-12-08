@@ -27,7 +27,7 @@
         {{-- Tekst --}}
         <div class="{{ $textOrder }}">
             @if (! empty($content['eyebrow']))
-                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600">{{ $content['eyebrow'] }}</p>
+                <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
             @endif
             @if (! empty($content['heading']))
                 @if ($isFirst)
