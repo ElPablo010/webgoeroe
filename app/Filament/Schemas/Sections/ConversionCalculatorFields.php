@@ -3,7 +3,9 @@
 namespace App\Filament\Schemas\Sections;
 
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Fieldset;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
@@ -37,10 +39,10 @@ class ConversionCalculatorFields
                 ]),
 
             Repeater::make('sectors')
-                ->label('Sectoren (vullen sluitratio en klantwaarde voor)')
+                ->label('Sectoren')
                 ->schema([
                     TextInput::make('key')
-                        ->label('Sleutel (voor ?sector=)')
+                        ->label('Sleutel (sector)')
                         ->required()
                         ->alphaDash()
                         ->maxLength(40),
@@ -61,8 +63,27 @@ class ConversionCalculatorFields
 
             Toggle::make('require_contact')
                 ->label('Eerst voornaam en e-mail vragen vóór het resultaat')
-                ->helperText('De inzending wordt een lead en gaat naar GoHighLevel (tag omzetcheck-ingevuld).')
+                ->helperText('De inzending wordt een lead in de admin.')
                 ->default(true),
+
+            Fieldset::make('Tekst bij het resultaat')
+                ->columns(1)
+                ->schema([
+                    TextInput::make('result_intro')
+                        ->label('Boven het bedrag')
+                        ->placeholder('Met dezelfde bezoekers loop je naar schatting mis')
+                        ->maxLength(160),
+                    TextInput::make('result_period')
+                        ->label('Onder het bedrag')
+                        ->placeholder('per jaar')
+                        ->maxLength(60),
+                    Textarea::make('result_text')
+                        ->label('Tekst daaronder')
+                        ->placeholder("Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.")
+                        ->helperText('Leeg = standaardtekst. {aantal} wordt het berekende aantal; een nieuwe regel blijft een nieuwe regel.')
+                        ->rows(3)
+                        ->maxLength(400),
+                ]),
 
             TextInput::make('disclaimer')
                 ->label('Voetnoot')

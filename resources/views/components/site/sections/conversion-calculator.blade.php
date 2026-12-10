@@ -176,12 +176,19 @@
                 </form>
             @endif
             <div x-show="unlocked" @if ($requireContact) style="display:none" @endif class="flex h-full min-w-0 flex-col justify-center rounded-2xl bg-primary-50 p-6 text-center ring-1 ring-primary-100 sm:p-8">
-                <p class="text-sm font-medium text-slate-600">Met dezelfde bezoekers loop je naar schatting mis</p>
+                <p class="text-sm font-medium text-slate-600">{{ ($content['result_intro'] ?? '') ?: 'Met dezelfde bezoekers loop je naar schatting mis' }}</p>
                 <p class="mt-2 text-4xl font-extrabold tracking-tight text-primary-700 sm:text-5xl" x-text="fmt(yearly)" aria-live="polite"></p>
-                <p class="mt-1 text-sm text-slate-600">per jaar</p>
+                <p class="mt-1 text-sm text-slate-600">{{ ($content['result_period'] ?? '') ?: 'per jaar' }}</p>
+                @php
+                    $resultText = ($content['result_text'] ?? '') ?: "Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.";
+                    $resultLines = preg_split('/\R/', trim($resultText));
+                @endphp
                 <p class="mt-4 text-sm text-slate-600">
-                    Dat zijn <span class="font-semibold text-slate-900" x-text="num(extraLeads, 1)"></span> extra aanvragen per maand.<br>
-                    Waar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.
+                    @foreach ($resultLines as $line)
+                        @php $parts = explode('{aantal}', $line, 2); @endphp
+                        {{ $parts[0] }}@if (count($parts) > 1)<span class="font-semibold text-slate-900" x-text="num(extraLeads, 1)"></span>{{ $parts[1] }}@endif
+                        @if (! $loop->last)<br>@endif
+                    @endforeach
                 </p>
 
                 @if (! empty($content['cta_label']) && $ctaHref !== '')
