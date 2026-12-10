@@ -50,6 +50,11 @@
             }
             $content['same_bg_as_previous'] = isset($previousBg) && $previousBg === $bgKey;
             $previousBg = $bgKey;
+            // Een hero heeft zijn eigen achtergrond (verloop of beeld): het blok
+            // erna telt nooit als "zelfde achtergrond".
+            if ($section->section_type === 'hero') {
+                $previousBg = '__hero';
+            }
 
             if ($section->section_type === 'hero') {
                 unset($content['number']);

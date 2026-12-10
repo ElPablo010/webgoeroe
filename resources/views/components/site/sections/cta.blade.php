@@ -17,7 +17,7 @@
     $hasImage = ! empty($image['src']);
 @endphp
 
-<x-site.sections.wrapper :content="$content" class="{{ $bg }}">
+<x-site.sections.wrapper :content="$content" :tighten="false" class="{{ $bg }}">
     <div class="px-6 {{ $sameBg ?'pt-0 pb-20 md:pb-24' : 'py-20 md:py-24' }}">
 
         {{-- Afsluitend paars CTA-blok --}}

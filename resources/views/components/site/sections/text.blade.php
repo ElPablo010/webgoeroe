@@ -9,7 +9,7 @@
     @php
         // Tabellen met een kopregel worden een vergelijking en breken uit de smalle kolom.
         $parts = \App\Support\ComparisonTable::split($content['body'] ?? '');
-        $proseClass = 'prose max-w-none prose-p:leading-relaxed [&_td]:px-3 [&_td]:align-top [&_th]:px-3 [&_th]:text-left [&_td:first-child]:pl-0 [&_th:first-child]:pl-0';
+        $proseClass = 'prose prose-lg max-w-none prose-p:leading-relaxed [&_td]:px-3 [&_td]:align-top [&_th]:px-3 [&_th]:text-left [&_td:first-child]:pl-0 [&_th:first-child]:pl-0';
     @endphp
 
     <div class="mx-auto max-w-3xl px-6 pt-16 md:pt-24">
