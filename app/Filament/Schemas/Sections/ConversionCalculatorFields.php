@@ -20,6 +20,8 @@ use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
  */
 class ConversionCalculatorFields
 {
+    private const RESULT_TEXT = "Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.";
+
     public static function make(): array
     {
         return [
@@ -71,16 +73,19 @@ class ConversionCalculatorFields
                 ->schema([
                     TextInput::make('result_intro')
                         ->label('Boven het bedrag')
-                        ->placeholder('Met dezelfde bezoekers loop je naar schatting mis')
+                        ->default('Met dezelfde bezoekers loop je naar schatting mis')
+                        ->formatStateUsing(fn ($state) => filled($state) ? $state : 'Met dezelfde bezoekers loop je naar schatting mis')
                         ->maxLength(160),
                     TextInput::make('result_period')
                         ->label('Onder het bedrag')
-                        ->placeholder('per jaar')
+                        ->default('per jaar')
+                        ->formatStateUsing(fn ($state) => filled($state) ? $state : 'per jaar')
                         ->maxLength(60),
                     Textarea::make('result_text')
                         ->label('Tekst daaronder')
-                        ->placeholder("Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.")
-                        ->helperText('Leeg = standaardtekst. {aantal} wordt het berekende aantal; een nieuwe regel blijft een nieuwe regel.')
+                        ->default(self::RESULT_TEXT)
+                        ->formatStateUsing(fn ($state) => filled($state) ? $state : self::RESULT_TEXT)
+                        ->helperText('{aantal} wordt het berekende aantal; een nieuwe regel blijft een nieuwe regel.')
                         ->rows(3)
                         ->maxLength(400),
                 ]),
