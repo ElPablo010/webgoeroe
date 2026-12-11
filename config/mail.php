@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Global "To" Address (staging)
+    |--------------------------------------------------------------------------
+    |
+    | On the staging site every mail goes to one address only (cc/bcc are
+    | dropped by Laravel). Empty on production.
+    |
+    */
+
+    'to' => env('MAIL_ALWAYS_TO') ? ['address' => env('MAIL_ALWAYS_TO'), 'name' => null] : null,
+
 ];
