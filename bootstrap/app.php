@@ -14,7 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Testsite: enkel zichtbaar na inloggen in de admin (SITE_REQUIRE_LOGIN).
+        $middleware->web(append: [\App\Http\Middleware\RequireLogin::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

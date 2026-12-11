@@ -29,6 +29,13 @@ return [
     'env' => env('APP_ENV', 'production'),
 
     /*
+    | Test site (staging.dewebgoeroe.be): the public site is only visible after
+    | logging in to the admin. Never on production.
+    */
+
+    'require_login' => (bool) env('SITE_REQUIRE_LOGIN', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
