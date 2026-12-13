@@ -18,7 +18,7 @@ class ComparisonFields
         $side = fn (string $key, string $label) => Fieldset::make($label)->schema([
             TextInput::make($key.'_label')->label('Label')->maxLength(60),
             TextInput::make($key.'_title')->label('Titel')->maxLength(120),
-            TagsInput::make($key.'_items')->label('Punten')->placeholder('Voeg een punt toe')->columnSpanFull(),
+            TagsInput::make($key.'_items')->label('Punten')->placeholder('Voeg een punt toe')->reorderable()->columnSpanFull(),
         ]);
 
         return [

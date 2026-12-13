@@ -44,7 +44,7 @@ class PackagesFields
                         Toggle::make('note_positive')->label('Regel in het groen (bv. "Website gratis")'),
                     ]),
                     TextInput::make('intro')->label('Korte uitleg')->maxLength(160),
-                    TagsInput::make('features')->label('Punten')->placeholder('Voeg een punt toe'),
+                    TagsInput::make('features')->label('Punten')->placeholder('Voeg een punt toe')->reorderable(),
                     TextInput::make('term')->label('Regel onderaan (bv. looptijd)')->placeholder('Maandelijks opzegbaar')->maxLength(60),
                     Grid::make(['default' => 1, 'md' => 2])->schema([
                         Toggle::make('featured')->label('Uitlichten'),
