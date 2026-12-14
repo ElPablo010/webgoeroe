@@ -85,6 +85,24 @@
                             @endforeach
                         </ul>
                     @endif
+
+                    {{-- Met wie je afspreekt: een gezicht geeft vertrouwen op een boekingspagina. --}}
+                    @if (filled($content['host_photo'] ?? null) || filled($content['host_text'] ?? null))
+                        @php
+                            $hostPhoto = $content['host_photo'] ?? null;
+                            if (filled($hostPhoto) && ! str_starts_with($hostPhoto, '/') && ! str_starts_with($hostPhoto, 'http')) {
+                                $hostPhoto = '/storage/' . $hostPhoto;
+                            }
+                        @endphp
+                        <div class="mt-8 flex items-center gap-4">
+                            @if (filled($hostPhoto))
+                                <img src="{{ $hostPhoto }}" alt="{{ $content['host_text'] ?? '' }}" class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white shadow" loading="lazy">
+                            @endif
+                            @if (filled($content['host_text'] ?? null))
+                                <p class="text-[15px] font-medium text-slate-700">{{ $content['host_text'] }}</p>
+                            @endif
+                        </div>
+                    @endif
                 </div>
 
                 <div>

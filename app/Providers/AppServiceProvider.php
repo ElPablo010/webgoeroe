@@ -31,6 +31,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Section;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -189,6 +190,16 @@ class AppServiceProvider extends ServiceProvider
                     ->helperText('Kleine tekst onder de kalender. Een lege regel start een nieuwe alinea.')
                     ->rows(3)
                     ->maxLength(1000);
+                // Met wie je afspreekt (enkel bij "Naast de tekst"): kleine ronde foto + één regel onder de vinkjes.
+                $fields[] = Grid::make(['default' => 1, 'md' => 2])
+                    ->schema([
+                        MediaPickerField::make('host_photo', 'Foto van wie je spreekt (optioneel)', required: false),
+                        TextInput::make('host_text')
+                            ->label('Tekst naast de foto')
+                            ->placeholder('Je spreekt met Pieter, oprichter van De WebGoeroe')
+                            ->maxLength(120),
+                    ])
+                    ->visible(fn (Get $get): bool => $get('layout') === 'hero');
                 if ($layout) {
                     // Opmaak als eerste veld in het raster van Aanbieder: Opmaak | Aanbieder.
                     $providerGrid = collect($fields)->search(fn ($f) => $f instanceof Grid
