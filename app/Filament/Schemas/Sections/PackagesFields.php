@@ -43,6 +43,7 @@ class PackagesFields
                         TextInput::make('note')->label('Regel onder de prijs')->placeholder('Website €2.500')->maxLength(60),
                         Toggle::make('note_positive')->label('Regel in het groen (bv. "Website gratis")'),
                     ]),
+                    TextInput::make('tagline')->label('Voordeel in één zin (vet)')->placeholder('Reageer sneller dan je concurrent en haal er meer klanten uit.')->maxLength(120),
                     TextInput::make('intro')->label('Korte uitleg')->maxLength(160),
                     TagsInput::make('features')->label('Punten')->placeholder('Voeg een punt toe')->reorderable(),
                     TextInput::make('term')->label('Regel onderaan (bv. looptijd)')->placeholder('Maandelijks opzegbaar')->maxLength(60),

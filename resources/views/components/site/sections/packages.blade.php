@@ -45,8 +45,11 @@
                     @if (! empty($p['note']))
                         <p class="mt-4 rounded-xl px-4 py-2.5 text-[15px] font-semibold {{ ! empty($p['note_positive']) ? 'bg-accent-50 text-accent-700' : ($hl ? 'bg-primary-50 text-primary-700' : 'bg-slate-100 text-slate-700') }}">{{ $p['note'] }}</p>
                     @endif
+                    @if (! empty($p['tagline']))
+                        <p class="mt-4 font-semibold text-slate-900">{{ $p['tagline'] }}</p>
+                    @endif
                     @if (! empty($p['intro']))
-                        <p class="mt-4 text-slate-600">{{ $p['intro'] }}</p>
+                        <p class="{{ empty($p['tagline']) ? 'mt-4' : 'mt-2' }} text-slate-600">{{ $p['intro'] }}</p>
                     @endif
                     @if (! empty($p['features']))
                         <ul class="mt-5 space-y-2.5 text-[15px] text-slate-700">
