@@ -80,7 +80,7 @@
                     @endif
 
                     @if (! empty($card['description']))
-                        <p class="mt-3 flex-1 leading-relaxed text-slate-600">{{ $card['description'] }}</p>
+                        <p class="mt-3 leading-relaxed text-slate-600">{{ $card['description'] }}</p>
                     @endif
 
                     @if (! empty($card['features']))
@@ -100,7 +100,7 @@
                     @if (! empty($card['cta_label']) && $cardHref !== '')
                         <a
                             href="{{ $cardHref }}"
-                            class="mt-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-primary-700 transition-colors hover:text-primary-900"
+                            class="mt-auto inline-flex cursor-pointer items-center gap-1.5 pt-6 text-sm font-semibold text-primary-700 transition-colors hover:text-primary-900"
                         >
                             {{ $card['cta_label'] }}
                             <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
