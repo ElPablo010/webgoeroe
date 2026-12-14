@@ -86,6 +86,11 @@
                     @if (! empty($card['features']))
                         <ul class="mt-4 space-y-2.5">
                             @foreach ($card['features'] as $feature)
+                                {{-- Een punt dat met "# " begint, is een tussentitel in de lijst. --}}
+                                @if (str_starts_with($feature, '# '))
+                                    <li class="pt-3 text-xs font-semibold uppercase tracking-wider text-primary-600 first:pt-0">{{ substr($feature, 2) }}</li>
+                                    @continue
+                                @endif
                                 <li class="flex items-start gap-2 text-[15px] text-slate-700">
                                     <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
