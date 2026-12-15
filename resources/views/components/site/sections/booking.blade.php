@@ -96,7 +96,7 @@
                         @endphp
                         <div class="mt-8 flex items-center gap-4">
                             @if (filled($hostPhoto))
-                                <img src="{{ $hostPhoto }}" alt="{{ $content['host_text'] ?? '' }}" class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white shadow" loading="lazy">
+                                <img src="{{ $hostPhoto }}" alt="{{ $content['host_text'] ?? '' }}" class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white shadow" loading="lazy" style="object-position: {{ \Webgoeroe\Core\Models\WebsiteMedia::objectPositionForUrl($hostPhoto) ?? 'center' }};">
                             @endif
                             @if (filled($content['host_text'] ?? null))
                                 <p class="text-[15px] font-medium text-slate-700">{{ $content['host_text'] }}</p>
