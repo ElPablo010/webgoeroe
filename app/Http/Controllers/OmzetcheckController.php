@@ -35,14 +35,18 @@ class OmzetcheckController extends Controller
             'sector' => ['nullable', 'string', 'max:100'],
             'visitors' => ['required', 'numeric', 'min:0', 'max:100000000'],
             'leads' => ['required', 'numeric', 'min:0', 'max:100000000'],
-            'close' => ['required', 'numeric', 'min:0', 'max:100'],
-            'value' => ['required', 'numeric', 'min:0', 'max:100000000'],
+            'close' => ['required', 'numeric', 'gt:0', 'max:100'],
+            'value' => ['required', 'numeric', 'gt:0', 'max:100000000'],
             'target' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'section' => ['nullable', 'integer'],
             ...AdAttribution::RULES,
         ], [
             'phone.required' => 'Vul je gsm-nummer in.',
             'phone.regex' => 'Dat lijkt geen geldig gsm-nummer.',
+            'close.gt' => 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).',
+            'close.required' => 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).',
+            'value.gt' => 'Vul de waarde van een klant in (meer dan € 0).',
+            'value.required' => 'Vul de waarde van een klant in (meer dan € 0).',
         ]);
 
         $attribution = AdAttribution::from($request);

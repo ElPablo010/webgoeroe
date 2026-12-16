@@ -50,6 +50,15 @@ it('verdubbelt de conversie als die al boven het doel ligt', function () {
         ->and(round($r['extra_leads'], 2))->toBe(50.0);
 });
 
+it('weigert een omzetcheck met 0 bij % klant of waarde per klant', function () {
+    foreach (['close', 'value'] as $veld) {
+        $this->postJson('/omzetcheck', omzetcheckPayload([$veld => 0]))
+            ->assertStatus(422)->assertJsonValidationErrors([$veld]);
+    }
+
+    expect(FormSubmission::where('type', 'omzetcheck')->count())->toBe(0);
+});
+
 it('bewaart de inzending en zet het contact met velden en daarna de starttag in GHL', function () {
     Http::fake([
         'ghl.test/contacts/upsert' => Http::response(['contact' => ['id' => 'c-1']]),

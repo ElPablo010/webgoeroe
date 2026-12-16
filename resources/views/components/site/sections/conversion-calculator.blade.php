@@ -59,7 +59,10 @@
                 },
                 get sectorLabel() { return this.sectors.find(s => s.key === this.sector)?.label ?? this.sector },
                 async submit() {
-                    this.error = ''; this.sending = true;
+                    this.error = '';
+                    if (! (Number(this.close) > 0)) { this.error = 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).'; return; }
+                    if (! (Number(this.value) > 0)) { this.error = 'Vul de waarde van een klant in (meer dan € 0).'; return; }
+                    this.sending = true;
                     const tracking = window.wgTracking ? window.wgTracking.payload() : null;
                     try {
                         const r = await fetch(this.endpoint, {
@@ -137,7 +140,7 @@
                             <span class="block text-sm text-slate-500">Van die aanvragen</span>
                         </span>
                         <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
-                            <span class="w-3 text-right"></span><input type="number" min="0" max="100" inputmode="numeric" x-model.number="close" class="{{ $numCls }}"><span class="w-3">%</span>
+                            <span class="w-3 text-right"></span><input type="number" min="1" max="100" required inputmode="numeric" x-model.number="close" class="{{ $numCls }}"><span class="w-3">%</span>
                         </span>
                     </label>
                     <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
@@ -146,7 +149,7 @@
                             <span class="block text-sm text-slate-500">Gemiddelde opdracht</span>
                         </span>
                         <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
-                            <span class="w-3 text-right">€</span><input type="number" min="0" inputmode="numeric" x-model.number="value" class="{{ $numCls }}"><span class="w-3"></span>
+                            <span class="w-3 text-right">€</span><input type="number" min="1" required inputmode="numeric" x-model.number="value" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
                     </label>
                 </div>
