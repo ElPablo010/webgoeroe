@@ -32,7 +32,7 @@ class OmzetcheckController extends Controller
             'first_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email:rfc', 'max:191'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+()\/.\s-]{6,30}$/'],
-            'site_url' => ['required', 'string', 'max:191', 'regex:/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i'],
+            'site_url' => ['nullable', 'string', 'max:255'],
             'sector' => ['nullable', 'string', 'max:100'],
             'visitors' => ['required', 'numeric', 'min:0', 'max:100000000'],
             'leads' => ['required', 'numeric', 'min:0', 'max:100000000'],
@@ -44,8 +44,7 @@ class OmzetcheckController extends Controller
         ], [
             'phone.required' => 'Vul je gsm-nummer in.',
             'phone.regex' => 'Dat lijkt geen geldig gsm-nummer.',
-            'site_url.required' => 'Vul je website in.',
-            'site_url.regex' => 'Dat lijkt geen geldig webadres (bv. jouwbedrijf.be).',
+            'site_url.max' => 'Dat webadres is te lang.',
             'close.gt' => 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).',
             'close.required' => 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).',
             'value.gt' => 'Vul de waarde van een klant in (meer dan € 0).',
@@ -77,7 +76,7 @@ class OmzetcheckController extends Controller
                 'first_name' => $data['first_name'],
                 'email' => $data['email'],
                 'phone' => trim($data['phone']),
-                'website' => preg_match('#^https?://#i', trim($data['site_url'])) ? trim($data['site_url']) : 'https://'.trim($data['site_url']),
+                'website' => self::normalizeUrl($data['site_url'] ?? null),
                 'sector' => $data['sector'] ?? null,
                 'visitors' => $data['visitors'],
                 'leads' => $data['leads'],
@@ -97,6 +96,18 @@ class OmzetcheckController extends Controller
         ConversionsApi::recordSubmission($submission, $request->input('tracking'), 'Lead', $request);
 
         return response()->json(['ok' => true]);
+    }
+
+    /** Optionele website: leeg blijft null, anders met https:// ervoor als er geen schema staat. */
+    private static function normalizeUrl(?string $url): ?string
+    {
+        $url = trim((string) $url);
+
+        if ($url === '') {
+            return null;
+        }
+
+        return preg_match('#^https?://#i', $url) ? $url : 'https://'.$url;
     }
 
     /**

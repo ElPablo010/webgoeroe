@@ -169,8 +169,8 @@
                     <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Gsm
                         <input type="tel" x-model="phone" required maxlength="30" autocomplete="tel" inputmode="tel" class="{{ $inputCls }}">
                     </label>
-                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Website
-                        <input type="text" x-model="site_url" required maxlength="191" autocomplete="url" inputmode="url" placeholder="jouwbedrijf.be" class="{{ $inputCls }}">
+                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Website (optioneel)
+                        <input type="text" x-model="site_url" maxlength="255" autocomplete="url" inputmode="url" placeholder="jouwbedrijf.be" class="{{ $inputCls }}">
                     </label>
                     <input type="text" x-model="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0">
                     <p x-show="error" x-text="error" class="mt-3 text-sm text-rose-600" role="alert"></p>

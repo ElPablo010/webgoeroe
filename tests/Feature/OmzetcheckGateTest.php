@@ -286,11 +286,27 @@ it('laadt de GHL-iframe als gewone iframe, zonder form_embed.js (dat verborg en 
     expect($html)->toContain('<iframe')->not->toContain('loading="lazy"');
 });
 
-it('vraagt een verplichte website en bewaart ze met https', function () {
-    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => '']))
+it('bewaart een optionele website, met https ervoor als ze ingevuld is', function (string $input, ?string $stored) {
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => $input]))->assertOk();
+
+    expect(\App\Models\FormSubmission::latest('id')->first()->data['website'])->toBe($stored);
+})->with([
+    'leeg' => ['', null],
+    'enkel spaties' => ['   ', null],
+    'kaal domein' => ['bedrijf.be', 'https://bedrijf.be'],
+    'met www' => ['www.bedrijf.be', 'https://www.bedrijf.be'],
+    'volledige url' => ['https://bedrijf.be/pad', 'https://bedrijf.be/pad'],
+]);
+
+it('aanvaardt de omzetcheck zonder websiteveld', function () {
+    $payload = omzetcheckPayload();
+    unset($payload['site_url']);
+
+    $this->postJson('/omzetcheck', $payload)->assertOk();
+    expect(\App\Models\FormSubmission::latest('id')->first()->data['website'])->toBeNull();
+});
+
+it('weigert een website langer dan 255 tekens', function () {
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'https://'.str_repeat('a', 250).'.be']))
         ->assertStatus(422)->assertJsonValidationErrors('site_url');
-    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'geen website']))
-        ->assertStatus(422)->assertJsonValidationErrors('site_url');
-    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'mijnzaak.be']))->assertOk();
-    expect(\App\Models\FormSubmission::latest('id')->first()->data['website'])->toBe('https://mijnzaak.be');
 });
