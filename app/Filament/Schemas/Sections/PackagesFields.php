@@ -3,10 +3,13 @@
 namespace App\Filament\Schemas\Sections;
 
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Utilities\Get;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
 use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
 use Webgoeroe\Core\Filament\Schemas\Sections\RepeaterToggleStyle;
@@ -46,6 +49,17 @@ class PackagesFields
                     TextInput::make('tagline')->label('Voordeel in één zin (vet)')->placeholder('Reageer sneller dan je concurrent en haal er meer klanten uit.')->maxLength(120),
                     TextInput::make('intro')->label('Korte uitleg')->maxLength(160),
                     TagsInput::make('features')->label('Punten')->placeholder('Voeg een punt toe')->reorderable(),
+                    Repeater::make('feature_hints')
+                        ->label('Uitleg bij punten (optioneel)')
+                        ->helperText('Een punt met uitleg krijgt een info-icoon; de uitleg verschijnt bij hover of tikken. Punten zonder uitleg blijven zoals ze zijn.')
+                        ->collapsible()->collapsed()
+                        ->itemLabel(fn (array $state): ?string => $state['feature'] ?? null)
+                        ->schema([
+                            Select::make('feature')->label('Punt')->required()
+                                ->options(fn (Get $get): array => collect($get('features') ?? [])->mapWithKeys(fn ($f) => [$f => $f])->all()),
+                            Textarea::make('hint')->label('Uitleg')->rows(2)->required()->maxLength(300),
+                        ])
+                        ->defaultItems(0),
                     TextInput::make('term')->label('Regel onderaan (bv. looptijd)')->placeholder('Maandelijks opzegbaar')->maxLength(60),
                     Grid::make(['default' => 1, 'md' => 2])->schema([
                         Toggle::make('featured')->label('Uitlichten'),

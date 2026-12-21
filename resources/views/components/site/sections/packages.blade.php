@@ -52,9 +52,14 @@
                         <p class="{{ empty($p['tagline']) ? 'mt-4' : 'mt-2' }} text-slate-600">{{ $p['intro'] }}</p>
                     @endif
                     @if (! empty($p['features']))
+                        @php
+                            $hints = collect($p['feature_hints'] ?? [])
+                                ->filter(fn ($h) => is_array($h) && filled($h['feature'] ?? null) && filled($h['hint'] ?? null))
+                                ->mapWithKeys(fn ($h) => [trim($h['feature']) => trim($h['hint'])]);
+                        @endphp
                         <ul class="mt-5 space-y-2.5 text-[15px] text-slate-700">
                             @foreach ($p['features'] as $feature)
-                                <li class="flex gap-2"><x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />{{ $feature }}</li>
+                                <li class="flex gap-2"><x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><span>{{ $feature }}<x-core::info-tip :text="$hints[trim((string) $feature)] ?? null" /></span></li>
                             @endforeach
                         </ul>
                     @endif
