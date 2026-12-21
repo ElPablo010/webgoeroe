@@ -59,7 +59,7 @@
                         @endphp
                         <ul class="mt-5 space-y-2.5 text-[15px] text-slate-700">
                             @foreach ($p['features'] as $feature)
-                                <li class="flex gap-2"><x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><span>{{ $feature }}<x-core::info-tip :text="$hints[trim((string) $feature)] ?? null" /></span></li>
+                                <li class="relative flex gap-2"><x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /><span>{{ $feature }}<x-core::info-tip contained :text="$hints[trim((string) $feature)] ?? null" /></span></li>
                             @endforeach
                         </ul>
                     @endif
