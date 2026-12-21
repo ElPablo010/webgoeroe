@@ -19,13 +19,16 @@
     };
 
     $mediaSrc = $normUrl($content['media']['src'] ?? null);
+    // Eén afbeelding: op desktop volgt ze exact de hoogte van de tekstkolom
+    // (absoluut in haar kolom), zodat een hoge foto het blok niet uitrekt.
+    $singleImage = $mediaType !== 'video' && $mediaType !== 'images' && filled($mediaSrc);
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-24{{ $singleImage ? ' md:items-stretch' : '' }}">
 
         {{-- Tekst --}}
-        <div class="{{ $textOrder }}">
+        <div class="{{ $textOrder }}{{ $singleImage ? ' md:self-center' : '' }}">
             @if (! empty($content['eyebrow']))
                 <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
             @endif
@@ -58,7 +61,7 @@
         </div>
 
         {{-- Media --}}
-        <div class="{{ $mediaOrder }}">
+        <div class="{{ $mediaOrder }}{{ $singleImage ? ' relative md:min-h-[18rem]' : '' }}">
             @if ($mediaType === 'video' && ! empty($content['video_url']))
                 @php
                     preg_match('/(?:youtu\.be\/|youtube\.com(?:\/embed\/|\/v\/|\/watch\?v=|\/watch\?.+&v=))([\w-]+)/', $content['video_url'], $m);
@@ -90,12 +93,12 @@
                     @endforeach
                 </div>
             @elseif ($mediaSrc)
-                <picture>
+                <picture class="block md:absolute md:inset-0 md:h-full md:w-full">
                     <source srcset="{{ $mediaSrc }}" type="image/webp">
                     <img
                         src="{{ $mediaSrc }}"
                         alt="{{ $content['media']['alt'] ?? '' }}"
-                        class="w-full rounded-2xl object-cover shadow-lg"
+                        class="w-full rounded-2xl object-cover shadow-lg md:h-full"
                         loading="lazy"
                     >
                 </picture>

@@ -24,6 +24,10 @@
             $videoFile = $videoUrl;
         }
     }
+    // Foto naast de tekst (geen video): op desktop volgt de foto exact de hoogte
+    // van de tekstkolom. De foto staat dan absoluut in haar kolom, zodat een hoge
+    // foto de rij nooit langer maakt dan de tekst.
+    $sideImage = $side && ! $videoEmbed && ! $videoFile;
     // Hoogte: compact = enkel de inhoud, medium = ± 60% van het scherm,
     // tall = bijna schermvullend (met scroll-indicator). Onbekend/leeg = tall.
     $height   = in_array($content['height'] ?? null, ['compact', 'medium', 'tall'], true) ? $content['height'] : 'tall';
@@ -75,8 +79,8 @@
 
     <div class="relative mx-auto w-full max-w-6xl px-6 {{ $innerPadding }}">
         {{-- Met beeld naast de tekst: twee kolommen, tekst links uitgelijnd. --}}
-        <div class="{{ $side ? 'grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]' : 'mx-auto max-w-4xl text-center' }}">
-        <div class="{{ $side ? 'text-left' : '' }}">
+        <div class="{{ $side ? 'grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]'.($sideImage ? ' lg:items-stretch' : '') : 'mx-auto max-w-4xl text-center' }}">
+        <div class="{{ $side ? 'text-left'.($sideImage ? ' lg:self-center' : '') : '' }}">
 
             @if (! empty($content['eyebrow']))
                 <div class="{{ $eyebrowGap }} inline-flex animate-hero-enter items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-primary-700 ring-1 ring-primary-200">
@@ -137,7 +141,7 @@
         </div>
 
         @if ($side)
-            <div class="relative animate-hero-enter [animation-delay:250ms]">
+            <div class="relative animate-hero-enter [animation-delay:250ms]{{ $sideImage ? ' lg:min-h-[20rem]' : '' }}">
                 <div class="pointer-events-none absolute -inset-4 rounded-[2rem] bg-primary-200/50 blur-2xl"></div>
                 @if ($videoEmbed)
                     <div class="relative aspect-video w-full overflow-hidden rounded-3xl shadow-2xl shadow-primary-900/20 ring-1 ring-slate-900/5">
@@ -149,12 +153,12 @@
                 <img
                     src="{{ $image['src'] }}"
                     alt="{{ $image['alt'] ?? '' }}"
-                    class="relative h-auto max-h-[75vh] w-full rounded-3xl object-cover shadow-2xl shadow-primary-900/20 ring-1 ring-slate-900/5"
+                    class="relative h-auto max-h-[75vh] w-full rounded-3xl object-cover shadow-2xl shadow-primary-900/20 ring-1 ring-slate-900/5 lg:absolute lg:inset-0 lg:h-full lg:max-h-none lg:w-full"
                     fetchpriority="high"
                 >
                 @endif
                 @if (! empty($content['badge_title']))
-                    <div class="absolute -bottom-5 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-900/5 sm:left-auto sm:right-6 sm:max-w-[290px]">
+                    <div class="absolute -bottom-5 left-4 right-4 z-10 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-900/5 sm:left-auto sm:right-6 sm:max-w-[290px]">
                         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-100 text-accent-700"><x-lucide-phone-call class="h-5 w-5" /></span>
                         <p class="text-sm leading-snug text-slate-700"><strong class="block text-slate-900">{{ $content['badge_title'] }}</strong>{{ $content['badge_text'] ?? '' }}</p>
                     </div>
