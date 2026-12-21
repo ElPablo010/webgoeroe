@@ -11,7 +11,7 @@
 
 <footer class="border-t border-slate-200 bg-slate-50 text-slate-600">
     <div class="mx-auto max-w-6xl px-6 py-14">
-        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
 
             {{-- Brand + social --}}
             <div class="sm:col-span-2 lg:col-span-1">
@@ -49,7 +49,7 @@
             </div>
 
             {{-- Footer menus --}}
-            @foreach (['footer_1', 'footer_2'] as $location)
+            @foreach (['footer_1', 'footer_2', 'footer_3'] as $location)
                 @php $fMenu = $footerMenus->get($location); @endphp
                 @if ($fMenu && $fMenu->items->isNotEmpty())
                     <div>
@@ -68,7 +68,7 @@
                             @endforeach
                         </ul>
                     </div>
-                @else
+                @elseif ($location !== 'footer_3')
                     <div></div>
                 @endif
             @endforeach
