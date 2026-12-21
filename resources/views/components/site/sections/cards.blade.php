@@ -9,17 +9,20 @@
         4 => 'sm:grid-cols-2 xl:grid-cols-4',
         default => 'sm:grid-cols-2 lg:grid-cols-3',
     };
-    $cards      = $content['cards'] ?? [];
+    $groups     = \Webgoeroe\Core\Support\CardsTabs::groups($content);
+    $hasTabs    = \Webgoeroe\Core\Support\CardsTabs::hasTabs($groups);
+    $cards      = $groups[0]['cards'];
+    $uid        = 'cards-'.\Illuminate\Support\Str::random(6);
     $journey    = $content['journey'] ?? [];
     $maxVisible = ! empty($content['max_visible']) ? (int) $content['max_visible'] : null;
-    $hasMore    = $maxVisible && count($cards) > $maxVisible;
+    $hasMore    = $maxVisible && collect($groups)->contains(fn ($g) => count($g['cards']) > $maxVisible);
     $btn  = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700';
     $btn2 = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400';
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
     <div
-        x-data="{ expanded: false }"
+        x-data="{ expanded: false, tab: 0, count: {{ count($groups) }}, go(i) { this.tab = (i + this.count) % this.count; this.$nextTick(() => this.$refs['tab' + this.tab]?.focus()); } }"
         class="mx-auto max-w-6xl px-6 py-20 md:py-24"
     >
         @if (! empty($content['heading']))
@@ -39,10 +42,30 @@
         @endif
 
         {{-- Optionele klantreis boven de kaarten, bv. Lead → Opvolging → Klant --}}
-        <x-site.partials.journey :steps="$journey" :spaced="! empty($cards)" />
+        <x-site.partials.journey :steps="$journey" :spaced="$hasTabs || ! empty($cards)" />
 
+        @if ($hasTabs)
+            <div role="tablist" aria-label="{{ $content['heading'] ?? 'Tabs' }}" class="mb-6 flex flex-wrap justify-center gap-2"
+                @keydown.right.prevent="go(tab + 1)" @keydown.left.prevent="go(tab - 1)"
+                @keydown.home.prevent="go(0)" @keydown.end.prevent="go(count - 1)">
+                @foreach ($groups as $gi => $group)
+                    <button type="button" role="tab" id="{{ $uid }}-tab-{{ $gi }}" x-ref="tab{{ $gi }}"
+                        aria-controls="{{ $uid }}-panel-{{ $gi }}"
+                        :aria-selected="tab === {{ $gi }} ? 'true' : 'false'" :tabindex="tab === {{ $gi }} ? 0 : -1"
+                        @click="tab = {{ $gi }}"
+                        :class="tab === {{ $gi }} ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/25' : 'border border-slate-300 bg-white text-slate-800 hover:border-slate-400'"
+                        class="cursor-pointer rounded-full px-6 py-2.5 text-[15px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">{{ $group['name'] }}</button>
+                @endforeach
+            </div>
+        @endif
+
+        @foreach ($groups as $gi => $group)
+        <div @if ($hasTabs) role="tabpanel" id="{{ $uid }}-panel-{{ $gi }}" aria-labelledby="{{ $uid }}-tab-{{ $gi }}" x-show="tab === {{ $gi }}" @if ($gi > 0) style="display: none" @endif @endif>
+        @if ($hasTabs && $group['intro'])
+            <p class="mx-auto mb-8 max-w-3xl text-center text-lg leading-relaxed text-slate-600">{{ $group['intro'] }}</p>
+        @endif
         <div class="grid auto-rows-fr gap-5 {{ $colClass }}">
-            @foreach ($cards as $index => $card)
+            @foreach ($group['cards'] as $index => $card)
                 @php $isHidden = $hasMore && $index >= $maxVisible; @endphp
                 <div
                     @if ($isHidden) x-show="expanded" @endif
@@ -116,6 +139,8 @@
                 </div>
             @endforeach
         </div>
+        </div>
+        @endforeach
 
         @php
             $cardsFooter = trim(strip_tags((string) ($content['footer'] ?? ''))) !== '' ? $content['footer'] : null;
