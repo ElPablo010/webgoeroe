@@ -43,7 +43,7 @@
                         <template x-for="(cell, i) in cells" :key="i">
                             {{-- Lege cellen vóór de 1e van de maand blijven in de grid (invisible, niet x-show), anders schuift de weekdag op. --}}
                             <button type="button" :disabled="! cell || ! cell.available" @click="cell && pickDay(cell.date)"
-                                    class="aspect-square rounded-full text-sm font-semibold transition"
+                                    class="mx-auto aspect-square w-full max-w-11 rounded-full text-sm font-semibold transition"
                                     :class="! cell ? 'invisible' : cell.date === day ? 'bg-primary-600 text-white' : (cell && cell.available ? 'cursor-pointer bg-primary-50 text-primary-700 hover:bg-primary-100' : 'text-slate-300')"
                                     x-text="cell ? cell.n : ''"></button>
                         </template>
