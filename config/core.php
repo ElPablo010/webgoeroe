@@ -22,8 +22,12 @@ return [
             'primary' => ['label' => 'Lichtpaars (merkkleur)', 'classes' => 'bg-primary-50 text-slate-900'],
             'white' => ['label' => 'Wit', 'classes' => 'bg-white text-slate-900'],
             'transparent' => ['label' => 'Transparant', 'classes' => 'bg-transparent text-slate-900'],
+            // Donkerpaars (primary-950, #2e1065) voor de hoofd-CTA/agenda. De sectieviews
+            // zijn licht ontworpen; .wg-bg-deep in app.css zet hun kleuren om naar licht
+            // op donker. Witte kaarten (agenda, formulieren) blijven zoals ze zijn.
+            'deep_purple' => ['label' => 'Donkerpaars', 'classes' => 'wg-bg-deep bg-primary-950 text-white'],
         ],
-        'dark' => [],
+        'dark' => ['deep_purple'],
     ],
 
     // Blokken: calculator, case_results en cases_grid (eigen aan deze site) en de

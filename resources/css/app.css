@@ -142,6 +142,103 @@ html { scroll-behavior: smooth; }
    valt weg, zodat er één marge tussen staat in plaats van twee (wrapper.blade.php). */
 .wg-same-bg > :first-child { padding-top: 0; }
 
+/* Achtergrond "Donkerpaars" (config/core.php → deep_purple). De sectieviews zijn
+   ontworpen voor een lichte achtergrond (text-slate-900, text-primary-700, …). In
+   plaats van elke view een donkere variant te geven, zet .wg-bg-deep de kleur-
+   variabelen van Tailwind om: donkere tekst wordt wit/lavendel, lichte vlakken
+   worden doorschijnend wit. Werkt zo voor elk blok, ook voor nieuwe.
+   Witte kaarten (agenda, formulier, iframe), paarse knoppen/kaarten en donkere
+   vlakken zijn "eilanden": daar krijgen de variabelen hun gewone waarde terug,
+   zodat ze er precies uitzien als op een lichte achtergrond. */
+:root {
+    --wg-orig-slate-50: var(--color-slate-50);
+    --wg-orig-slate-100: var(--color-slate-100);
+    --wg-orig-slate-200: var(--color-slate-200);
+    --wg-orig-slate-300: var(--color-slate-300);
+    --wg-orig-slate-400: var(--color-slate-400);
+    --wg-orig-slate-500: var(--color-slate-500);
+    --wg-orig-slate-600: var(--color-slate-600);
+    --wg-orig-slate-700: var(--color-slate-700);
+    --wg-orig-slate-800: var(--color-slate-800);
+    --wg-orig-slate-900: var(--color-slate-900);
+    --wg-orig-primary-50: var(--color-primary-50);
+    --wg-orig-primary-100: var(--color-primary-100);
+    --wg-orig-primary-600: var(--color-primary-600);
+    --wg-orig-primary-700: var(--color-primary-700);
+    --wg-orig-primary-800: var(--color-primary-800);
+    --wg-orig-primary-900: var(--color-primary-900);
+    --wg-orig-accent-50: var(--color-accent-50);
+    --wg-orig-accent-100: var(--color-accent-100);
+    --wg-orig-accent-600: var(--color-accent-600);
+    --wg-orig-accent-700: var(--color-accent-700);
+}
+.wg-bg-deep {
+    --color-slate-900: #fff;
+    --color-slate-800: #fff;
+    --color-slate-700: #ede9fe; /* primary-100 */
+    --color-slate-600: #ddd6fe; /* primary-200 */
+    --color-slate-500: #c4b5fd; /* primary-300 */
+    --color-slate-400: #a78bfa; /* primary-400 */
+    --color-slate-300: rgb(255 255 255 / 0.3);
+    --color-slate-200: rgb(255 255 255 / 0.15);
+    --color-slate-100: rgb(255 255 255 / 0.08);
+    --color-slate-50: rgb(255 255 255 / 0.05);
+    --color-primary-50: rgb(255 255 255 / 0.06);
+    --color-primary-100: rgb(255 255 255 / 0.1);
+    --color-primary-600: #c4b5fd; /* eyebrows, iconen: primary-300 */
+    --color-primary-700: #ddd6fe; /* links, labels: primary-200 */
+    --color-primary-800: #ede9fe;
+    --color-primary-900: #ede9fe;
+    --color-accent-50: rgb(23 165 214 / 0.12);
+    --color-accent-100: rgb(23 165 214 / 0.2);
+    --color-accent-600: #17a5d6; /* accent-500: vinkjes, contrast 5:1 */
+    --color-accent-700: #17a5d6;
+}
+.wg-bg-deep :is(.bg-white, .bg-primary-600, .bg-slate-900, [class*="bg-slate-900/"]) {
+    --color-slate-50: var(--wg-orig-slate-50);
+    --color-slate-100: var(--wg-orig-slate-100);
+    --color-slate-200: var(--wg-orig-slate-200);
+    --color-slate-300: var(--wg-orig-slate-300);
+    --color-slate-400: var(--wg-orig-slate-400);
+    --color-slate-500: var(--wg-orig-slate-500);
+    --color-slate-600: var(--wg-orig-slate-600);
+    --color-slate-700: var(--wg-orig-slate-700);
+    --color-slate-800: var(--wg-orig-slate-800);
+    --color-slate-900: var(--wg-orig-slate-900);
+    --color-primary-50: var(--wg-orig-primary-50);
+    --color-primary-100: var(--wg-orig-primary-100);
+    --color-primary-600: var(--wg-orig-primary-600);
+    --color-primary-700: var(--wg-orig-primary-700);
+    --color-primary-800: var(--wg-orig-primary-800);
+    --color-primary-900: var(--wg-orig-primary-900);
+    --color-accent-50: var(--wg-orig-accent-50);
+    --color-accent-100: var(--wg-orig-accent-100);
+    --color-accent-600: var(--wg-orig-accent-600);
+    --color-accent-700: var(--wg-orig-accent-700);
+}
+/* Lopende tekst (prose) volgt dezelfde omzetting: typography gebruikt eigen grijswaarden. */
+.wg-bg-deep .prose {
+    --tw-prose-body: var(--color-slate-600);
+    --tw-prose-headings: var(--color-slate-900);
+    --tw-prose-lead: var(--color-slate-600);
+    --tw-prose-bold: var(--color-slate-900);
+    --tw-prose-counters: var(--color-slate-500);
+    --tw-prose-hr: var(--color-slate-200);
+    --tw-prose-quotes: var(--color-slate-900);
+    --tw-prose-quote-borders: var(--color-slate-200);
+    --tw-prose-captions: var(--color-slate-500);
+    --tw-prose-code: var(--color-slate-900);
+    --tw-prose-th-borders: var(--color-slate-300);
+    --tw-prose-td-borders: var(--color-slate-200);
+}
+/* Vergelijkingstabel: geen witte tabel op donker, uitlichting in cyaan. */
+.wg-bg-deep .wg-compare {
+    --cmp-bg: var(--color-primary-950);
+    --cmp-hover: rgb(255 255 255 / 0.04);
+    --cmp-accent: var(--color-cyan-400);
+    --cmp-accent-bg: color-mix(in srgb, var(--color-cyan-400) 10%, var(--color-primary-950));
+}
+
 /* Vergelijkingstabel in een tekstblok (App\Support\ComparisonTable): kopregel,
    rijlabels in de eerste kolom, de laatste kolom uitgelicht met een label
    "Onze aanpak" en een kader. Op een smal scherm scrolt de tabel zijwaarts en
