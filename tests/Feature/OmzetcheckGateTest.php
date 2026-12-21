@@ -310,3 +310,23 @@ it('weigert een website langer dan 255 tekens', function () {
     $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'https://'.str_repeat('a', 250).'.be']))
         ->assertStatus(422)->assertJsonValidationErrors('site_url');
 });
+
+it('meldt een nieuwe omzetcheck via WhatsApp en niet per e-mail aan de eigenaar', function () {
+    \Illuminate\Support\Facades\Mail::fake();
+    Http::fake([
+        'graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.1']]]),
+        'ghl.test/*' => Http::response(['contact' => ['id' => 'c-1'], 'tags' => []]),
+    ]);
+    \Webgoeroe\Core\Support\Modules::save([\Webgoeroe\Core\Support\Modules::SMS => true, \Webgoeroe\Core\Support\Modules::SMS_STOP => false, \Webgoeroe\Core\Support\Modules::FOLLOW_UP => true]);
+    \Webgoeroe\Core\Messaging\Messaging::saveWhatsapp(['phone_number_id' => '1025178344003294', 'waba_id' => '1432488585050606', 'access_token' => 'EAAG-test', 'app_secret' => 'geheim', 'verify_token' => 'verifieer']);
+    \Webgoeroe\Core\Core::model('setting')::set('owner_phone', '0470 11 22 33');
+    \Webgoeroe\Core\Support\OwnerNotifier::setFallback(['whatsapp' => true]);
+
+    $this->postJson('/omzetcheck', omzetcheckPayload())->assertOk();
+
+    Http::assertSent(fn (Request $r) => str_contains($r->url(), 'graph.facebook.com')
+        && ($r['type'] ?? null) === 'template'
+        && $r['template']['name'] === 'nieuwe_aanvraag_melding'
+        && $r['template']['components'][0]['parameters'][0]['text'] === 'Jan');
+    \Illuminate\Support\Facades\Mail::assertNothingSent();
+});

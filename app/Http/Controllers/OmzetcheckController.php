@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Webgoeroe\Core\Core;
 use Webgoeroe\Core\Integrations\Meta\ConversionsApi;
+use Webgoeroe\Core\Support\OwnerNotifier;
 
 /**
  * Gate op de omzetcheck: de bezoeker laat voornaam en e-mail achter om zijn
@@ -94,6 +95,14 @@ class OmzetcheckController extends Controller
 
         // Meta Conversions API van de core (standaard uit; enkel met marketingtoestemming).
         ConversionsApi::recordSubmission($submission, $request->input('tracking'), 'Lead', $request);
+
+        // De omzetcheck vraagt geen opvolging (config/core.php), dus de core meldt ze niet zelf: de eigenaar krijgt een
+        // WhatsApp (en geen e-mail) via de meldingskanalen van Instellingen → Algemeen. Nooit de aanvraag breken.
+        try {
+            OwnerNotifier::notify($submission, always: true);
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         return response()->json(['ok' => true]);
     }
