@@ -55,6 +55,10 @@
             if ($section->section_type === 'hero') {
                 $previousBg = '__hero';
             }
+            // De logostrook heeft een vaste grijze achtergrond, ongeacht de instelling.
+            if ($section->section_type === 'client_logos') {
+                $previousBg = '__client-logos';
+            }
 
             if ($section->section_type === 'hero') {
                 unset($content['number']);
