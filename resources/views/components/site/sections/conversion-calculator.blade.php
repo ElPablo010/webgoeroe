@@ -49,7 +49,7 @@
             data-reveal
             x-data="{
                 ...@js($config),
-                first_name: '', email: '', phone: '', website: '', startedAt: Date.now(), sending: false, error: '',
+                first_name: '', email: '', phone: '', site_url: '', website: '', startedAt: Date.now(), sending: false, error: '',
                 // Naam en e-mail uit de gate meegeven aan de agenda (voorinvullen).
                 ctaUrl(base) {
                     // Een anker op de pagina zelf (#scan) laten we ongemoeid: een query erachter breekt de sprong.
@@ -69,7 +69,7 @@
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: JSON.stringify({
-                                first_name: this.first_name, email: this.email, phone: this.phone, website: this.website, elapsed: Date.now() - this.startedAt,
+                                first_name: this.first_name, email: this.email, phone: this.phone, site_url: this.site_url, website: this.website, elapsed: Date.now() - this.startedAt,
                                 section: this.section, sector: this.sectorLabel, visitors: this.visitors, leads: this.leads,
                                 close: this.close, value: this.value, target: this.target, tracking: tracking
                             })
@@ -168,6 +168,9 @@
                     </label>
                     <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Gsm
                         <input type="tel" x-model="phone" required maxlength="30" autocomplete="tel" inputmode="tel" class="{{ $inputCls }}">
+                    </label>
+                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Website
+                        <input type="text" x-model="site_url" required maxlength="191" autocomplete="url" inputmode="url" placeholder="jouwbedrijf.be" class="{{ $inputCls }}">
                     </label>
                     <input type="text" x-model="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0">
                     <p x-show="error" x-text="error" class="mt-3 text-sm text-rose-600" role="alert"></p>

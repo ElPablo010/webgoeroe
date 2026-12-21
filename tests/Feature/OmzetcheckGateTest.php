@@ -25,6 +25,7 @@ function omzetcheckPayload(array $overrides = []): array
         'first_name' => 'Jan',
         'email' => 'jan@voorbeeld.be',
         'phone' => '0470 12 34 56',
+        'site_url' => 'jouwbedrijf.be',
         'sector' => 'Bouw & renovatie',
         'visitors' => 500,
         'leads' => 5,
@@ -283,4 +284,13 @@ it('laadt de GHL-iframe als gewone iframe, zonder form_embed.js (dat verborg en 
     ]);
 
     expect($html)->toContain('<iframe')->not->toContain('loading="lazy"');
+});
+
+it('vraagt een verplichte website en bewaart ze met https', function () {
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => '']))
+        ->assertStatus(422)->assertJsonValidationErrors('site_url');
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'geen website']))
+        ->assertStatus(422)->assertJsonValidationErrors('site_url');
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'mijnzaak.be']))->assertOk();
+    expect(\App\Models\FormSubmission::latest('id')->first()->data['website'])->toBe('https://mijnzaak.be');
 });
