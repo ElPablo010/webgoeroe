@@ -78,7 +78,7 @@ it('geeft de vereiste totalen voor de drie scenario\'s', function () {
             $c->assertSee('Stap 2 van 2');
         }
         $c->set("answers.$id.first_name", 'Test')->set("answers.$id.last_name", 'Persoon')->set("answers.$id.phone", '0470000000')
-            ->set("answers.$id.email", 'test@example.com')->set("answers.$id.company", 'Test BV')
+            ->set("answers.$id.email", "test{$i}@example.com")->set("answers.$id.company", 'Test BV')
             ->call('submit')->assertHasNoErrors()->assertSet('sent', true);
 
         $data = Core::model('form_submission')::query()->latest('id')->first()->data;
