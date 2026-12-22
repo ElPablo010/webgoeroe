@@ -38,6 +38,11 @@
 
             // Eerste blok levert de H1: de titel, of de boventitel als het blok dat instelt (core 0.70).
             $content = \Webgoeroe\Core\Support\SectionHeading::prepare($content, $loop->first);
+            // Tekst en tegels zonder keuze is donkerblauw, niet de standaardachtergrond.
+            if ($section->section_type === 'feature_band') {
+                $content['background'] = \App\Filament\Schemas\Sections\FeatureBandFields::background($content['background'] ?? null);
+            }
+
             // Zelfde achtergrond als het vorige blok? Dan kan een blok zijn
             // bovenmarge inkorten, anders stapelen twee paddings zich op. In een
             // wisselpaar is "het vorige" voor beide blokken het blok vóór het paar.
@@ -78,7 +83,7 @@
                 x-data="{ active: @js($swap['initial']), anchors: @js(array_column($swap['members'], 'anchor')) }"
                 x-init="const h = location.hash.slice(1); if (anchors.includes(h)) active = h"
             >
-                <div class="relative z-10 {{ \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($swap['background']) }} px-6 pt-16 md:pt-20">
+                <div class="relative z-10 {{ $swap['background'] === \App\Filament\Schemas\Sections\FeatureBandFields::DARK_BLUE ? 'bg-slate-900' : \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($swap['background']) }} px-6 pt-16 md:pt-20">
                     <div class="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm" role="tablist">
                         @foreach ($swap['members'] as $member)
                             <button

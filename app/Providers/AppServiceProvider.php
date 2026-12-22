@@ -223,7 +223,7 @@ class AppServiceProvider extends ServiceProvider
             ->register('comparison', 'Vergelijking (twee kaarten)', \App\Filament\Schemas\Sections\ComparisonFields::class)
             ->register('cycle', 'Cyclus (cirkel met stappen)', \App\Filament\Schemas\Sections\CycleFields::class)
             ->register('packages', 'Pakketten (prijskaarten)', \App\Filament\Schemas\Sections\PackagesFields::class)
-            ->register('feature_band', 'Donkere band (tekst + tegels)', \App\Filament\Schemas\Sections\FeatureBandFields::class)
+            ->register('feature_band', 'Tekst en tegels', \App\Filament\Schemas\Sections\FeatureBandFields::class, withBackground: false)
             // Cases-grid komt uit de module webgoeroe/cases (eigen ontwerp in
             // components/site/sections/cases-grid).
             // Contactgegevens naast het formulier (e-mail, telefoon, adres), net

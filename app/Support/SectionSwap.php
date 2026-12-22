@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Filament\Schemas\Sections\FeatureBandFields;
 use Illuminate\Support\Collection;
 
 /**
@@ -68,12 +69,22 @@ class SectionSwap
                     'last' => ! $isFirst,
                     'initial' => $initial,
                     'members' => $members,
-                    'background' => $list[$a]->content['background'] ?? null,
+                    'background' => self::background($list[$a]),
                 ];
             }
         }
 
         return $groups;
+    }
+
+    /**
+     * Achtergrond van de strook met knoppen: die van het eerste blok.
+     */
+    private static function background(mixed $section): ?string
+    {
+        $key = ($section->content ?? [])['background'] ?? null;
+
+        return ($section->section_type ?? null) === 'feature_band' ? FeatureBandFields::background($key) : $key;
     }
 
     /** @return array{anchor: string, label: string} */
