@@ -41,6 +41,7 @@ use Laravel\Passport\Passport;
 use Livewire\Livewire;
 use Webgoeroe\Chat\Support\WidgetVisibility;
 use Webgoeroe\Core\Core;
+use Webgoeroe\Core\Support\SubmissionLayout;
 use Webgoeroe\Core\Filament\Schemas\Components\MediaPickerField;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
 use Webgoeroe\Core\Filament\Schemas\Components\RichText;
@@ -88,6 +89,7 @@ class AppServiceProvider extends ServiceProvider
         $this->registerBookings();
         $this->hideChatWidgetOnLandingPages();
         $this->registerLeadChecks();
+        $this->registerSubmissionLayouts();
         // Schema.org-Service met de twee prijzen op /ai-coaching (FAQPage en BreadcrumbList levert de core).
         Core::seo()->pageGraph(fn (array $nodes, $page): array => AiCoaching::graph($nodes, $page));
         // Startformulier van de landingspagina "Speed to lead elektriciens".
@@ -155,6 +157,58 @@ class AppServiceProvider extends ServiceProvider
             ->rules(AdAttribution::RULES)
             ->data(fn (Request $request): array => AdAttribution::data($request))
             ->submitted(fn (Request $request, Model $submission, array $contact) => ConversionsApi::recordSubmission($submission, $request->input('tracking'), 'Lead', $request));
+    }
+
+    /**
+     * Het detailvenster van een omzetcheck: de vragen zoals de bezoeker ze zag (conversion-calculator.blade.php)
+     * en het resultaat, in plaats van de interne sleutels. Enkel de weergave.
+     */
+    protected function registerSubmissionLayouts(): void
+    {
+        // Pas vanaf core 0.101; op een oudere core blijft het venster zoals het was.
+        if (! class_exists(SubmissionLayout::class)) {
+            return;
+        }
+
+        $number = function (mixed $value): string {
+            if (! is_numeric($value)) {
+                return (string) $value;
+            }
+
+            return preg_replace('/,00$/', '', number_format((float) $value, 2, ',', '.'));
+        };
+
+        Core::formTypes()->submissionLayout('omzetcheck', SubmissionLayout::make()
+            ->group('Contact', [
+                'first_name' => 'Voornaam',
+                'email' => 'E-mail',
+                'phone' => 'Gsm',
+                'website' => 'Website',
+            ])
+            ->group('Wat :naam invulde', [
+                'sector' => 'Wat doe je?',
+                'visitors' => ['Websitebezoekers per maand', $number],
+                'leads' => ['Aanvragen per maand', $number],
+                'close' => ['Hoeveel % wordt klant', fn (mixed $value): string => $number($value).'%'],
+                'value' => ['Waarde per klant', fn (mixed $value): string => '€ '.$number($value)],
+            ])
+            ->group('Resultaat dat :naam te zien kreeg', [
+                'amount' => ['Loopt naar schatting mis', fn (mixed $value): string => $value.' per jaar'],
+                'extra_leads' => ['Extra aanvragen mogelijk', fn (mixed $value): string => $value.' per maand'],
+            ])
+            ->source([
+                'herkomst' => 'Herkomst',
+                'attribution' => [
+                    'utm_source' => 'Advertentiebron',
+                    'utm_medium' => 'Medium',
+                    'utm_campaign' => 'Campagne',
+                    'utm_content' => 'Advertentie',
+                    'utm_term' => 'Zoekterm',
+                    'sector' => 'Sector uit de advertentie',
+                ],
+            ])
+            // Zelfde bedrag als `amount`.
+            ->hide('yearly'));
     }
 
     /**
