@@ -19,6 +19,8 @@ function wgMetaOn(bool $on = true): void
     ]);
 }
 
+beforeEach(fn () => fakeDns());
+
 function leadPayload(array $tracking): array
 {
     return [

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\FormSubmission;
+use App\Rules\ExistingWebAddress;
 use App\Support\AdAttribution;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -41,7 +42,7 @@ class OmzetcheckController extends Controller
             'first_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email:rfc', 'max:191'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+()\/.\s-]{6,30}$/'],
-            'site_url' => ['nullable', 'string', 'max:255'],
+            'site_url' => ['bail', 'required', 'string', 'max:255', new ExistingWebAddress],
             'sector' => ['nullable', 'string', 'max:100'],
             'sector_key' => ['nullable', 'string', 'max:40'],
             'visitors' => ['required', 'numeric', 'min:0', 'max:100000000'],
@@ -56,6 +57,7 @@ class OmzetcheckController extends Controller
         ], [
             'phone.required' => 'Vul je gsm-nummer in.',
             'phone.regex' => 'Dat lijkt geen geldig gsm-nummer.',
+            'site_url.required' => 'Vul je website in.',
             'site_url.max' => 'Dat webadres is te lang.',
             'won.integer' => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).',
             'won.between' => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).',
@@ -96,7 +98,7 @@ class OmzetcheckController extends Controller
                 'first_name' => $data['first_name'],
                 'email' => $data['email'],
                 'phone' => trim($data['phone']),
-                'website' => self::normalizeUrl($data['site_url'] ?? null),
+                'website' => self::normalizeUrl($data['site_url']),
                 'sector' => $data['sector'] ?? null,
                 'visitors' => $data['visitors'],
                 'leads' => $data['leads'],
@@ -146,14 +148,10 @@ class OmzetcheckController extends Controller
         return self::averageOutOfTen($sector['close_rate'] ?? null);
     }
 
-    /** Optionele website: leeg blijft null, anders met https:// ervoor als er geen schema staat. */
-    private static function normalizeUrl(?string $url): ?string
+    /** Met https:// ervoor als er geen schema staat. */
+    private static function normalizeUrl(string $url): string
     {
-        $url = trim((string) $url);
-
-        if ($url === '') {
-            return null;
-        }
+        $url = trim($url);
 
         return preg_match('#^https?://#i', $url) ? $url : 'https://'.$url;
     }

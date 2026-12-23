@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Http;
  * ghl_via_core_koppeling), contact in GoHighLevel: velden eerst, daarna de tags.
  */
 beforeEach(function () {
+    fakeDns();
     config([
         'services.gohighlevel.api_token' => 'test-token',
         'services.gohighlevel.location_id' => 'loc-1',
@@ -286,25 +287,52 @@ it('laadt de GHL-iframe als gewone iframe, zonder form_embed.js (dat verborg en 
     expect($html)->toContain('<iframe')->not->toContain('loading="lazy"');
 });
 
-it('bewaart een optionele website, met https ervoor als ze ingevuld is', function (string $input, ?string $stored) {
+it('bewaart de website, met https ervoor als er geen schema staat', function (string $input, string $stored) {
     $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => $input]))->assertOk();
 
     expect(\App\Models\FormSubmission::latest('id')->first()->data['website'])->toBe($stored);
 })->with([
-    'leeg' => ['', null],
-    'enkel spaties' => ['   ', null],
-    'kaal domein' => ['bedrijf.be', 'https://bedrijf.be'],
+    'kaal domein .be' => ['bedrijf.be', 'https://bedrijf.be'],
+    '.nl' => ['bedrijf.nl', 'https://bedrijf.nl'],
+    '.shop' => ['bedrijf.shop', 'https://bedrijf.shop'],
     'met www' => ['www.bedrijf.be', 'https://www.bedrijf.be'],
-    'volledige url' => ['https://bedrijf.be/pad', 'https://bedrijf.be/pad'],
+    'volledige url' => ['https://bedrijf.be/pad?x=1', 'https://bedrijf.be/pad?x=1'],
+    'http' => ['http://bedrijf.be', 'http://bedrijf.be'],
+    'IDN' => ['café-test.be', 'https://café-test.be'],
 ]);
 
-it('aanvaardt de omzetcheck zonder websiteveld', function () {
+it('vraagt een website', function (?string $input) {
     $payload = omzetcheckPayload();
-    unset($payload['site_url']);
+    if ($input === null) {
+        unset($payload['site_url']);
+    } else {
+        $payload['site_url'] = $input;
+    }
 
-    $this->postJson('/omzetcheck', $payload)->assertOk();
-    expect(\App\Models\FormSubmission::latest('id')->first()->data['website'])->toBeNull();
-});
+    $this->postJson('/omzetcheck', $payload)->assertStatus(422)->assertJsonValidationErrors(['site_url' => 'Vul je website in.']);
+    expect(FormSubmission::count())->toBe(0);
+})->with(['ontbreekt' => [null], 'leeg' => [''], 'enkel spaties' => ['   ']]);
+
+it('weigert wat geen webadres is of niet bestaat', function (string $input) {
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => $input]))
+        ->assertStatus(422)->assertJsonValidationErrors(['site_url' => 'Dat webadres lijkt niet te kloppen. Bedoel je bv. jouwbedrijf.be?']);
+    expect(FormSubmission::count())->toBe(0);
+})->with([
+    'geen domein' => ['Reagency'],
+    'met https zonder extensie' => ['https://Reagency'],
+    'spatie' => ['mijn bedrijf.be'],
+    'e-mailadres' => ['jan@bedrijf.be'],
+    'ip-adres' => ['192.168.1.1'],
+    'ander schema' => ['mailto:jan@bedrijf.be'],
+    'onbestaand domein' => ['bestaat-niet.be'],
+    'onbestaand met https en www' => ['https://www.bestaat-niet.be/pad'],
+]);
+
+it('laat de aanvraag door als DNS zelf niet bereikbaar is', function (array|false $antwoord) {
+    fakeDns(fn () => $antwoord);
+
+    $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'bestaat-niet.be']))->assertOk();
+})->with(['storing' => [false], 'ook het controledomein blijft leeg' => [[]]]);
 
 it('weigert een website langer dan 255 tekens', function () {
     $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => 'https://'.str_repeat('a', 250).'.be']))

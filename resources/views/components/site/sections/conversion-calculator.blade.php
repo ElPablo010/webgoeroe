@@ -68,6 +68,7 @@
                     this.error = '';
                     if (! (Number.isInteger(this.won) && this.won >= 0 && this.won <= 10)) { this.error = 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).'; return; }
                     if (! (Number(this.value) > 0)) { this.error = 'Vul de waarde van een klant in (meer dan € 0).'; return; }
+                    if (! this.site_url.trim()) { this.error = 'Vul je website in.'; return; }
                     this.sending = true;
                     const tracking = window.wgTracking ? window.wgTracking.payload() : null;
                     try {
@@ -171,8 +172,8 @@
                     <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Gsm
                         <input type="tel" x-model="phone" required maxlength="30" autocomplete="tel" inputmode="tel" class="{{ $inputCls }}">
                     </label>
-                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Website (optioneel)
-                        <input type="text" x-model="site_url" maxlength="255" autocomplete="url" inputmode="url" placeholder="jouwbedrijf.be" class="{{ $inputCls }}">
+                    <label class="mt-4 block min-w-0 text-sm font-semibold text-slate-800">Website
+                        <input type="text" x-model="site_url" aria-required="true" maxlength="255" autocomplete="url" inputmode="url" placeholder="jouwbedrijf.be" class="{{ $inputCls }}">
                     </label>
                     <input type="text" x-model="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0">
                     <p x-show="error" x-text="error" class="mt-3 text-sm text-rose-600" role="alert"></p>
