@@ -315,7 +315,7 @@ it('vraagt een website', function (?string $input) {
 
 it('weigert wat geen webadres is of niet bestaat', function (string $input) {
     $this->postJson('/omzetcheck', omzetcheckPayload(['site_url' => $input]))
-        ->assertStatus(422)->assertJsonValidationErrors(['site_url' => 'Dat webadres lijkt niet te kloppen. Bedoel je bv. jouwbedrijf.be?']);
+        ->assertStatus(422)->assertJsonValidationErrors(['site_url' => 'Dat webadres lijkt niet te kloppen. Vul een geldige URL in.']);
     expect(FormSubmission::count())->toBe(0);
 })->with([
     'geen domein' => ['Reagency'],
@@ -465,5 +465,5 @@ it('vult de vraag per sector vooraf in als x op 10', function () {
         ->toContain('\u0022average\u0022:3')
         ->toContain('\u0022average\u0022:4')
         ->toContain('\u0022won\u0022:3')
-        ->toContain('We rekenden met');
+        ->toContain('We rekenen erop dat', 'Dit is het sectorgemiddelde.');
 });

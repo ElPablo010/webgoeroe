@@ -12,7 +12,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
  */
 class ExistingWebAddress implements ValidationRule
 {
-    public const MESSAGE = 'Dat webadres lijkt niet te kloppen. Bedoel je bv. jouwbedrijf.be?';
+    public const MESSAGE = 'Dat webadres lijkt niet te kloppen. Vul een geldige URL in.';
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

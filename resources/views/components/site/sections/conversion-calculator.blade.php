@@ -188,7 +188,7 @@
                 <p class="text-sm font-medium text-slate-600">{{ ($content['result_intro'] ?? '') ?: 'Met dezelfde bezoekers loop je naar schatting mis' }}</p>
                 <p class="mt-2 text-4xl font-extrabold tracking-tight text-primary-700 sm:text-5xl" x-text="fmt(yearly)" aria-live="polite"></p>
                 <p class="mt-1 text-sm text-slate-600">{{ ($content['result_period'] ?? '') ?: 'per jaar' }}</p>
-                <p x-show="usesAverage" class="mt-2 text-sm text-slate-500">We rekenden met <span x-text="average"></span> op 10, het gemiddelde in jouw sector.</p>
+                <p x-show="usesAverage" class="mt-2 text-sm text-slate-500">We rekenen erop dat <span x-text="average"></span> op de 10 aanvragen bij jou klant <span x-text="average === 1 ? 'wordt' : 'worden'"></span>. Dit is het sectorgemiddelde.</p>
                 @php
                     $resultText = ($content['result_text'] ?? '') ?: "Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.";
                     $resultLines = preg_split('/\R/', trim($resultText));
