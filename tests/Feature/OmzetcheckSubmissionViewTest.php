@@ -3,7 +3,7 @@
 use App\Models\FormSubmission;
 use Webgoeroe\Core\Forms\FormPayload;
 
-/** Detailvenster van een aanvraag: de omzetcheck in drie groepen, andere types zoals voorheen. */
+/** Detailvenster van een aanvraag: dezelfde opbouw voor elk type; omzetcheck en lekkencheck met een resultaat. */
 function omzetcheckSubmission(array $data = []): FormSubmission
 {
     return FormSubmission::create([
@@ -26,9 +26,15 @@ function submissionView(FormSubmission $submission): string
     return view('core::filament.form-submissions.view', ['record' => $submission->refresh()])->render();
 }
 
+/** De tekst buiten het dichtgeklapte "Bron". */
+function visibleText(string $html): string
+{
+    return trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('#<details.*?</details>#s', '', $html))));
+}
+
 it('toont een omzetcheck in drie groepen met de echte vragen en opmaak', function () {
     $html = submissionView(omzetcheckSubmission());
-    $text = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('#<details.*?</details>#s', '', $html))));
+    $text = visibleText($html);
 
     expect($text)->toContain(
         'Contact Voornaam Testa E-mail testa@voorbeeld.test',
@@ -48,24 +54,40 @@ it('zet herkomst, advertentie en pagina leesbaar onder Bron', function () {
         ->not->toContain('{', 'utm_');
 });
 
-it('werkt voor een oudere aanvraag zonder alle velden en houdt onbekende velden zichtbaar', function () {
+it('werkt voor een oudere aanvraag zonder alle velden en houdt onbekende velden bij de antwoorden', function () {
     $submission = FormSubmission::create(['type' => 'omzetcheck', 'data' => ['email' => 'oud@voorbeeld.test', 'visitors' => '1500', 'oud_veld' => 'blijft']]);
     $html = submissionView($submission);
 
-    expect($html)->toContain('Wat de bezoeker invulde', '1.500', 'Overige', 'blijft')
-        ->not->toContain('Resultaat dat');
+    expect($html)->toContain('Wat de bezoeker invulde', '1.500', 'Oud veld', 'blijft')
+        ->not->toContain('Resultaat dat', 'Overige');
 });
 
-it('laat een contactaanvraag zoals ze was', function () {
+it('toont een contactaanvraag in dezelfde opbouw, met de pagina onder Bron', function () {
     $submission = FormSubmission::create([
         'type' => 'contact',
-        'data' => ['first_name' => 'Testa', 'message' => 'Hallo', 'value' => '5'],
+        'data' => ['message' => 'Hallo', 'email' => 'testa@voorbeeld.test', 'name' => 'Testa Testmans'],
         'page_url' => 'https://voorbeeld.test/contact',
     ]);
     $html = submissionView($submission);
 
-    expect($html)->toContain('Voornaam', 'Bericht', 'Value', 'https://voorbeeld.test/contact')
-        ->not->toContain('data-submission-group', 'Waarde per klant');
+    expect(visibleText($html))->toContain('Contact Naam Testa Testmans E-mail testa@voorbeeld.test', 'Wat Testa invulde Bericht Hallo')
+        ->not->toContain('https://voorbeeld.test/contact')
+        ->and($html)->toContain('href="https://voorbeeld.test/contact"');
+});
+
+it('toont een lekkencheck met de vragen uit het blok en een resultaat', function () {
+    $section = App\Models\Page::create(['title' => 'Lek', 'slug' => 'lek-test'])->sections()->create([
+        'section_type' => 'lead_check',
+        'content' => ['questions' => [['key' => 'reactie', 'question' => 'Hoe snel reageer je?', 'role' => 'info', 'options' => [['label' => '2 dagen', 'value' => 0]]]]],
+    ]);
+    $text = visibleText(submissionView(FormSubmission::create([
+        'type' => 'lead_check',
+        'page_section_id' => $section->id,
+        'data' => ['first_name' => 'Testa', 'name' => 'Testa', 'reactie' => '2 dagen', 'score' => '3/5', 'leak_tags' => ['traag']],
+    ])));
+
+    expect($text)->toContain('Wat Testa invulde Hoe snel reageer je? 2 dagen', 'Resultaat dat Testa te zien kreeg Score 3/5')
+        ->not->toContain('Reactie', 'traag', 'Naam');
 });
 
 it('verandert niets aan wat doorgestuurd wordt', function () {

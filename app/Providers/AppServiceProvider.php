@@ -209,6 +209,19 @@ class AppServiceProvider extends ServiceProvider
             ])
             // Zelfde bedrag als `amount`.
             ->hide('yearly'));
+
+        Core::formTypes()->submissionLayout(LeadCheckForm::TYPE, SubmissionLayout::make()
+            // De antwoorden staan onder de sleutel van de vraag; toon de vraag uit het blok, in die volgorde.
+            ->group(SubmissionLayout::ANSWERS, fn (Model $record): array => collect(LeadCheck::questions((array) $record->section?->content))
+                ->mapWithKeys(fn (array $question): array => [$question['key'] => $question['question']])
+                ->all())
+            ->group('Resultaat dat :naam te zien kreeg', array_fill_keys(
+                ['result_year', 'result_month', 'lost_clients', 'score', 'top_leak', 'top_leak_advice', 'leaks'],
+                null,
+            ))
+            ->source(['leak_tags' => 'Lek-tags'])
+            // Zelfde als de voornaam.
+            ->hide('name'));
     }
 
     /**
