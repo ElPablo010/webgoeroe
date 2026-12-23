@@ -20,7 +20,7 @@ use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
  */
 class ConversionCalculatorFields
 {
-    private const RESULT_TEXT = 'Dat komt omdat je website onderweg bezoekers verliest die klant hadden kunnen worden. In een gratis Bottleneck Scan tonen we je waar het lek zit en hoe we het dichten.';
+    private const RESULT_TEXT = 'Dat komt omdat je website onderweg bezoekers verliest die klant hadden kunnen worden. In een gratis websitescan tonen we je waar het lek zit en hoe we het dichten.';
 
     public static function make(): array
     {

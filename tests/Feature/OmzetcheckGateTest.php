@@ -482,9 +482,9 @@ function calculatorOnPage(array $content, array $otherContent = []): array
 }
 
 it('zegt standaard wat de bezoeker verliest, waarom en wat hij nu doet', function () {
-    $html = renderCalculator(['sectors' => [], 'link_type' => 'url', 'href' => '/bottleneck-scan']);
+    $html = renderCalculator(['sectors' => [], 'link_type' => 'url', 'href' => '/websitescan']);
 
-    expect($html)->toContain('Je loopt nu naar schatting', 'per jaar mis.', 'Dat komt omdat je website onderweg bezoekers verliest', 'Plan mijn gratis scan', 'href="/bottleneck-scan"')
+    expect($html)->toContain('Je loopt nu naar schatting', 'per jaar mis.', 'Dat komt omdat je website onderweg bezoekers verliest', 'Plan mijn gratis scan', 'In een gratis websitescan', 'href="/websitescan"')
         ->not->toContain('extra aanvragen per maand');
 });
 

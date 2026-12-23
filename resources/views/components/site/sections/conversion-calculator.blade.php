@@ -200,7 +200,7 @@
                 <p class="mt-2 text-5xl font-extrabold tracking-tight text-primary-700 sm:text-6xl" x-text="fmt(yearly)" aria-live="polite"></p>
                 <p class="mt-1 text-lg font-semibold text-slate-800">{{ ($content['result_period'] ?? '') ?: 'per jaar mis.' }}</p>
                 @php
-                    $resultText = ($content['result_text'] ?? '') ?: 'Dat komt omdat je website onderweg bezoekers verliest die klant hadden kunnen worden. In een gratis Bottleneck Scan tonen we je waar het lek zit en hoe we het dichten.';
+                    $resultText = ($content['result_text'] ?? '') ?: 'Dat komt omdat je website onderweg bezoekers verliest die klant hadden kunnen worden. In een gratis websitescan tonen we je waar het lek zit en hoe we het dichten.';
                     $resultLines = preg_split('/\R/', trim($resultText));
                 @endphp
                 <p class="mt-5 text-base text-slate-600">
