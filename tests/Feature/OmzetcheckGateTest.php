@@ -467,3 +467,47 @@ it('vult de vraag per sector vooraf in als x op 10', function () {
         ->toContain('\u0022won\u0022:3')
         ->toContain('We rekenen erop dat', 'Dit is het sectorgemiddelde.');
 });
+
+function renderCalculator(array $content, ?\Illuminate\Database\Eloquent\Model $section = null): string
+{
+    return Blade::render('<x-site.sections.conversion-calculator :section="$section" :content="$content" />', ['section' => $section, 'content' => $content]);
+}
+
+function calculatorOnPage(array $content, array $otherContent = []): array
+{
+    $page = \Webgoeroe\Core\Core::model('page')::create(['title' => 'Test', 'slug' => 'test-'.uniqid(), 'locale' => 'nl', 'published' => true]);
+    $page->sections()->create(['section_type' => 'text', 'position' => 1, 'content' => $otherContent]);
+
+    return [$content, $page->sections()->create(['section_type' => 'conversion_calculator', 'position' => 2, 'content' => $content])];
+}
+
+it('zegt standaard wat de bezoeker verliest, waarom en wat hij nu doet', function () {
+    $html = renderCalculator(['sectors' => [], 'link_type' => 'url', 'href' => '/bottleneck-scan']);
+
+    expect($html)->toContain('Je loopt nu naar schatting', 'per jaar mis.', 'Dat komt omdat je website onderweg bezoekers verliest', 'Plan mijn gratis scan', 'href="/bottleneck-scan"')
+        ->not->toContain('extra aanvragen per maand');
+});
+
+it('houdt eigen teksten van een blok aan', function () {
+    $html = renderCalculator(['result_intro' => 'Eigen boven', 'result_period' => 'eigen onder', 'result_text' => 'Nog {aantal} erbij', 'cta_label' => 'Eigen knop', 'link_type' => 'url', 'href' => '/x']);
+
+    expect($html)->toContain('Eigen boven', 'eigen onder', 'x-text="num(extraLeads, 1)"', 'Eigen knop')->not->toContain('Plan mijn gratis scan');
+});
+
+it('toont de knop enkel als het anker op de pagina staat', function (array $other, bool $knop) {
+    [$content, $section] = calculatorOnPage(['link_type' => 'url', 'href' => '#scan'], $other);
+
+    expect(str_contains(renderCalculator($content, $section), 'Plan mijn gratis scan'))->toBe($knop);
+})->with([
+    'aanwezig' => [['section_id' => 'scan'], true],
+    'verborgen' => [['section_id' => 'scan', 'hidden' => true], false],
+    'ontbreekt' => [[], false],
+]);
+
+it('toont geen knop zonder link of naar een conceptpagina', function () {
+    $concept = \Webgoeroe\Core\Core::model('page')::create(['title' => 'Concept', 'slug' => 'concept', 'locale' => 'nl', 'published' => false]);
+
+    foreach ([[], ['link_type' => 'page', 'page_id' => $concept->id]] as $content) {
+        expect(renderCalculator($content))->not->toContain('Plan mijn gratis scan');
+    }
+});

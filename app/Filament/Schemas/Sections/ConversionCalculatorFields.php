@@ -20,7 +20,7 @@ use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
  */
 class ConversionCalculatorFields
 {
-    private const RESULT_TEXT = "Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.";
+    private const RESULT_TEXT = 'Dat komt omdat je website onderweg bezoekers verliest die klant hadden kunnen worden. In een gratis Bottleneck Scan tonen we je waar het lek zit en hoe we het dichten.';
 
     public static function make(): array
     {
@@ -74,13 +74,13 @@ class ConversionCalculatorFields
                 ->schema([
                     TextInput::make('result_intro')
                         ->label('Boven het bedrag')
-                        ->default('Met dezelfde bezoekers loop je naar schatting mis')
-                        ->formatStateUsing(fn ($state) => filled($state) ? $state : 'Met dezelfde bezoekers loop je naar schatting mis')
+                        ->default('Je loopt nu naar schatting')
+                        ->formatStateUsing(fn ($state) => filled($state) ? $state : 'Je loopt nu naar schatting')
                         ->maxLength(160),
                     TextInput::make('result_period')
                         ->label('Onder het bedrag')
-                        ->default('per jaar')
-                        ->formatStateUsing(fn ($state) => filled($state) ? $state : 'per jaar')
+                        ->default('per jaar mis.')
+                        ->formatStateUsing(fn ($state) => filled($state) ? $state : 'per jaar mis.')
                         ->maxLength(60),
                     Textarea::make('result_text')
                         ->label('Tekst daaronder')
@@ -97,8 +97,9 @@ class ConversionCalculatorFields
                 ->default('Schatting op basis van jouw cijfers. Geen garantie, wel een realistisch beeld.'),
 
             TextInput::make('cta_label')
-                ->label('Knoptekst (optioneel)')
-                ->placeholder('Boek een gratis Bottleneck Scan'),
+                ->label('Knoptekst')
+                ->placeholder('Plan mijn gratis scan')
+                ->helperText('Leeg = "Plan mijn gratis scan". Zonder werkende link hieronder is er geen knop.'),
             PageLinkField::make(required: false),
         ];
     }

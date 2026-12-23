@@ -27,6 +27,17 @@
     $config['endpoint'] = route('omzetcheck.store');
     $config['section'] = $section?->getKey();
     $ctaHref  = \Webgoeroe\Core\Support\Url::resolveCtaHref($content, '');
+    // Nooit een knop zonder werkende bestemming: een conceptpagina of een anker dat niet (zichtbaar) op de pagina staat.
+    if (($content['link_type'] ?? null) === 'page' && ! empty($content['page_id'])
+        && ! \Webgoeroe\Core\Core::model('page')::query()->whereKey($content['page_id'])->where('published', true)->exists()) {
+        $ctaHref = '';
+    } elseif (str_starts_with($ctaHref, '#') && ! str_starts_with($ctaHref, '#form-') && $section?->sectionable) {
+        $onPage = $section->sectionable->sections->contains(
+            fn ($s) => empty($s->content['hidden']) && ($s->content['section_id'] ?? null) === substr($ctaHref, 1)
+        );
+        $ctaHref = $onPage ? $ctaHref : '';
+    }
+    $ctaLabel = ($content['cta_label'] ?? '') ?: 'Plan mijn gratis scan';
     $numCls   = 'w-20 sm:w-24 rounded-lg border border-slate-300 bg-white px-3 py-2 text-right text-lg font-semibold text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none';
     $inputCls = 'mt-2 block w-full min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg font-semibold text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200';
 @endphp
@@ -185,15 +196,14 @@
                 </form>
             @endif
             <div x-show="unlocked" @if ($requireContact) style="display:none" @endif class="flex h-full min-w-0 flex-col justify-center rounded-2xl bg-primary-50 p-6 text-center ring-1 ring-primary-100 sm:p-8">
-                <p class="text-sm font-medium text-slate-600">{{ ($content['result_intro'] ?? '') ?: 'Met dezelfde bezoekers loop je naar schatting mis' }}</p>
-                <p class="mt-2 text-4xl font-extrabold tracking-tight text-primary-700 sm:text-5xl" x-text="fmt(yearly)" aria-live="polite"></p>
-                <p class="mt-1 text-sm text-slate-600">{{ ($content['result_period'] ?? '') ?: 'per jaar' }}</p>
-                <p x-show="usesAverage" class="mt-2 text-sm text-slate-500">We rekenen erop dat <span x-text="average"></span> op de 10 aanvragen bij jou klant <span x-text="average === 1 ? 'wordt' : 'worden'"></span>. Dit is het sectorgemiddelde.</p>
+                <p class="text-lg font-semibold text-slate-800">{{ ($content['result_intro'] ?? '') ?: 'Je loopt nu naar schatting' }}</p>
+                <p class="mt-2 text-5xl font-extrabold tracking-tight text-primary-700 sm:text-6xl" x-text="fmt(yearly)" aria-live="polite"></p>
+                <p class="mt-1 text-lg font-semibold text-slate-800">{{ ($content['result_period'] ?? '') ?: 'per jaar mis.' }}</p>
                 @php
-                    $resultText = ($content['result_text'] ?? '') ?: "Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.";
+                    $resultText = ($content['result_text'] ?? '') ?: 'Dat komt omdat je website onderweg bezoekers verliest die klant hadden kunnen worden. In een gratis Bottleneck Scan tonen we je waar het lek zit en hoe we het dichten.';
                     $resultLines = preg_split('/\R/', trim($resultText));
                 @endphp
-                <p class="mt-4 text-sm text-slate-600">
+                <p class="mt-5 text-base text-slate-600">
                     @foreach ($resultLines as $line)
                         @php $parts = explode('{aantal}', $line, 2); @endphp
                         {{ $parts[0] }}@if (count($parts) > 1)<span class="font-semibold text-slate-900" x-text="num(extraLeads, 1)"></span>{{ $parts[1] }}@endif
@@ -201,10 +211,11 @@
                     @endforeach
                 </p>
 
-                @if (! empty($content['cta_label']) && $ctaHref !== '')
+                @if ($ctaHref !== '')
                     <a href="{{ $ctaHref }}" :href="ctaUrl(@js($ctaHref))"
-                       class="mx-auto mt-8 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700">{{ $content['cta_label'] }}</a>
+                       class="mx-auto mt-8 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700">{{ $ctaLabel }}</a>
                 @endif
+                <p x-show="usesAverage" class="mt-6 text-xs text-slate-500">We rekenen erop dat <span x-text="average"></span> op de 10 aanvragen bij jou klant <span x-text="average === 1 ? 'wordt' : 'worden'"></span>. Dit is het sectorgemiddelde.</p>
             </div>
             </div>
         </div>
