@@ -165,7 +165,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function registerSubmissionLayouts(): void
     {
-        // Pas vanaf core 0.101; op een oudere core blijft het venster zoals het was.
+        // Pas vanaf core 0.102; op een oudere core blijft het venster zoals het was.
         if (! class_exists(SubmissionLayout::class)) {
             return;
         }
