@@ -54,6 +54,7 @@ class ConversionCalculatorFields
                         ->maxLength(60),
                     TextInput::make('close_rate')
                         ->label('Sluitratio (%)')
+                        ->helperText('De site toont dit als "x op 10" en rondt af (25% wordt 3).')
                         ->numeric()->minValue(0)->maxValue(100)->required(),
                     TextInput::make('client_value')
                         ->label('Klantwaarde (€)')

@@ -7,7 +7,7 @@
         ->map(fn ($s) => [
             'key'   => (string) $s['key'],
             'label' => (string) $s['label'],
-            'close' => (float) ($s['close_rate'] ?? 30),
+            'average' => \App\Http\Controllers\OmzetcheckController::averageOutOfTen($s['close_rate'] ?? null),
             'value' => (float) ($s['client_value'] ?? 2000),
         ])
         ->values();
@@ -17,7 +17,7 @@
         'sector'   => $first['key'] ?? '',
         'visitors' => (float) ($content['default_visitors'] ?? 500),
         'leads'    => (float) ($content['default_leads'] ?? 5),
-        'close'    => $first['close'] ?? 30,
+        'won'      => $first['average'] ?? 3,
         'value'    => $first['value'] ?? 2000,
         'target'   => (float) ($content['target_rate'] ?? 3),
     ];
@@ -57,10 +57,16 @@
                     const p = new URLSearchParams({ first_name: this.first_name, email: this.email });
                     return base + (base.includes('?') ? '&' : '?') + p.toString();
                 },
-                get sectorLabel() { return this.sectors.find(s => s.key === this.sector)?.label ?? this.sector },
+                get current_sector() { return this.sectors.find(s => s.key === this.sector) },
+                get sectorLabel() { return this.current_sector?.label ?? this.sector },
+                get average() { return this.current_sector?.average ?? 3 },
+                get averageValue() { return this.current_sector?.value ?? 2000 },
+                // 0 aanvragen of 0 klanten: dan weet je je percentage niet (zelfde regel als OmzetcheckController).
+                get usesAverage() { return Number(this.leads) <= 0 || Number(this.won) <= 0 },
+                get closeRate() { return (this.usesAverage ? this.average : Math.min(10, Math.max(0, Number(this.won)))) * 10 },
                 async submit() {
                     this.error = '';
-                    if (! (Number(this.close) > 0)) { this.error = 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).'; return; }
+                    if (! (Number.isInteger(this.won) && this.won >= 0 && this.won <= 10)) { this.error = 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).'; return; }
                     if (! (Number(this.value) > 0)) { this.error = 'Vul de waarde van een klant in (meer dan € 0).'; return; }
                     this.sending = true;
                     const tracking = window.wgTracking ? window.wgTracking.payload() : null;
@@ -70,8 +76,8 @@
                             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: JSON.stringify({
                                 first_name: this.first_name, email: this.email, phone: this.phone, site_url: this.site_url, website: this.website, elapsed: Date.now() - this.startedAt,
-                                section: this.section, sector: this.sectorLabel, visitors: this.visitors, leads: this.leads,
-                                close: this.close, value: this.value, target: this.target, tracking: tracking
+                                section: this.section, sector: this.sectorLabel, sector_key: this.sector, visitors: this.visitors, leads: this.leads,
+                                won: this.won, value: this.value, target: this.target, tracking: tracking
                             })
                         });
                         if (r.ok && ! r.redirected) {
@@ -94,12 +100,12 @@
                 pick(key) {
                     const s = this.sectors.find(s => s.key === key);
                     if (! s) return;
-                    this.sector = s.key; this.close = s.close; this.value = s.value;
+                    this.sector = s.key; this.won = s.average; this.value = s.value;
                 },
                 get current() { return this.visitors > 0 ? Math.max(0, this.leads) / this.visitors * 100 : 0 },
                 get goal() { return this.current >= this.target ? this.current * 2 : this.target },
                 get extraLeads() { return Math.max(0, this.visitors) * (this.goal - this.current) / 100 },
-                get yearly() { return this.extraLeads * Math.min(100, Math.max(0, this.close)) / 100 * Math.max(0, this.value) * 12 },
+                get yearly() { return this.extraLeads * this.closeRate / 100 * Math.max(0, this.value) * 12 },
                 fmt(n) { return new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n) },
                 num(n, d = 0) { return new Intl.NumberFormat('nl-BE', { maximumFractionDigits: d }).format(n) }
             }"
@@ -134,23 +140,19 @@
                             <span class="w-3 text-right"></span><input type="number" min="0" inputmode="numeric" x-model.number="leads" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
                     </label>
-                    <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
-                        <span class="min-w-0">
-                            <span class="block text-sm font-semibold text-slate-800">Wordt klant</span>
-                            <span class="block text-sm text-slate-500">Van die aanvragen</span>
+                    <label class="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3">
+                        <span class="min-w-0 text-sm font-semibold text-slate-800">Van 10 aanvragen, hoeveel worden er klant?</span>
+                        <span class="flex shrink-0 sm:row-span-2 items-center gap-1.5 text-sm text-slate-500">
+                            <span class="w-3 text-right"></span><input type="number" min="0" max="10" step="1" required inputmode="numeric" x-model.number="won" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
-                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
-                            <span class="w-3 text-right"></span><input type="number" min="1" max="100" required inputmode="numeric" x-model.number="close" class="{{ $numCls }}"><span class="w-3">%</span>
-                        </span>
+                        <span class="col-span-2 min-w-0 text-sm text-slate-500 sm:col-span-1">Gemiddeld in jouw sector: <span x-text="average"></span>. Weet je het niet? Laat het zo staan.</span>
                     </label>
-                    <label class="flex min-w-0 items-center justify-between gap-4 px-4 py-3">
-                        <span class="min-w-0">
-                            <span class="block text-sm font-semibold text-slate-800">Waarde per klant</span>
-                            <span class="block text-sm text-slate-500">Gemiddelde opdracht</span>
-                        </span>
-                        <span class="flex shrink-0 items-center gap-1.5 text-sm text-slate-500">
+                    <label class="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3">
+                        <span class="min-w-0 text-sm font-semibold text-slate-800">Waarde per klant</span>
+                        <span class="flex shrink-0 sm:row-span-2 items-center gap-1.5 text-sm text-slate-500">
                             <span class="w-3 text-right">€</span><input type="number" min="1" required inputmode="numeric" x-model.number="value" class="{{ $numCls }}"><span class="w-3"></span>
                         </span>
+                        <span class="col-span-2 min-w-0 text-sm text-slate-500 sm:col-span-1">Gemiddeld in jouw sector: <span class="whitespace-nowrap" x-text="fmt(averageValue)"></span></span>
                     </label>
                 </div>
             </div>
@@ -185,6 +187,7 @@
                 <p class="text-sm font-medium text-slate-600">{{ ($content['result_intro'] ?? '') ?: 'Met dezelfde bezoekers loop je naar schatting mis' }}</p>
                 <p class="mt-2 text-4xl font-extrabold tracking-tight text-primary-700 sm:text-5xl" x-text="fmt(yearly)" aria-live="polite"></p>
                 <p class="mt-1 text-sm text-slate-600">{{ ($content['result_period'] ?? '') ?: 'per jaar' }}</p>
+                <p x-show="usesAverage" class="mt-2 text-sm text-slate-500">We rekenden met <span x-text="average"></span> op 10, het gemiddelde in jouw sector.</p>
                 @php
                     $resultText = ($content['result_text'] ?? '') ?: "Dat zijn {aantal} extra aanvragen per maand.\nWaar ze blijven hangen, ontdek je in een gratis Bottleneck Scan.";
                     $resultLines = preg_split('/\R/', trim($resultText));

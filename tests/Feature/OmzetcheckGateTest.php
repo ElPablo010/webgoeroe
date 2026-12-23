@@ -51,7 +51,7 @@ it('verdubbelt de conversie als die al boven het doel ligt', function () {
         ->and(round($r['extra_leads'], 2))->toBe(50.0);
 });
 
-it('weigert een omzetcheck met 0 bij % klant of waarde per klant', function () {
+it('weigert een omzetcheck van het oude formulier met 0 bij % klant of waarde per klant', function () {
     foreach (['close', 'value'] as $veld) {
         $this->postJson('/omzetcheck', omzetcheckPayload([$veld => 0]))
             ->assertStatus(422)->assertJsonValidationErrors([$veld]);
@@ -329,4 +329,113 @@ it('meldt een nieuwe omzetcheck via WhatsApp en niet per e-mail aan de eigenaar'
         && $r['template']['name'] === 'nieuwe_aanvraag_melding'
         && $r['template']['components'][0]['parameters'][0]['text'] === 'Jan');
     \Illuminate\Support\Facades\Mail::assertNothingSent();
+});
+
+function calculatorBlock(): \Illuminate\Database\Eloquent\Model
+{
+    $page = \Webgoeroe\Core\Core::model('page')::create(['title' => 'Website die verkoopt', 'slug' => 'wdv', 'locale' => 'nl', 'published' => true]);
+
+    return $page->sections()->create(['section_type' => 'conversion_calculator', 'sort_order' => 1, 'content' => ['sectors' => [
+        ['key' => 'bouw', 'label' => 'Bouw & renovatie', 'close_rate' => 25, 'client_value' => 5000],
+        ['key' => 'coaching', 'label' => 'Coaching & opleiding', 'close_rate' => 40, 'client_value' => 1500],
+        ['key' => 'advies', 'label' => 'Advies & dienstverlening', 'close_rate' => 30, 'client_value' => 3000],
+        ['key' => 'andere', 'label' => 'Andere', 'close_rate' => 30, 'client_value' => 2000],
+    ]]]);
+}
+
+/** Zoals het nieuwe formulier verstuurt: `won`, geen `close`. */
+function wonPayload(array $overrides = []): array
+{
+    $payload = omzetcheckPayload($overrides + ['won' => 2]);
+    unset($payload['close']);
+
+    return $payload;
+}
+
+function sentOmzetcheck(array $payload): array
+{
+    Http::fake();
+    test()->postJson('/omzetcheck', $payload)->assertOk();
+
+    return FormSubmission::where('type', 'omzetcheck')->latest('id')->firstOrFail()->data;
+}
+
+it('rondt het sectorpercentage af naar x op 10', function (mixed $rate, int $expected) {
+    expect(OmzetcheckController::averageOutOfTen($rate))->toBe($expected);
+})->with([[25, 3], [30, 3], [40, 4], [34, 3], [0, 1], [100, 10], [null, 3]]);
+
+it('rekent bij 0 aanvragen met het sectorgemiddelde uit het blok', function () {
+    $block = calculatorBlock();
+    $data = sentOmzetcheck(wonPayload([
+        'section' => $block->id, 'sector_key' => 'advies', 'sector' => 'Advies & dienstverlening',
+        'visitors' => 100, 'leads' => 0, 'value' => 700, 'won' => 1,
+    ]));
+
+    expect($data['yearly'])->toBe(7560)
+        ->and($data['amount'])->toBe('€ 7.560')
+        ->and($data['won'])->toBe(1)
+        ->and($data['close'])->toBe(10)
+        ->and($data['sector_average_used'])->toBe(3);
+});
+
+it('rekent bij 0 klanten op 10 met het sectorgemiddelde, zonder foutmelding', function () {
+    $block = calculatorBlock();
+    $data = sentOmzetcheck(wonPayload(['section' => $block->id, 'sector_key' => 'coaching', 'won' => 0, 'value' => 1500]));
+
+    // 500 bezoekers, 5 aanvragen: 10 extra x 40% x € 1.500 x 12.
+    expect($data['yearly'])->toBe(72000)
+        ->and($data['won'])->toBe(0)
+        ->and($data['close'])->toBe(0)
+        ->and($data['sector_average_used'])->toBe(4);
+});
+
+it('rekent met het eigen antwoord en vermeldt dan geen gemiddelde', function () {
+    $block = calculatorBlock();
+    $data = sentOmzetcheck(wonPayload(['section' => $block->id, 'sector_key' => 'advies', 'won' => 2]));
+
+    expect($data['yearly'])->toBe(48000)
+        ->and($data['close'])->toBe(20)
+        ->and($data['won'])->toBe(2)
+        ->and($data)->not->toHaveKey('sector_average_used');
+});
+
+it('rekent bij bouw en renovatie met 30%, niet met de 25% uit het blok', function () {
+    $block = calculatorBlock();
+    $data = sentOmzetcheck(wonPayload(['section' => $block->id, 'sector' => 'Bouw & renovatie', 'leads' => 0, 'won' => 3, 'visitors' => 100, 'value' => 5000]));
+
+    expect($data['sector_average_used'])->toBe(3)->and($data['yearly'])->toBe(54000);
+});
+
+it('valt terug op 3 op 10 zonder blok of bij een onbekende sector, en volgt de browser niet', function () {
+    $block = calculatorBlock();
+
+    foreach ([['section' => null, 'sector_key' => 'coaching'], ['section' => $block->id, 'sector_key' => 'bestaat-niet', 'sector' => 'Onbekend']] as $overrides) {
+        $data = sentOmzetcheck(wonPayload($overrides + ['won' => 0, 'average' => 9, 'sector_average_used' => 9]));
+
+        expect($data['sector_average_used'])->toBe(3);
+    }
+});
+
+it('aanvaardt nog een omzetcheck van het oude formulier', function () {
+    $data = sentOmzetcheck(omzetcheckPayload(['leads' => 0, 'close' => 1, 'visitors' => 100, 'value' => 700]));
+
+    expect($data['close'])->toBe(1)
+        ->and($data['yearly'])->toBe(252)
+        ->and($data)->not->toHaveKeys(['won', 'sector_average_used']);
+});
+
+it('weigert een antwoord buiten 0 tot 10, een half antwoord en een leeg antwoord', function (mixed $won, string $field) {
+    $this->postJson('/omzetcheck', wonPayload(['won' => $won]))
+        ->assertStatus(422)->assertJsonValidationErrors([$field => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).']);
+})->with([[11, 'won'], [-1, 'won'], [2.5, 'won'], ['', 'close']]);
+
+it('vult de vraag per sector vooraf in als x op 10', function () {
+    $block = calculatorBlock();
+    $html = Blade::render('<x-site.sections.conversion-calculator :section="$section" :content="$section->content" />', ['section' => $block]);
+
+    expect($html)->toContain('Van 10 aanvragen, hoeveel worden er klant?')
+        ->toContain('\u0022average\u0022:3')
+        ->toContain('\u0022average\u0022:4')
+        ->toContain('\u0022won\u0022:3')
+        ->toContain('We rekenden met');
 });

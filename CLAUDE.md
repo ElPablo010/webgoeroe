@@ -348,6 +348,10 @@ GHL-fouten blokkeren de
 bezoeker nooit. Sleutel: Instellingen → Integraties, anders `.env` `GHL_API_TOKEN` en
 `GHL_LOCATION_ID`; de eigen kalender (core) en de offerte-webhooks (`OpportunityStage`)
 gebruiken dezelfde sleutel via de core-`Client`.
+De vraag is "Van 10 aanvragen, hoeveel worden er klant?" (`won`, 0-10, vooraf het sectorgemiddelde:
+`close_rate` / 10, afgerond). `close` blijft het percentage (`won` x 10). Bij 0 aanvragen of `won` = 0
+rekenen browser en server met het sectorgemiddelde uit het blok (bewaard als `sector_average_used`,
+x op 10); terugval 3 op 10. Een oude open pagina stuurt nog `close` en rekent zoals voorheen.
 De route is zonder CSRF (publieke leadvorm, pagina kan gecachet zijn; uitsluiten via
 `withoutMiddleware(PreventRequestForgery::class)`, niet `ValidateCsrfToken`: in Laravel 13 gaf dat live
 een 419 terwijl de tests slaagden): honeypot
