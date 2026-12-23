@@ -178,7 +178,24 @@ class AppServiceProvider extends ServiceProvider
             return preg_replace('/,00$/', '', number_format((float) $value, 2, ',', '.'));
         };
 
-        $omzetcheck = SubmissionLayout::make()
+        // Sinds de vraag "van 10 aanvragen" is er `won`; het percentage (`close` = won x 10) zou dan dubbel staan.
+        $layout = new class extends SubmissionLayout
+        {
+            public function resolve(Model $record): array
+            {
+                $resolved = parent::resolve($record);
+
+                if (isset($record->data['won'])) {
+                    foreach ($resolved['groups'] as &$group) {
+                        $group['rows'] = array_values(array_filter($group['rows'], fn (array $row): bool => $row['key'] !== 'close'));
+                    }
+                }
+
+                return $resolved;
+            }
+        };
+
+        $omzetcheck = $layout
             ->group('Contact', [
                 'first_name' => 'Voornaam',
                 'email' => 'E-mail',
@@ -189,10 +206,13 @@ class AppServiceProvider extends ServiceProvider
                 'sector' => 'Wat doe je?',
                 'visitors' => ['Websitebezoekers per maand', $number],
                 'leads' => ['Aanvragen per maand', $number],
+                'won' => ['Van 10 aanvragen, hoeveel worden er klant?', fn (mixed $value): string => $value.' op 10'],
+                // Enkel bij aanvragen van vóór die vraag.
                 'close' => ['Hoeveel % wordt klant', fn (mixed $value): string => $number($value).'%'],
                 'value' => ['Waarde per klant', fn (mixed $value): string => '€ '.$number($value)],
             ])
             ->group('Resultaat dat :naam te zien kreeg', [
+                'sector_average_used' => ['Gerekend met sectorgemiddelde', fn (mixed $value): string => $value.' op 10'],
                 'amount' => ['Loopt naar schatting mis', fn (mixed $value): string => $value.' per jaar'],
                 'extra_leads' => ['Extra aanvragen mogelijk', fn (mixed $value): string => $value.' per maand'],
             ])

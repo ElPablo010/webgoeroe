@@ -97,3 +97,11 @@ it('verandert niets aan wat doorgestuurd wordt', function () {
         ->and($answers['close']['text'])->toBe('1')
         ->and($answers->keys()->all())->toContain('yearly', 'attribution');
 });
+
+it('toont het antwoord op 10 en het sectorgemiddelde, zonder het percentage te herhalen', function () {
+    $html = submissionView(omzetcheckSubmission(['won' => 0, 'close' => 0, 'sector_average_used' => 3]));
+    $text = trim(preg_replace('/\s+/', ' ', strip_tags($html)));
+
+    expect($text)->toContain('Van 10 aanvragen, hoeveel worden er klant? 0 op 10', 'Gerekend met sectorgemiddelde 3 op 10')
+        ->not->toContain('Hoeveel % wordt klant', 'Overige');
+});

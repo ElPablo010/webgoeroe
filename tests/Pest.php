@@ -75,3 +75,21 @@ function something()
 {
     // ..
 }
+
+/**
+ * Geen echte DNS-opzoekingen in tests. Standaard bestaat elk domein behalve dat met "bestaat-niet".
+ */
+function fakeDns(?\Closure $answer = null): void
+{
+    $answer ??= fn (string $host): array => str_contains($host, 'bestaat-niet') ? [] : [['host' => $host]];
+
+    app()->instance(\App\Support\DnsLookup::class, new class($answer) extends \App\Support\DnsLookup
+    {
+        public function __construct(private \Closure $answer) {}
+
+        protected function records(string $host, int $type): array|false
+        {
+            return ($this->answer)($host, $type);
+        }
+    });
+}

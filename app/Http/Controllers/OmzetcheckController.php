@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\FormSubmission;
+use App\Rules\ExistingWebAddress;
 use App\Support\AdAttribution;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Webgoeroe\Core\Core;
 use Webgoeroe\Core\Integrations\Meta\ConversionsApi;
 use Webgoeroe\Core\Support\OwnerNotifier;
@@ -17,9 +19,16 @@ use Webgoeroe\Core\Support\OwnerNotifier;
  * Groei-meetlaag). Naar GoHighLevel gaat ze via de koppeling van de core
  * (Instellingen → Integraties): `amount`, `extra_leads`, `sector` en `herkomst`
  * staan daar aan GHL-velden gekoppeld, de tag start de workflow.
+ *
+ * De bezoeker antwoordt "van 10 aanvragen, hoeveel worden er klant?" (`won`);
+ * `close` blijft het percentage (antwoord x 10). Bij 0 aanvragen of 0 klanten
+ * rekenen we met het sectorgemiddelde uit het blok (`sector_average_used`).
  */
 class OmzetcheckController extends Controller
 {
+    /** Terugval als het blok of de sector niet gevonden wordt. */
+    private const DEFAULT_CLOSE_RATE = 30;
+
     public function store(Request $request): JsonResponse
     {
         // Honeypot: een bot vult het verborgen veld in én verstuurt meteen. Doe
@@ -33,11 +42,14 @@ class OmzetcheckController extends Controller
             'first_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email:rfc', 'max:191'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+()\/.\s-]{6,30}$/'],
-            'site_url' => ['nullable', 'string', 'max:255'],
+            'site_url' => ['bail', 'required', 'string', 'max:255', new ExistingWebAddress],
             'sector' => ['nullable', 'string', 'max:100'],
+            'sector_key' => ['nullable', 'string', 'max:40'],
             'visitors' => ['required', 'numeric', 'min:0', 'max:100000000'],
             'leads' => ['required', 'numeric', 'min:0', 'max:100000000'],
-            'close' => ['required', 'numeric', 'gt:0', 'max:100'],
+            'won' => ['nullable', 'integer', 'between:0,10'],
+            // Enkel nog van een pagina die open stond met het oude formulier (percentage).
+            'close' => [Rule::excludeIf($request->filled('won')), 'required', 'numeric', 'gt:0', 'max:100'],
             'value' => ['required', 'numeric', 'gt:0', 'max:100000000'],
             'target' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'section' => ['nullable', 'integer'],
@@ -45,19 +57,33 @@ class OmzetcheckController extends Controller
         ], [
             'phone.required' => 'Vul je gsm-nummer in.',
             'phone.regex' => 'Dat lijkt geen geldig gsm-nummer.',
+            'site_url.required' => 'Vul je website in.',
             'site_url.max' => 'Dat webadres is te lang.',
-            'close.gt' => 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).',
-            'close.required' => 'Vul in hoeveel % van je aanvragen klant wordt (meer dan 0).',
+            'won.integer' => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).',
+            'won.between' => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).',
+            'close.gt' => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).',
+            'close.required' => 'Vul in hoeveel van 10 aanvragen klant worden (0 tot 10).',
             'value.gt' => 'Vul de waarde van een klant in (meer dan € 0).',
             'value.required' => 'Vul de waarde van een klant in (meer dan € 0).',
         ]);
 
         $attribution = AdAttribution::from($request);
 
+        // Het blok: sectorgemiddelden, en (in GHL) tags, bron en deal uit de instellingen van die sectie (core).
+        $section = filled($data['section'] ?? null)
+            ? Core::model('page_section')::query()->whereKey($data['section'])->where('section_type', 'conversion_calculator')->first()
+            : null;
+
+        $won = isset($data['won']) ? (int) $data['won'] : null;
+        $close = $won === null ? $data['close'] : $won * 10;
+        $average = $won !== null && ($won === 0 || (float) $data['leads'] <= 0)
+            ? self::sectorAverage($section?->content, $data['sector_key'] ?? null, $data['sector'] ?? null)
+            : null;
+
         $result = self::calculate(
             (float) $data['visitors'],
             (float) $data['leads'],
-            (float) $data['close'],
+            (float) ($average === null ? $close : $average * 10),
             (float) $data['value'],
             (float) ($data['target'] ?? 3),
         );
@@ -65,23 +91,20 @@ class OmzetcheckController extends Controller
         $amount = '€ '.number_format($result['yearly'], 0, ',', '.');
         $extra = preg_replace('/,0$/', '', number_format($result['extra_leads'], 1, ',', '.'));
 
-        // Het blok: tags, bron en deal in GHL komen uit de instellingen van die sectie (core).
-        $sectionId = filled($data['section'] ?? null)
-            ? Core::model('page_section')::query()->whereKey($data['section'])->where('section_type', 'conversion_calculator')->value('id')
-            : null;
-
         $submission = FormSubmission::create([
             'type' => 'omzetcheck',
-            'page_section_id' => $sectionId,
+            'page_section_id' => $section?->getKey(),
             'data' => [
                 'first_name' => $data['first_name'],
                 'email' => $data['email'],
                 'phone' => trim($data['phone']),
-                'website' => self::normalizeUrl($data['site_url'] ?? null),
+                'website' => self::normalizeUrl($data['site_url']),
                 'sector' => $data['sector'] ?? null,
                 'visitors' => $data['visitors'],
                 'leads' => $data['leads'],
-                'close' => $data['close'],
+                'close' => $close,
+                ...($won === null ? [] : ['won' => $won]),
+                ...($average === null ? [] : ['sector_average_used' => $average]),
                 'value' => $data['value'],
                 'yearly' => round($result['yearly']),
                 'amount' => $amount,
@@ -107,14 +130,28 @@ class OmzetcheckController extends Controller
         return response()->json(['ok' => true]);
     }
 
-    /** Optionele website: leeg blijft null, anders met https:// ervoor als er geen schema staat. */
-    private static function normalizeUrl(?string $url): ?string
+    /** Het sectorpercentage als "x op 10" (25% wordt 3), zoals de vraag op de site het toont. */
+    public static function averageOutOfTen(mixed $closeRate): int
     {
-        $url = trim((string) $url);
+        $rate = is_numeric($closeRate) ? (float) $closeRate : self::DEFAULT_CLOSE_RATE;
 
-        if ($url === '') {
-            return null;
-        }
+        return (int) max(1, min(10, round($rate / 10)));
+    }
+
+    /** Gemiddelde uit de instellingen van het blok, nooit uit wat de browser meestuurt. */
+    private static function sectorAverage(?array $content, ?string $key, ?string $label): int
+    {
+        $sectors = collect($content['sectors'] ?? []);
+        $sector = (filled($key) ? $sectors->firstWhere('key', $key) : null)
+            ?? (filled($label) ? $sectors->firstWhere('label', $label) : null);
+
+        return self::averageOutOfTen($sector['close_rate'] ?? null);
+    }
+
+    /** Met https:// ervoor als er geen schema staat. */
+    private static function normalizeUrl(string $url): string
+    {
+        $url = trim($url);
 
         return preg_match('#^https?://#i', $url) ? $url : 'https://'.$url;
     }
