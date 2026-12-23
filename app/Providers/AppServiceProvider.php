@@ -178,7 +178,7 @@ class AppServiceProvider extends ServiceProvider
             return preg_replace('/,00$/', '', number_format((float) $value, 2, ',', '.'));
         };
 
-        Core::formTypes()->submissionLayout('omzetcheck', SubmissionLayout::make()
+        $omzetcheck = SubmissionLayout::make()
             ->group('Contact', [
                 'first_name' => 'Voornaam',
                 'email' => 'E-mail',
@@ -208,7 +208,16 @@ class AppServiceProvider extends ServiceProvider
                 ],
             ])
             // Zelfde bedrag als `amount`.
-            ->hide('yearly'));
+            ->hide('yearly');
+
+        // De kern op Leads → Acties; pas op een core die dit kent.
+        if (method_exists($omzetcheck, 'summary')) {
+            $omzetcheck->summary(fn (Model $record): ?string => filled($record->data['amount'] ?? null)
+                ? 'loopt '.$record->data['amount'].' per jaar mis'
+                : null);
+        }
+
+        Core::formTypes()->submissionLayout('omzetcheck', $omzetcheck);
 
         Core::formTypes()->submissionLayout(LeadCheckForm::TYPE, SubmissionLayout::make()
             // De antwoorden staan onder de sleutel van de vraag; toon de vraag uit het blok, in die volgorde.
