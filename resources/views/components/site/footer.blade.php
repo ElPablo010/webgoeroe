@@ -11,7 +11,7 @@
 
 <footer class="border-t border-slate-200 bg-slate-50 text-slate-600">
     <div class="mx-auto max-w-6xl px-6 py-14">
-        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[12.5rem_repeat(4,minmax(0,1fr))]">
 
             {{-- Brand + social --}}
             <div class="sm:col-span-2 lg:col-span-1">
@@ -21,7 +21,7 @@
                     @else
                         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-sm font-black text-white">W</span>
                     @endif
-                    <span class="text-lg font-bold text-slate-900">{{ $brand['name'] ?? config('app.name') }}</span>
+                    <span class="whitespace-nowrap text-lg font-bold text-slate-900">{{ $brand['name'] ?? config('app.name') }}</span>
                 </div>
                 @if (! empty($brand['tagline']))
                     <p class="mt-3 text-sm leading-relaxed text-slate-600">{{ $brand['tagline'] }}</p>
