@@ -279,6 +279,14 @@ it('vult de agenda voor zodra de omzetcheck op dezelfde pagina wordt ingevuld', 
     expect($html)->toContain('omzetcheck-unlocked.window')->toContain(':src="src"');
 });
 
+it('geeft naam, e-mail en gsm uit de omzetcheck door aan de eigen agenda', function () {
+    $html = Blade::render('<x-site.sections.conversion-calculator :content="$content" />', [
+        'content' => calculatorBlock()->content,
+    ]);
+
+    expect($html)->toContain("\$dispatch('booking-prefill', { first_name: this.first_name, email: this.email, phone: this.phone })");
+});
+
 it('laadt de GHL-iframe als gewone iframe, zonder form_embed.js (dat verborg en lui-laadde hem)', function () {
     $html = Blade::render('<x-site.sections.booking :content="$content" />', [
         'content' => ['provider' => 'ghl', 'url' => 'https://api.leadconnectorhq.com/widget/booking/abc', 'height' => 700],
