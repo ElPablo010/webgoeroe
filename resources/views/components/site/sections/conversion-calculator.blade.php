@@ -96,6 +96,8 @@
                             this.unlocked = true;
                             if (window.wgTracking) window.wgTracking.fire('Lead', tracking);
                             this.$dispatch('omzetcheck-unlocked', { first_name: this.first_name, email: this.email });
+                            // De eigen agenda van de core neemt dit over (voorinvullen).
+                            this.$dispatch('booking-prefill', { first_name: this.first_name, email: this.email, phone: this.phone });
                             return;
                         }
                         const j = await r.json().catch(() => ({}));
