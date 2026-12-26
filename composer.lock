@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "65da4262b1a1efb233c3c9749f2c4657",
+    "content-hash": "af4174780cbeca9be920605a0c799c00",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -10929,16 +10929,16 @@
         },
         {
             "name": "webgoeroe/core",
-            "version": "v0.114.0",
+            "version": "v0.114.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/core.git",
-                "reference": "dfac6e63bfb0e4c4b95862aa13b28994a0b52597"
+                "reference": "8d5e45ccc7c00105042ce5ca1a474a185e52c1ed"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/core/zipball/dfac6e63bfb0e4c4b95862aa13b28994a0b52597",
-                "reference": "dfac6e63bfb0e4c4b95862aa13b28994a0b52597",
+                "url": "https://api.github.com/repos/ElPablo010/core/zipball/8d5e45ccc7c00105042ce5ca1a474a185e52c1ed",
+                "reference": "8d5e45ccc7c00105042ce5ca1a474a185e52c1ed",
                 "shasum": ""
             },
             "require": {
@@ -10978,10 +10978,10 @@
             ],
             "description": "Site-basis van De WebGoeroe: page-builder met blokken, media, menu's, redirects, header/footer, SEO (sitemap, robots, llms.txt, JSON-LD) en formulieren voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/core/tree/v0.114.0",
+                "source": "https://github.com/ElPablo010/core/tree/v0.114.1",
                 "issues": "https://github.com/ElPablo010/core/issues"
             },
-            "time": "2026-12-26T04:35:32+00:00"
+            "time": "2026-12-26T04:37:44+00:00"
         }
     ],
     "packages-dev": [
