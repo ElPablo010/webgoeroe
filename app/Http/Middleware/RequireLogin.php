@@ -17,7 +17,7 @@ class RequireLogin
     /** Paths that must stay reachable without login (login itself, assets, webhooks). */
     public const EXCEPT = [
         'admin', 'admin/*', 'livewire*', 'filament/*', 'up',
-        'webhooks/*', 'oauth/*', '.well-known/*', 'mcp', 'storage/*',
+        'webhooks/*', 'core/webhooks/*', 'oauth/*', '.well-known/*', 'mcp', 'storage/*',
     ];
 
     public function handle(Request $request, Closure $next): Response
