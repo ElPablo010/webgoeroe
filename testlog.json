@@ -1,34 +1,28 @@
 {
-    "id": "11714171-64cb-44bb-ab00-66d4c11b88de",
-    "at": "2026-12-27T07:13:50+00:00",
-    "core": "0.118.0",
+    "id": "1f5e6a97-d6cd-455a-8d10-3872e8e50727",
+    "at": "2026-12-27T08:08:05+00:00",
+    "core": "0.119.0",
     "live": [
-        "Nieuw scherm Testlog onder Instellingen: per site en per update zie je wat er live ging, wat er getest is en wat niet.",
-        "Je krijgt een mail als een test of de controle na het live zetten mislukt."
+        "Je Facebook-pagina, Instagram en advertenties koppel je voortaan met één klik op \"Verbind met Facebook\"."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "365 van 365 geslaagd"
+            "detail": "944 van 944 geslaagd"
         },
         {
-            "label": "Scherm Testlog",
+            "label": "Verbinden vanaf een tweede site",
             "ok": true,
-            "detail": "lijst en details bekeken in de browser, op desktop en gsm-formaat"
+            "detail": "twee lokale sites met een nagebootste Meta die enkel het adres van dewebgoeroe.be kent: chatbot en advertenties verbonden in de browser"
         },
         {
-            "label": "Mail bij een mislukte test",
+            "label": "Doorsturen naar de juiste site",
             "ok": true,
-            "detail": "lokaal verstuurd en nagelezen"
-        },
-        {
-            "label": "Belangrijkste pagina's laden (lokaal)",
-            "ok": true,
-            "detail": "7 pagina's"
+            "detail": "Messenger-bericht, Instagram-bericht en lead kwamen enkel op de tweede site aan, een bericht voor de eigen pagina bleef op de centrale site"
         }
     ],
     "not_tested": [
-        "De mail in een echte mailbox (lokaal gaat ze naar een logbestand)."
+        "Verbinden van een klantsite met de echte Meta: dat kan pas met de app-sleutel op de server van die site"
     ]
 }
