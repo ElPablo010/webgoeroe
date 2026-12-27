@@ -1,0 +1,34 @@
+{
+    "id": "11714171-64cb-44bb-ab00-66d4c11b88de",
+    "at": "2026-12-27T07:13:50+00:00",
+    "core": "0.118.0",
+    "live": [
+        "Nieuw scherm Testlog onder Instellingen: per site en per update zie je wat er live ging, wat er getest is en wat niet.",
+        "Je krijgt een mail als een test of de controle na het live zetten mislukt."
+    ],
+    "tests": [
+        {
+            "label": "Automatische tests",
+            "ok": true,
+            "detail": "365 van 365 geslaagd"
+        },
+        {
+            "label": "Scherm Testlog",
+            "ok": true,
+            "detail": "lijst en details bekeken in de browser, op desktop en gsm-formaat"
+        },
+        {
+            "label": "Mail bij een mislukte test",
+            "ok": true,
+            "detail": "lokaal verstuurd en nagelezen"
+        },
+        {
+            "label": "Belangrijkste pagina's laden (lokaal)",
+            "ok": true,
+            "detail": "7 pagina's"
+        }
+    ],
+    "not_tested": [
+        "De mail in een echte mailbox (lokaal gaat ze naar een logbestand)."
+    ]
+}
