@@ -1,28 +1,18 @@
 {
-    "id": "1f5e6a97-d6cd-455a-8d10-3872e8e50727",
-    "at": "2026-12-27T08:08:05+00:00",
-    "core": "0.119.0",
+    "id": "5b1aa486-be5a-45b8-b63f-8097d16d6496",
+    "at": "2026-12-27T08:24:56+00:00",
+    "core": "0.119.1",
     "live": [
-        "Je Facebook-pagina, Instagram en advertenties koppel je voortaan met één klik op \"Verbind met Facebook\"."
+        "De knop Verbind met Facebook vraagt nu alle rechten die Meta in de aanvraag wil zien."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
             "detail": "944 van 944 geslaagd"
-        },
-        {
-            "label": "Verbinden vanaf een tweede site",
-            "ok": true,
-            "detail": "twee lokale sites met een nagebootste Meta die enkel het adres van dewebgoeroe.be kent: chatbot en advertenties verbonden in de browser"
-        },
-        {
-            "label": "Doorsturen naar de juiste site",
-            "ok": true,
-            "detail": "Messenger-bericht, Instagram-bericht en lead kwamen enkel op de tweede site aan, een bericht voor de eigen pagina bleef op de centrale site"
         }
     ],
     "not_tested": [
-        "Verbinden van een klantsite met de echte Meta: dat kan pas met de app-sleutel op de server van die site"
+        "Opnieuw verbinden met de echte Meta: dat doet Pieter na het live zetten"
     ]
 }
