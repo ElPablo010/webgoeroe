@@ -1,43 +1,43 @@
 {
-    "id": "4dadfc43-feef-4472-989f-9595079a38f4",
-    "at": "2026-12-28T15:42:41+00:00",
-    "core": "0.123.0",
+    "id": "9068831c-30cc-473c-956b-2815674ee799",
+    "at": "2026-12-28T16:35:18+00:00",
+    "core": "0.124.0",
     "live": [
-        "Social posts kunnen ingepland worden via Claude (nieuwe module-tools), met een eerste reactie op LinkedIn en een knop 'Meer info' bij Google. De websitebasis gaat van 0.119.3 naar 0.123.0: inloggen vanuit claude.ai of ChatGPT zit nu in de basis en 'Meerdere sites' is een module die uit staat."
+        "Adminmenu onder kopjes (Klanten, Sales, Inhoud, Marketing, Beheer); Blog en Cases zijn een eigen menu-item",
+        "Brede tabellen, tabbladen en de testlog vallen niet meer van het scherm",
+        "AI-assistenten met één schakelaar; leads-schakelaar bij Advertenties werkt meteen",
+        "Bij een bijlageveld kunnen DXF en DWG toegelaten worden; foto-upload hersteld; pijltjes van inklapbare blokken zonder kader"
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2673 van 2707 geslaagd, 34 overgeslagen"
+            "detail": "2681 van 2716 geslaagd, 35 overgeslagen"
         },
         {
-            "label": "Volledige testsuite",
+            "label": "Menu",
             "ok": true,
-            "detail": "2707 tests lokaal: 2673 geslaagd, 34 overgeslagen, 0 mislukt"
+            "detail": "lokaal in de browser, desktop en gsm: kopjes dichtklikken, onthouden, cijfertjes, ingeklapte zijbalk"
         },
         {
-            "label": "Social media en de MCP-tools",
+            "label": "Tabellen en tabbladen",
             "ok": true,
-            "detail": "36 tests met nagebootste antwoorden van LinkedIn en Google"
+            "detail": "alle beheerlijsten nagemeten op 1280 en 390 breed"
         },
         {
-            "label": "Publieke pagina's",
+            "label": "Bijlage met DXF en DWG",
             "ok": true,
-            "detail": "lokaal homepage, blogoverzicht, een blogartikel, contactpagina en admin-login gaven 200"
+            "detail": "lokaal echt ingestuurd via een formulier met zelfgemaakte testbestanden"
         },
         {
-            "label": "Admin",
+            "label": "AI-assistenten en Advertenties",
             "ok": true,
-            "detail": "lokaal dashboard, moduleinstellingen en paginalijst gaven 200 aangemeld"
-        },
-        {
-            "label": "Database",
-            "ok": true,
-            "detail": "twee migraties lokaal gedraaid"
+            "detail": "lokaal in de browser"
         }
     ],
     "not_tested": [
-        "Echt posten op LinkedIn, Facebook en Google. Inloggen vanuit claude.ai na de update op de live site."
+        "Safari en Firefox",
+        "Echte tekeningen uit een CAD-programma",
+        "Koppeling met Meta en aanmelden vanuit claude.ai of ChatGPT"
     ]
 }

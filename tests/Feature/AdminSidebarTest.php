@@ -53,7 +53,7 @@ it('rendert de groepen in volgorde, met uitloggen als laatste', function () {
         filament()->getNavigation(),
     )));
 
-    expect($groups)->toBe(['Website', 'Leads', 'Verkoop', 'Agenda', 'SEO', 'Reviews', 'Instellingen'])
+    expect($groups)->toBe(['Leads', 'Verkoop', 'Agenda', 'Website', 'Blog', 'Cases', 'SEO', 'Reviews', 'Instellingen'])
         ->and($at('Instellingen'))->toBeLessThan($logout);
 });
 
