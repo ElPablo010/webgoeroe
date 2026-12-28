@@ -1,23 +1,23 @@
 {
-    "id": "be3b2c8f-58cf-4671-af65-f396626c48dd",
-    "at": "2026-12-28T11:00:29+00:00",
-    "core": "0.119.2",
+    "id": "4c470e8e-c1c2-455f-b441-17d0ca7818ee",
+    "at": "2026-12-28T13:42:47+00:00",
+    "core": "0.119.3",
     "live": [
-        "Enkel interne tests aangepast; niets zichtbaars verandert."
+        "De testlog weigert geen verslagen meer waarvan de tekst lang is."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2653 groen, 0 rood, 0 errors, 21 skip"
+            "detail": "2654 groen, 0 rood, 21 overgeslagen"
         },
         {
-            "label": "Belangrijkste pagina's laden (lokaal)",
+            "label": "Lang verslag insturen",
             "ok": true,
-            "detail": "7 pagina's"
+            "detail": "geweigerd in de oude versie, aanvaard in de nieuwe"
         }
     ],
     "not_tested": [
-        "Live niet geprobeerd: formulieren versturen, e-mails, WhatsApp en sms, betalingen en koppelingen met andere diensten. De automatische tests draaiden lokaal op een kopie van de site."
+        "Lokaal niet geprobeerd: formulieren versturen, e-mails, WhatsApp en sms, betalingen en koppelingen met andere diensten."
     ]
 }
