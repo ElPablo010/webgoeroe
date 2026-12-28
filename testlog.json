@@ -1,23 +1,43 @@
 {
-    "id": "4c470e8e-c1c2-455f-b441-17d0ca7818ee",
-    "at": "2026-12-28T13:42:47+00:00",
-    "core": "0.119.3",
+    "id": "4dadfc43-feef-4472-989f-9595079a38f4",
+    "at": "2026-12-28T15:42:41+00:00",
+    "core": "0.123.0",
     "live": [
-        "De testlog weigert geen verslagen meer waarvan de tekst lang is."
+        "Social posts kunnen ingepland worden via Claude (nieuwe module-tools), met een eerste reactie op LinkedIn en een knop 'Meer info' bij Google. De websitebasis gaat van 0.119.3 naar 0.123.0: inloggen vanuit claude.ai of ChatGPT zit nu in de basis en 'Meerdere sites' is een module die uit staat."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2654 groen, 0 rood, 21 overgeslagen"
+            "detail": "2673 van 2707 geslaagd, 34 overgeslagen"
         },
         {
-            "label": "Lang verslag insturen",
+            "label": "Volledige testsuite",
             "ok": true,
-            "detail": "geweigerd in de oude versie, aanvaard in de nieuwe"
+            "detail": "2707 tests lokaal: 2673 geslaagd, 34 overgeslagen, 0 mislukt"
+        },
+        {
+            "label": "Social media en de MCP-tools",
+            "ok": true,
+            "detail": "36 tests met nagebootste antwoorden van LinkedIn en Google"
+        },
+        {
+            "label": "Publieke pagina's",
+            "ok": true,
+            "detail": "lokaal homepage, blogoverzicht, een blogartikel, contactpagina en admin-login gaven 200"
+        },
+        {
+            "label": "Admin",
+            "ok": true,
+            "detail": "lokaal dashboard, moduleinstellingen en paginalijst gaven 200 aangemeld"
+        },
+        {
+            "label": "Database",
+            "ok": true,
+            "detail": "twee migraties lokaal gedraaid"
         }
     ],
     "not_tested": [
-        "Lokaal niet geprobeerd: formulieren versturen, e-mails, WhatsApp en sms, betalingen en koppelingen met andere diensten."
+        "Echt posten op LinkedIn, Facebook en Google. Inloggen vanuit claude.ai na de update op de live site."
     ]
 }
