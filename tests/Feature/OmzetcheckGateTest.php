@@ -348,6 +348,9 @@ it('weigert een website langer dan 255 tekens', function () {
 });
 
 it('meldt een nieuwe omzetcheck via WhatsApp en niet per e-mail aan de eigenaar', function () {
+    // Overdag: tijdens de stille uren wacht de melding tot de ochtend.
+    config(['core.follow_up.timezone' => 'Europe/Brussels']);
+    $this->travelTo(now('Europe/Brussels')->setTime(12, 0));
     \Illuminate\Support\Facades\Mail::fake();
     Http::fake([
         'graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.1']]]),

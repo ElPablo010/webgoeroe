@@ -1,18 +1,23 @@
 {
-    "id": "5b1aa486-be5a-45b8-b63f-8097d16d6496",
-    "at": "2026-12-27T08:24:56+00:00",
-    "core": "0.119.1",
+    "id": "be3b2c8f-58cf-4671-af65-f396626c48dd",
+    "at": "2026-12-28T11:00:29+00:00",
+    "core": "0.119.2",
     "live": [
-        "De knop Verbind met Facebook vraagt nu alle rechten die Meta in de aanvraag wil zien."
+        "Enkel interne tests aangepast; niets zichtbaars verandert."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "944 van 944 geslaagd"
+            "detail": "2653 groen, 0 rood, 0 errors, 21 skip"
+        },
+        {
+            "label": "Belangrijkste pagina's laden (lokaal)",
+            "ok": true,
+            "detail": "7 pagina's"
         }
     ],
     "not_tested": [
-        "Opnieuw verbinden met de echte Meta: dat doet Pieter na het live zetten"
+        "Live niet geprobeerd: formulieren versturen, e-mails, WhatsApp en sms, betalingen en koppelingen met andere diensten. De automatische tests draaiden lokaal op een kopie van de site."
     ]
 }
