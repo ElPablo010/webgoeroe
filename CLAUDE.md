@@ -184,6 +184,14 @@ geeft een 500.
 
 ---
 
+## Probleem en gevolg
+
+Blok `problem_consequence`: genummerde kaarten met een getekend beeldje, het probleem en in het rood het gevolg.
+De beeldjes staan in `App\Support\ProblemVisual` (keuzes en standaardteksten) en `components/site/partials/problem-visual.blade.php`;
+hun teksten zijn per kaart aan te passen (één per regel, `|` voor een uur of aantal). Nieuw beeldje = op beide plekken toevoegen.
+
+---
+
 ## Lekkencheck
 
 Het blok **Lekkencheck** (`lead_check`) zat tot core 0.27 in de core; sinds core
