@@ -1,43 +1,25 @@
 {
-    "id": "9068831c-30cc-473c-956b-2815674ee799",
-    "at": "2026-12-28T16:35:18+00:00",
-    "core": "0.124.0",
+    "id": "82a126ef-e55a-4f56-91b5-3abe59bc42c5",
+    "at": "2026-12-30T12:09:36+00:00",
+    "core": "0.125.1",
     "live": [
-        "Adminmenu onder kopjes (Klanten, Sales, Inhoud, Marketing, Beheer); Blog en Cases zijn een eigen menu-item",
-        "Brede tabellen, tabbladen en de testlog vallen niet meer van het scherm",
-        "AI-assistenten met één schakelaar; leads-schakelaar bij Advertenties werkt meteen",
-        "Bij een bijlageveld kunnen DXF en DWG toegelaten worden; foto-upload hersteld; pijltjes van inklapbare blokken zonder kader"
+        "Op gsm ligt het ronde chatknopje niet meer over de knop Verstuur",
+        "Een formulier kan per pagina een eigen titel krijgen (optioneel)"
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2681 van 2716 geslaagd, 35 overgeslagen"
+            "detail": "2684 van 2719 geslaagd, 35 overgeslagen"
         },
         {
-            "label": "Menu",
+            "label": "Chatknopje op gsm",
             "ok": true,
-            "detail": "lokaal in de browser, desktop en gsm: kopjes dichtklikken, onthouden, cijfertjes, ingeklapte zijbalk"
-        },
-        {
-            "label": "Tabellen en tabbladen",
-            "ok": true,
-            "detail": "alle beheerlijsten nagemeten op 1280 en 390 breed"
-        },
-        {
-            "label": "Bijlage met DXF en DWG",
-            "ok": true,
-            "detail": "lokaal echt ingestuurd via een formulier met zelfgemaakte testbestanden"
-        },
-        {
-            "label": "AI-assistenten en Advertenties",
-            "ok": true,
-            "detail": "lokaal in de browser"
+            "detail": "lokale testpagina op 375 breed met nagebootste server: versturen, antwoord krijgen, sluiten met het kruisje; ook links geplaatst en op computerformaat"
         }
     ],
     "not_tested": [
-        "Safari en Firefox",
-        "Echte tekeningen uit een CAD-programma",
-        "Koppeling met Meta en aanmelden vanuit claude.ai of ChatGPT"
+        "Chat op een echte telefoon",
+        "De eigen formuliertitel in de browser op deze site, enkel met de automatische tests"
     ]
 }
