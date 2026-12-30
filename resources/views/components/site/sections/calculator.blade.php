@@ -6,6 +6,8 @@
     $value    = (float) ($content['default_value'] ?? 800);
     $rate     = (float) ($content['default_rate'] ?? 30);
     $price    = (float) ($content['monthly_price'] ?? 0);
+    $missedLabel = ($content['missed_label'] ?? null) ?: 'Gemiste oproepen per week';
+    $rateLabel   = ($content['rate_label'] ?? null) ?: 'Hoeveel procent van die bellers werd klant? (%)';
     $ctaHref  = \Webgoeroe\Core\Support\Url::resolveCtaHref($content, '');
     $inputCls = 'mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg font-semibold text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200';
 @endphp
@@ -37,13 +39,13 @@
             class="grid gap-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:grid-cols-2 md:p-10"
         >
             <div class="space-y-6">
-                <label class="block text-sm font-semibold text-slate-800">Gemiste oproepen per week
+                <label class="block text-sm font-semibold text-slate-800">{{ $missedLabel }}
                     <input type="number" min="0" inputmode="numeric" x-model.number="missed" class="{{ $inputCls }}">
                 </label>
                 <label class="block text-sm font-semibold text-slate-800">Gemiddelde waarde van een opdracht (€)
                     <input type="number" min="0" inputmode="numeric" x-model.number="value" class="{{ $inputCls }}">
                 </label>
-                <label class="block text-sm font-semibold text-slate-800">Hoeveel procent van die bellers werd klant? (%)
+                <label class="block text-sm font-semibold text-slate-800">{{ $rateLabel }}
                     <input type="number" min="0" max="100" inputmode="numeric" x-model.number="rate" class="{{ $inputCls }}">
                 </label>
             </div>

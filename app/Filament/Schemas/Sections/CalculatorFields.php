@@ -32,6 +32,18 @@ class CalculatorFields
                         ->numeric()->minValue(0)->maxValue(100)->default(30),
                 ]),
 
+            Grid::make(['default' => 1, 'md' => 2])
+                ->schema([
+                    TextInput::make('missed_label')
+                        ->label('Vraag 1 (optioneel)')
+                        ->helperText('Leeg = "Gemiste oproepen per week".')
+                        ->maxLength(120),
+                    TextInput::make('rate_label')
+                        ->label('Vraag 3 (optioneel)')
+                        ->helperText('Leeg = "Hoeveel procent van die bellers werd klant? (%)".')
+                        ->maxLength(120),
+                ]),
+
             TextInput::make('monthly_price')
                 ->label('Vergelijk met maandprijs (€, optioneel)')
                 ->helperText('Ingevuld = naast de gemiste omzet staat wat de oplossing per maand kost en hoe vaak die zich terugverdient. Leeg = geen vergelijking.')
