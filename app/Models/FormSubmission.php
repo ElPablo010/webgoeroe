@@ -18,6 +18,7 @@ class FormSubmission extends CoreModel
         'booking' => 'Boeking (eigen kalender)',
         'contact' => 'Contactformulier',
         'omzetcheck' => 'Omzetcheck',
+        'package_order' => 'Bestelling pakket',
         'speed_to_lead_start' => 'Speed to lead: starten',
     ];
 }

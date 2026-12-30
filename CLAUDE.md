@@ -197,6 +197,24 @@ Werking en campagnes: `wiki/lekkencheck-werking.md` en `wiki/lekkencheck.md` van
 
 ---
 
+## Bestellen en betalen (maandpakket)
+
+Blok **Bestellen en betalen** (`package_order`): één maandpakket met een optionele uitbreiding, meteen online
+betaald. Code: `App\Support\PackageOrder` (prijs, bedrijf, betaling, na de betaling), `App\Livewire\PackageOrderForm`,
+`PackageOrderFields`, views `components/site/sections/package-order.blade.php` en `livewire/package-order.blade.php`.
+
+- **Prijs** komt altijd uit het blok op de server. Houd ze gelijk met de pakketkaarten (`packages`) op de pagina.
+- **Betalen** = een abonnement van de core (`method: auto`, `start_mode: manual`) met een eerste betaling als mandaat.
+  De maand begint bij de betaling, niet bij de oplevering. Nodig: modules Betalingen en Abonnementen en Mollie of
+  Stripe; anders komt de bestelling binnen als aanvraag en wordt er niets aangerekend.
+- **Na de betaling** (`PaymentPaid`): aanvraag op gewonnen (Meta Purchase), mail naar klant en eigenaar. De factuur
+  maakt de core. Opnieuw bestellen zonder te betalen hergebruikt hetzelfde abonnement en dezelfde betaalpagina.
+- **Kaarten koppelen**: `choose_field: package_order` op het blok Pakketten en anker `aanvraag` op dit blok; een kaart
+  met een andere naam dan het pakket vinkt de uitbreiding aan.
+- Tests: `tests/Feature/PackageOrderTest.php`.
+
+---
+
 ## Blog, cases en de CTA-banner (modules)
 
 Blog en cases komen sinds november 2026 uit de modules **`webgoeroe/blog`** en
