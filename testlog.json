@@ -1,17 +1,15 @@
 {
-    "id": "5d6ec3cd-76fc-41c2-b4b1-81f9b4695453",
-    "at": "2026-12-31T16:57:55+00:00",
-    "core": "0.130.0",
+    "id": "600b3478-2495-453d-8018-e402ee86c284",
+    "at": "2026-12-31T17:43:44+00:00",
+    "core": "0.131.0",
     "live": [
-        "Het adminmenu is opnieuw geordend: offertes en betalingen staan apart en de chatbot open je met één klik.",
-        "Je kiest zelf hoe de chatbot je verwittigt, op welke kanalen hij antwoordt en wat er in je formuliermeldingen staat.",
-        "Bij SEO staan alle cijfers op één plek."
+        "Je afspraken staan op één plek, als kalender of als lijst. Je kiest zelf hoe je verwittigd wordt, en of je klanten naast de mail ook een sms of WhatsApp krijgen."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2724 groen, 0 rood, 37 overgeslagen"
+            "detail": "2731 groen, 0 rood, 37 overgeslagen (na een aanpassing aan de testopzet van deze site: de tests starten met een lege agenda)"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
@@ -20,6 +18,6 @@
         }
     ],
     "not_tested": [
-        "De admin op de live site met de hand doorklikken, echte meldingen vanuit de chatbot en formulieren, en de Google-koppeling na het live zetten"
+        "De admin op de live site met de hand doorklikken en echte berichten over afspraken (volgt na het live zetten)"
     ]
 }
