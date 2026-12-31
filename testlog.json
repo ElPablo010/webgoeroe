@@ -1,25 +1,23 @@
 {
-    "id": "82a126ef-e55a-4f56-91b5-3abe59bc42c5",
-    "at": "2026-12-30T12:09:36+00:00",
+    "id": "6293407e-a96e-47c8-8689-0e88735b65bb",
+    "at": "2026-12-31T09:03:44+00:00",
     "core": "0.125.1",
     "live": [
-        "Op gsm ligt het ronde chatknopje niet meer over de knop Verstuur",
-        "Een formulier kan per pagina een eigen titel krijgen (optioneel)"
+        "Beveiligingsupdate van een technisch onderdeel (Livewire 4.4.14), zonder merkbare wijziging."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2684 van 2719 geslaagd, 35 overgeslagen"
+            "detail": "2684 geslaagd, 0 mislukt"
         },
         {
-            "label": "Chatknopje op gsm",
+            "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
-            "detail": "lokale testpagina op 375 breed met nagebootste server: versturen, antwoord krijgen, sluiten met het kruisje; ook links geplaatst en op computerformaat"
+            "detail": "7 pagina's"
         }
     ],
     "not_tested": [
-        "Chat op een echte telefoon",
-        "De eigen formuliertitel in de browser op deze site, enkel met de automatische tests"
+        "Formulieren invullen en versturen op de live site, en schermen achter een login."
     ]
 }
