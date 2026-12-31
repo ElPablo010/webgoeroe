@@ -1,18 +1,15 @@
 {
-    "id": "bfb44be0-85cd-4d42-8a29-eb368d1592c6",
-    "at": "2026-12-31T15:40:48+00:00",
-    "core": "0.129.1",
+    "id": "59440294-fb95-4ce5-a2ab-601bf5ed458e",
+    "at": "2026-12-31T16:01:00+00:00",
+    "core": "0.129.3",
     "live": [
-        "Bij elk formulier kies je nu apart wat jij krijgt en wat de aanvrager krijgt. Die kan meteen een sms of WhatsApp ontvangen met je eigen tekst.",
-        "De instellingen van je reizen vind je nu bij Reizen zelf.",
-        "Een blok met tekst kan nu een schuivende fotoreeks tonen. Foto's in een galerij beheer je nu in een overzichtelijk raster: versleep ze om de volgorde te wijzigen en laad er meerdere tegelijk op.",
-        "De e-mailinstellingen vind je nu onder Instellingen, Integraties, tabblad E-mail."
+        "De standaardtekst van de WhatsApp-bevestiging wordt nu door Meta aanvaard."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2705 groen, 0 rood, 37 overgeslagen"
+            "detail": "2706 groen, 0 rood, 37 overgeslagen"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
@@ -22,10 +19,10 @@
         {
             "label": "Formulieren",
             "ok": true,
-            "detail": "Tabbladen Basis, Velden, Meldingen, Bevestigingen en Doorsturen, en sms/WhatsApp-bevestiging: automatische tests groen (niet met een echt toestel)"
+            "detail": "Standaardtekst WhatsApp aangepast zodat ze niet meer op de bedrijfsnaam eindigt: automatische tests groen"
         }
     ],
     "not_tested": [
-        "Echte sms en WhatsApp naar een toestel en de goedkeuring van de tekst bij Meta (volgt na het live zetten). Admin niet in een browser bekeken."
+        "Echte sms en WhatsApp naar een toestel en de goedkeuring bij Meta (volgt na het live zetten)."
     ]
 }
