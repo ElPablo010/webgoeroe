@@ -1,23 +1,31 @@
 {
-    "id": "6293407e-a96e-47c8-8689-0e88735b65bb",
-    "at": "2026-12-31T09:03:44+00:00",
-    "core": "0.125.1",
+    "id": "bfb44be0-85cd-4d42-8a29-eb368d1592c6",
+    "at": "2026-12-31T15:40:48+00:00",
+    "core": "0.129.1",
     "live": [
-        "Beveiligingsupdate van een technisch onderdeel (Livewire 4.4.14), zonder merkbare wijziging."
+        "Bij elk formulier kies je nu apart wat jij krijgt en wat de aanvrager krijgt. Die kan meteen een sms of WhatsApp ontvangen met je eigen tekst.",
+        "De instellingen van je reizen vind je nu bij Reizen zelf.",
+        "Een blok met tekst kan nu een schuivende fotoreeks tonen. Foto's in een galerij beheer je nu in een overzichtelijk raster: versleep ze om de volgorde te wijzigen en laad er meerdere tegelijk op.",
+        "De e-mailinstellingen vind je nu onder Instellingen, Integraties, tabblad E-mail."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2684 geslaagd, 0 mislukt"
+            "detail": "2705 groen, 0 rood, 37 overgeslagen"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
             "detail": "7 pagina's"
+        },
+        {
+            "label": "Formulieren",
+            "ok": true,
+            "detail": "Tabbladen Basis, Velden, Meldingen, Bevestigingen en Doorsturen, en sms/WhatsApp-bevestiging: automatische tests groen (niet met een echt toestel)"
         }
     ],
     "not_tested": [
-        "Formulieren invullen en versturen op de live site, en schermen achter een login."
+        "Echte sms en WhatsApp naar een toestel en de goedkeuring van de tekst bij Meta (volgt na het live zetten). Admin niet in een browser bekeken."
     ]
 }
