@@ -94,7 +94,9 @@ it('tells the customer story with one phone screen per step', function () {
     expect(substr_count($html, 'ks-story-g'))->toBe(count($screens))
         ->and(substr_count($html, 'Gsm van Els'))->toBe(3)
         ->and(substr_count($html, 'Jouw gsm'))->toBe(2)
-        ->and($html)->toContain(CustomerStoryFields::MESSAGE)->toContain('fictieve klant');
+        ->and($html)->toContain(CustomerStoryFields::MESSAGE)->toContain('fictieve klant')
+        ->and($html)->toContain('Vorige stap')->toContain('Volgende stap')
+        ->and(substr_count($html, 'now: step ==='))->toBe(count($screens));
 });
 
 it('skips story steps without a known screen and hides an empty story', function () {

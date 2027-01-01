@@ -102,14 +102,17 @@
 .ks-story h2{font-size:clamp(28px,3.2vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.025em;color:#fff;text-wrap:balance}
 .ks-story-e{margin-bottom:10px;font-size:14px;font-weight:600;color:#c4b5fd}.ks-story-i{margin-top:12px;font-size:18px;line-height:1.55}
 .ks-story ol{display:grid;gap:4px;align-content:start;margin:0;padding:0;list-style:none}
-.ks-story button{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;width:100%;padding:12px 14px;border-radius:16px;text-align:left;cursor:pointer;transition:background .2s}
-.ks-story button:hover{background:rgba(255,255,255,.06)}.ks-story button[aria-current=step]{background:rgba(255,255,255,.13)}
+.ks-story li button{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;width:100%;padding:12px 44px 14px 14px;border-radius:16px;overflow:hidden;text-align:left;cursor:pointer;transition:background .2s}
+.ks-story li button:hover{background:rgba(255,255,255,.06)}.ks-story li button[aria-current=step]{background:rgba(255,255,255,.13)}
 .ks-story button:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
 .ks-story time{font-size:15px;line-height:1.5;font-weight:700;color:#c4b5fd;font-variant-numeric:tabular-nums}
-.ks-story button strong{display:block;font-size:18px;line-height:1.35;font-weight:700;color:#fff}.ks-story button small{display:block;margin-top:2px;font-size:16px;line-height:1.5;color:#ddd6fe}
+.ks-story li button strong{display:block;font-size:18px;line-height:1.35;font-weight:700;color:#fff}.ks-story li button small{display:block;margin-top:2px;font-size:16px;line-height:1.5;color:#ddd6fe}
 .ks-story figure{margin:0;text-align:center}.ks-story figcaption{margin-top:12px;font-size:13px;color:#c4b5fd}
 .ks-story-w{display:inline-block;margin-bottom:12px;padding:5px 16px;border-radius:99px;background:#fff;color:#4c1d95;font-size:14px;font-weight:700}
 .ks-story-g{width:270px;height:430px;margin:0 auto;border:8px solid #0f0a2a;border-radius:38px;overflow:hidden;background:#f8fafc;text-align:left;color:#0f172a;box-shadow:0 24px 50px -20px #000}
+/* Voortgang: de balk van de actieve stap loopt vol zolang het verhaal vanzelf doorloopt (5s, gelijk met customer-story.blade.php). */
+@keyframes ks-fill{from{transform:scaleX(0)}}
+.ks-story-b,.ks-story-a{display:none}
 .ks-sc{height:100%;padding:26px 14px 14px;font-size:15px;line-height:1.4}.ks-sc strong{display:block;font-weight:700}.ks-sc small{display:block;font-size:13px;color:#64748b}
 .ks-sc-av{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#ede9fe;color:#6d28d9;font-size:14px;font-weight:700}
 .ks-sc-call{display:flex;flex-direction:column;align-items:center;padding-top:70px;background:#1e1b4b}.ks-sc-call .ks-sc-av{width:84px;height:84px;margin-bottom:18px;font-size:26px}.ks-sc-call strong{font-size:22px;color:#fff}.ks-sc-call small{margin-top:4px;font-size:16px;color:#fca5a5}
@@ -125,5 +128,12 @@
 .ks-sc-s{display:grid;place-items:center;margin-top:12px;padding:14px;border:2px dashed #c4b5fd;border-radius:14px}.ks-sc-s svg{width:130px}
 .ks-sc-ok{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;padding:11px;border-radius:99px;background:#d1fae5;color:#065f46;font-weight:700}.ks-sc-ok svg{width:18px}
 .ks-sc-r{margin-top:14px}.ks-sc-r div{display:flex;gap:3px;margin-bottom:8px;color:#D9A441}.ks-sc-r svg{width:22px;fill:currentColor}
-@media(min-width:900px){.ks-story{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;padding:52px 56px}.ks-story figure{grid-column:2;grid-row:1/3;align-self:center}}
-@media(max-width:899px){.ks-story figure{order:1;scroll-margin-top:96px}.ks-story ol{order:2}.ks-story button{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:9px 8px}.ks-story button strong{font-size:17px}}
+@media(min-width:900px){.ks-story{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr;padding:52px 56px}.ks-story figure{grid-column:2;grid-row:1/3;align-self:center}
+.ks-story li button::after{content:"";position:absolute}
+.ks-story li button:not([aria-current=step])::after{right:22px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #c4b5fd;border-width:2px 2px 0 0;transform:rotate(45deg);transition:right .2s}.ks-story li button:not([aria-current=step]):hover::after{right:18px}
+.ks-playing li button[aria-current=step]::after{left:0;right:0;bottom:0;height:4px;background:#c4b5fd;transform-origin:left;animation:ks-fill 5s linear}}
+/* Op gsm: één stap tegelijk, zoals een story. Alle stappen liggen op elkaar, zodat de hoogte niet verspringt. */
+@media(max-width:899px){.ks-story{gap:18px;touch-action:pan-y}.ks-story-b{display:flex;gap:6px}.ks-story-b i{flex:1;height:4px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.22)}.ks-story-b i.on::after{content:"";display:block;height:100%;border-radius:9px;background:#fff;transform-origin:left}.ks-playing .ks-story-b i.now::after{animation:ks-fill 5s linear}
+.ks-story li{grid-area:1/1;visibility:hidden}.ks-story li:has([aria-current=step]){visibility:visible}.ks-story li button,.ks-story li button:hover,.ks-story li button[aria-current=step]{display:block;padding:0;border-radius:4px;background:none}.ks-story li button strong{font-size:19px}
+.ks-story figure{position:relative}.ks-story figcaption{margin-top:14px;line-height:48px}.ks-story-g{height:390px}
+.ks-story-a{position:absolute;bottom:0;left:0;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#4c1d95;cursor:pointer}.ks-story-a+.ks-story-a{left:auto;right:0}.ks-story-a:disabled{opacity:.3;cursor:not-allowed}.ks-story-a svg{width:22px}}
