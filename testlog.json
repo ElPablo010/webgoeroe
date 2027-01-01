@@ -1,23 +1,35 @@
 {
-    "id": "6d4b6229-387d-4eb9-b398-de48e7c48da5",
-    "at": "2027-01-01T08:44:09+00:00",
-    "core": "0.132.0",
+    "id": "0a549b43-23c4-4cbe-acd1-88c0a2484338",
+    "at": "2027-01-01T09:19:08+00:00",
+    "core": "0.133.0",
     "live": [
-        "Je kiest in één keer wanneer je live bereikbaar bent in de chat, en je vrije dagen uit de agenda tellen vanzelf mee. De chatbot zegt dat je zo snel mogelijk antwoordt. Bij SEO toont elk tabblad enkel zijn eigen cijfers."
+        "Je stelt zelf in hoeveel herinneringen je klanten krijgen, wanneer en langs welke weg."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2737 groen. 2 testen van de chat-openingsuren faalden door de test zelf (gebruiker zonder beheerdersrecht); als beheerder slagen alle 8"
+            "detail": "2747 geslaagd, 37 overgeslagen"
         },
         {
-            "label": "Belangrijkste pagina's laden (lokaal)",
+            "label": "Herinneringen",
             "ok": true,
-            "detail": "in orde"
+            "detail": "automatische tests van de nieuwe herinneringslijst geslaagd"
+        },
+        {
+            "label": "Lokale rondgang",
+            "ok": true,
+            "detail": "routes en controlepagina's laden zonder fout"
+        },
+        {
+            "label": "Chat, eigen openingsuren",
+            "ok": false,
+            "detail": "2 tests falen omdat ze met een gewone gebruiker inloggen; faalden al vóór deze update"
         }
     ],
     "not_tested": [
-        "Bij het testverslag nog niet live nagekeken: openingsuren van de chatbot en SEO-statistieken, en echte berichten"
+        "Een echte herinnering per mail, WhatsApp of sms is niet verstuurd",
+        "Goedkeuring van de nieuwe WhatsApp-tekst door Meta",
+        "Het tabblad Herinneringen is niet met de hand doorgeklikt"
     ]
 }
