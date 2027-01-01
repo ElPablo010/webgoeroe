@@ -108,3 +108,9 @@ it('keeps a part in the circle without giving it a row', function () {
     expect(renderSection('system-parts', ['heading' => 'X', 'parts' => $parts]))
         ->toContain('Woord twee')->toContain('Rij een')->not->toContain('Rij twee')->not->toContain('ks-no');
 });
+
+it('shows a text list with check marks only when asked', function () {
+    $content = ['heading' => 'X', 'intro' => '<ul><li>Punt</li></ul>'];
+    expect(renderSection('text-media', $content))->not->toContain('ks-checks');
+    expect(renderSection('text-media', [...$content, 'list_checks' => true]))->toContain('ks-checks')->toContain('Punt');
+});

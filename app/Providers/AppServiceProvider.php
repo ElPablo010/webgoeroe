@@ -361,6 +361,12 @@ class AppServiceProvider extends ServiceProvider
             ->register('customer_proof', 'Klantbewijs (case met quote)', CustomerProofFields::class)
             ->register('customer_story', 'Klantverhaal (stappen met gsm)', CustomerStoryFields::class)
             ->register('system_parts', 'Systeemonderdelen (cirkel en voorbeelden)', SystemPartsFields::class)
+            ->extend('text_media', fn (array $fields): array => [
+                ...$fields,
+                Toggle::make('list_checks')
+                    ->label('Opsomming met vinkjes')
+                    ->helperText('Toont de opsomming in de tekst met vinkjes in plaats van bolletjes.'),
+            ])
             ->extend('process_steps', fn (array $fields): array => [
                 ...$fields,
                 Select::make('layout')

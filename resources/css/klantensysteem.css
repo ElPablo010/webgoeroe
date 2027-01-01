@@ -137,3 +137,6 @@
 .ks-story li{grid-area:1/1;visibility:hidden}.ks-story li:has([aria-current=step]){visibility:visible}.ks-story li button,.ks-story li button:hover,.ks-story li button[aria-current=step]{display:block;padding:0;border-radius:4px;background:none}.ks-story li button strong{font-size:19px}
 .ks-story figure{position:relative}.ks-story figcaption{margin-top:14px;line-height:48px}.ks-story-g{height:390px}
 .ks-story-a{position:absolute;bottom:0;left:0;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#4c1d95;cursor:pointer}.ks-story-a+.ks-story-a{left:auto;right:0}.ks-story-a:disabled{opacity:.3;cursor:not-allowed}.ks-story-a svg{width:22px}}
+/* Opsomming met vinkjes in een tekstblok. */
+.ks-checks ul{padding-left:0;list-style:none}.ks-checks ul>li{position:relative;padding-left:38px}
+.ks-checks ul>li::before{content:"";position:absolute;left:0;top:.2em;width:24px;height:24px;border-radius:50%;background:#7c3aed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat}
