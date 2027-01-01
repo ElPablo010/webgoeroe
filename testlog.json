@@ -1,29 +1,23 @@
 {
-    "id": "6846f527-7c8f-4572-923c-84d02bbbac8c",
-    "at": "2027-01-01T11:29:17+00:00",
-    "core": "0.135.0",
+    "id": "e19e49b0-0e97-40d2-92f1-e6ea6e1ae93a",
+    "at": "2027-01-01T12:01:34+00:00",
+    "core": "0.136.0",
     "live": [
-        "Wie op een oude link klikt, ziet duidelijk dat de afspraak niet meer doorgaat en kan meteen opnieuw boeken."
+        "Core 0.136.0: de mail van de testlog vertrekt pas nadat de controle na het live zetten binnen is."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2766 geslaagd, 0 rood, 37 overgeslagen"
+            "detail": "2767 groen, 0 rood, 37 overgeslagen"
         },
         {
-            "label": "Meldingen, videolink en oude agenda-link",
+            "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
-            "detail": "automatische tests geslaagd"
-        },
-        {
-            "label": "Lokale rondgang",
-            "ok": true,
-            "detail": "routes en controlepagina's laden zonder fout"
+            "detail": "7 pagina's"
         }
     ],
     "not_tested": [
-        "Een echte melding of herinnering is niet verstuurd",
-        "Goedkeuring van de nieuwe WhatsApp-teksten door Meta"
+        "Het versturen van de testlogmail op de live site (wel gedekt door de automatische tests)."
     ]
 }
