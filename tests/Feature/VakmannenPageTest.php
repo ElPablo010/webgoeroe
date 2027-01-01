@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Schemas\Sections\CustomerStoryFields;
 use App\Filament\Schemas\Sections\SystemPartsFields;
 use App\Models\Page;
 use Illuminate\Support\Facades\Blade;
@@ -14,7 +15,7 @@ function renderSection(string $view, array $content): string
 
 it('offers the blocks in the page builder', function (string $type) {
     expect(Core::blocks()->has($type))->toBeTrue();
-})->with(['outcomes', 'customer_proof', 'system_parts']);
+})->with(['outcomes', 'customer_proof', 'system_parts', 'customer_story']);
 
 it('shows every part of the system with its drawing and a caption that says it is an example', function () {
     $visuals = array_keys(SystemPartsFields::VISUALS);
@@ -77,4 +78,25 @@ it('toont de pijl na de laatste stap enkel als de schakelaar aan staat', functio
 
     expect($render([]))->not->toContain('ks-onward')
         ->and(substr_count($render(['continues' => true]), 'ks-onward'))->toBe(1);
+});
+
+it('tells the customer story with one phone screen per step', function () {
+    $screens = array_keys(CustomerStoryFields::SCREENS);
+    $html = renderSection('customer-story', [
+        'heading' => 'Zo gaat het',
+        'customer' => 'Els',
+        'steps' => array_map(fn ($s) => ['time' => '10u12', 'title' => "Stap {$s}", 'screen' => $s], $screens),
+    ]);
+
+    foreach ($screens as $screen) {
+        expect($html)->toContain("Stap {$screen}");
+    }
+    expect(substr_count($html, 'ks-story-g'))->toBe(count($screens))
+        ->and(substr_count($html, 'Gsm van Els'))->toBe(3)
+        ->and(substr_count($html, 'Jouw gsm'))->toBe(2)
+        ->and($html)->toContain(CustomerStoryFields::MESSAGE)->toContain('fictieve klant');
+});
+
+it('skips story steps without a known screen and hides an empty story', function () {
+    expect(renderSection('customer-story', ['heading' => 'X', 'steps' => [['title' => 'A', 'screen' => 'onbekend']]]))->not->toContain('ks-story');
 });

@@ -8,6 +8,7 @@ use App\Filament\Schemas\Sections\ClientLogosFields;
 use App\Filament\Schemas\Sections\ComparisonFields;
 use App\Filament\Schemas\Sections\ConversionCalculatorFields;
 use App\Filament\Schemas\Sections\CustomerProofFields;
+use App\Filament\Schemas\Sections\CustomerStoryFields;
 use App\Filament\Schemas\Sections\CycleFields;
 use App\Filament\Schemas\Sections\FeatureBandFields;
 use App\Filament\Schemas\Sections\LeadCheckFields;
@@ -358,6 +359,7 @@ class AppServiceProvider extends ServiceProvider
             ->register('problem_consequence', 'Probleem en gevolg', ProblemConsequenceFields::class)
             ->register('outcomes', 'Resultaten (wat verandert er)', OutcomesFields::class)
             ->register('customer_proof', 'Klantbewijs (case met quote)', CustomerProofFields::class)
+            ->register('customer_story', 'Klantverhaal (stappen met gsm)', CustomerStoryFields::class)
             ->register('system_parts', 'Systeemonderdelen (cirkel en voorbeelden)', SystemPartsFields::class)
             ->extend('process_steps', fn (array $fields): array => [
                 ...$fields,
