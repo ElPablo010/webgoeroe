@@ -1,35 +1,23 @@
 {
-    "id": "0a549b43-23c4-4cbe-acd1-88c0a2484338",
-    "at": "2027-01-01T09:19:08+00:00",
-    "core": "0.133.0",
+    "id": "5283978e-2681-4e07-af88-3c4e3f26c550",
+    "at": "2027-01-01T09:40:54+00:00",
+    "core": "0.134.0",
     "live": [
-        "Je stelt zelf in hoeveel herinneringen je klanten krijgen, wanneer en langs welke weg."
+        "Koppelingen met Google en Outlook vind je nu op één plek: Instellingen → Integraties. Je hoeft niets opnieuw te koppelen."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2747 geslaagd, 37 overgeslagen"
+            "detail": "2763 groen, 0 rood, 37 overgeslagen"
         },
         {
-            "label": "Herinneringen",
+            "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
-            "detail": "automatische tests van de nieuwe herinneringslijst geslaagd"
-        },
-        {
-            "label": "Lokale rondgang",
-            "ok": true,
-            "detail": "routes en controlepagina's laden zonder fout"
-        },
-        {
-            "label": "Chat, eigen openingsuren",
-            "ok": false,
-            "detail": "2 tests falen omdat ze met een gewone gebruiker inloggen; faalden al vóór deze update"
+            "detail": "7 pagina's"
         }
     ],
     "not_tested": [
-        "Een echte herinnering per mail, WhatsApp of sms is niet verstuurd",
-        "Goedkeuring van de nieuwe WhatsApp-tekst door Meta",
-        "Het tabblad Herinneringen is niet met de hand doorgeklikt"
+        "Inloggen bij Google om een dienst opnieuw te verbinden | test Pieter zelf"
     ]
 }
