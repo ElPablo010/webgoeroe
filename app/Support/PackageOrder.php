@@ -211,7 +211,9 @@ final class PackageOrder
             ]])->saveQuietly();
 
             self::markWon($submission, $subscription);
-            self::mails($subscription);
+            self::mails($subscription, PackageBooking::onboardingUrl((array) ($submission->page_section_id
+                ? Core::model('page_section')::query()->whereKey($submission->page_section_id)->first()?->content
+                : [])));
         } catch (\Throwable $e) {
             // De betaling en het abonnement staan al goed; een fout hier mag de webhook niet doen falen.
             report($e);
@@ -232,7 +234,7 @@ final class PackageOrder
         $lead->save();
     }
 
-    private static function mails(Subscription $subscription): void
+    private static function mails(Subscription $subscription, ?string $onboardingUrl = null): void
     {
         $contact = $subscription->contact;
         $amount = Vat::money($subscription->totalCents());
@@ -241,8 +243,12 @@ final class PackageOrder
             rescue(fn () => Mail::to($contact->email)->send(new BillingMail(
                 'Je bestelling is rond',
                 'Hoi '.$contact->name.",\n\nBedankt voor je bestelling. We hebben je eerste betaling van ".$amount.' ontvangen voor '.$subscription->name.".\n\n"
-                    ."We bellen je om alles door te nemen en gaan dan aan de slag.\n\n"
+                    .($onboardingUrl
+                        ? "Heb je nog geen moment gekozen voor je onboarding-gesprek? Dat doe je met de knop hieronder.\n\n"
+                        : "We bellen je om alles door te nemen en gaan dan aan de slag.\n\n")
                     .'Vanaf nu gaat er elke maand '.$amount.' (incl. btw) automatisch van je rekening. Je kan maandelijks opzeggen: antwoord gewoon op deze mail.',
+                actionUrl: $onboardingUrl,
+                actionLabel: $onboardingUrl ? 'Kies je moment' : null,
                 closing: "Groetjes,\n".FollowUp::brandName(),
             )));
         }
@@ -252,7 +258,9 @@ final class PackageOrder
         if ($to !== []) {
             rescue(fn () => Mail::to($to)->send(OwnerMail::make(
                 'Nieuwe bestelling betaald: '.$subscription->name,
-                ($subscription->company?->name ?: $contact?->fullName()).' betaalde de eerste maand ('.$amount.' incl. btw). Bel '.($contact?->phone ?: 'de klant').' om te starten.',
+                ($subscription->company?->name ?: $contact?->fullName()).' betaalde de eerste maand ('.$amount.' incl. btw). '.($onboardingUrl
+                    ? 'De klant kan nu zelf het onboarding-gesprek inplannen. Gsm: '.($contact?->phone ?: 'niet gekend').'.'
+                    : 'Bel '.($contact?->phone ?: 'de klant').' om te starten.'),
                 FollowUp::adminUrl(),
                 'Openen in de admin',
             )));

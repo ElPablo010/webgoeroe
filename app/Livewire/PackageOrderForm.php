@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Page;
 use App\Support\AdAttribution;
+use App\Support\PackageBooking;
 use App\Support\PackageOrder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Validator;
@@ -43,6 +44,9 @@ class PackageOrderForm extends Component
     #[Locked]
     public ?string $checkoutUrl = null;
 
+    #[Locked]
+    public ?string $paymentToken = null;
+
     public function mount(): void
     {
         $token = request()->query('betaling');
@@ -57,6 +61,7 @@ class PackageOrderForm extends Component
             PaymentStatus::Open => 'open',
             default => 'failed',
         };
+        $this->paymentToken = $this->state === 'paid' ? $token : null;
         $this->checkoutUrl = $this->state === 'open' ? $payment->checkout_url : null;
     }
 
@@ -265,6 +270,8 @@ class PackageOrderForm extends Component
             'base' => PackageOrder::plan($content, false),
             'full' => PackageOrder::hasAddon($content) ? PackageOrder::plan($content, true) : null,
             'canPay' => PackageOrder::canPay(),
+            'onboarding' => $this->paymentToken ? PackageBooking::agenda($content['onboarding_type'] ?? null, Payment::findByToken($this->paymentToken)) : null,
+            'talk' => in_array($this->state, [null, 'failed'], true) ? PackageBooking::agenda($content['talk_type'] ?? null) : null,
         ]);
     }
 }

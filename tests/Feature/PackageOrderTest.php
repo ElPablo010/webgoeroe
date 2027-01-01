@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
+use Webgoeroe\Core\Agenda\Agenda;
+use Webgoeroe\Core\Agenda\BookingLinks;
 use Webgoeroe\Core\Core;
 use Webgoeroe\Core\Mail\BillingMail;
 use Webgoeroe\Core\Models\Billing\Subscription;
@@ -232,3 +234,53 @@ it('mengt twee bedrijven met dezelfde naam niet', function () {
 it('herkent geldige Belgische ondernemingsnummers', function (string $given, ?string $expected) {
     expect(PackageOrder::normalizeVat($given))->toBe($expected);
 })->with([['BE 0403.170.701', 'BE0403170701'], ['403170701', 'BE0403170701'], ['0403170702', null], ['NL123456789B01', null], ['', null]]);
+
+function orderAgenda(): void
+{
+    Modules::save([Modules::SUBSCRIPTIONS => true, Modules::PAYMENTS => true, Modules::AGENDA => true]);
+    Agenda::save(['types' => [
+        ['key' => 'onboarding', 'name' => 'Onboarding', 'duration' => 60],
+        ['key' => 'overleg', 'name' => 'Overleg', 'duration' => 30],
+        ['key' => 'betalend', 'name' => 'Betalend', 'duration' => 30, 'paid' => true, 'price' => 75],
+    ]]);
+}
+
+it('laat meteen na de betaling de onboarding inboeken, met de gegevens ingevuld en de link in de mail', function () {
+    orderMollie('paid');
+    orderAgenda();
+    order(orderPage(['onboarding_type' => 'onboarding', 'talk_type' => 'overleg']));
+    $payment = Payment::sole();
+    $this->get(route('core.payments.return', $payment->token));
+
+    $html = $this->get('/vakmannen-test?betaling='.$payment->token)->assertOk()
+        ->assertSee('Kies nu je moment voor het onboarding-gesprek')->assertDontSee('Start vandaag')->getContent();
+    expect(substr_count($html, 'coreAgenda({'))->toBe(1)
+        ->and($html)->toContain('jan@example.test')->toContain('onboarding');
+
+    Mail::assertSent(BillingMail::class, fn (BillingMail $m): bool => $m->hasTo('jan@example.test')
+        && $m->actionUrl === BookingLinks::url('onboarding') && ! str_contains($m->body, 'We bellen je'));
+});
+
+it('toont geen agenda of gegevens zolang de betaling niet binnen is', function () {
+    orderMollie();
+    orderAgenda();
+    order(orderPage(['onboarding_type' => 'onboarding']));
+
+    $this->get('/vakmannen-test?betaling='.Payment::sole()->token)->assertOk()->assertDontSee('coreAgenda({', false)->assertDontSee('jan@example.test');
+});
+
+it('biedt wie twijfelt een gesprek vooraf aan in het blok zelf', function () {
+    orderMollie();
+    orderAgenda();
+    orderPage(['talk_type' => 'overleg']);
+
+    $this->get('/vakmannen-test')->assertOk()->assertSee('Liever eerst even overleggen?')->assertSee('coreAgenda({', false)->assertDontSee('Laat je bellen');
+});
+
+it('negeert een betalend of verwijderd soort afspraak', function (string $type) {
+    orderMollie();
+    orderAgenda();
+    orderPage(['talk_type' => $type]);
+
+    $this->get('/vakmannen-test')->assertOk()->assertDontSee('coreAgenda({', false)->assertSee('Laat je bellen');
+})->with(['betalend', 'bestaat-niet']);

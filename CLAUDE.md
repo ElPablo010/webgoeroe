@@ -227,6 +227,9 @@ betaald. Code: `App\Support\PackageOrder` (prijs, bedrijf, betaling, na de betal
   Stripe; anders komt de bestelling binnen als aanvraag en wordt er niets aangerekend.
 - **Na de betaling** (`PaymentPaid`): aanvraag op gewonnen (Meta Purchase), mail naar klant en eigenaar. De factuur
   maakt de core. Opnieuw bestellen zonder te betalen hergebruikt hetzelfde abonnement en dezelfde betaalpagina.
+- **Afspraken** (`App\Support\PackageBooking`): `onboarding_type` = agenda meteen na de betaling, gegevens ingevuld, link ook in de
+  mail. `talk_type` = gesprek vooraf voor wie twijfelt, in hetzelfde blok; de tweede knop onder de pakketten (`talk_label`) opent
+  het met het browserevent `package-talk`. Enkel gratis soorten uit Agenda → Instellingen.
 - **Kaarten koppelen**: `choose_field: package_order` op het blok Pakketten en anker `aanvraag` op dit blok; een kaart
   met een andere naam dan het pakket vinkt de uitbreiding aan.
 - Tests: `tests/Feature/PackageOrderTest.php`.

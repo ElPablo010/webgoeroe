@@ -2,7 +2,9 @@
 
 namespace App\Filament\Schemas\Sections;
 
+use App\Support\PackageBooking;
 use App\Support\PackageOrder;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
@@ -36,6 +38,17 @@ class PackageOrderFields
                             ->requiredWith('addon_name')->rule('regex:/^\d+([.,]\d{1,2})?$/'),
                     ]),
                     Textarea::make('addon_text')->label('Uitleg bij de uitbreiding')->rows(2)->maxLength(240),
+                ]),
+            Section::make('Afspraken')
+                ->description('De soorten komen uit Agenda → Instellingen. Betalende afspraken kan je hier niet gebruiken.')
+                ->schema([
+                    Grid::make(['default' => 1, 'md' => 2])->schema([
+                        Select::make('onboarding_type')->label('Meteen na de betaling inboeken (optioneel)')->options(fn (): array => PackageBooking::options())
+                            ->helperText('De klant kiest zijn moment op de bedankpagina. De link staat ook in de bevestigingsmail.'),
+                        Select::make('talk_type')->label('Gesprek vooraf voor wie twijfelt (optioneel)')->options(fn (): array => PackageBooking::options())
+                            ->helperText('Vervangt "Laat je bellen" door een agenda in dit blok.'),
+                    ]),
+                    TextInput::make('talk_label')->label('Tekst van die tweede knop')->placeholder(PackageBooking::TALK_LABEL)->maxLength(60),
                 ]),
             Section::make('Voorwaarden en teksten')->collapsed()->schema([
                 TextInput::make('terms_label')->label('Linktekst voorwaarden')->placeholder('algemene voorwaarden')->maxLength(80)

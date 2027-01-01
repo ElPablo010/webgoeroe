@@ -15,6 +15,12 @@
         'callback' => ['We bellen je', 'Je zit nergens aan vast. We bellen je om je vragen te beantwoorden.'],
     ];
 
+    $talkLabel = trim((string) ($content['talk_label'] ?? '')) ?: \App\Support\PackageBooking::TALK_LABEL;
+
+    if ($onboarding) {
+        $messages['paid'][1] = ($content['thanks_text'] ?? null) ?: 'Kies nu je moment voor het onboarding-gesprek. Daarna gaan wij aan de slag.';
+    }
+
     // [veld, label, type, autocomplete, breedte, ook bij "bel mij eerst"]
     $fields = [
         ['first_name', 'Voornaam', 'text', 'given-name', 'sm:col-span-3', true],
@@ -37,10 +43,31 @@
                 <a href="{{ $checkoutUrl }}" class="{{ $button }} mt-6 sm:w-auto">Verder naar betalen</a>
             @endif
         </div>
+        @if ($onboarding)
+            <div class="mt-6" wire:ignore>
+                <x-dynamic-component :component="\Webgoeroe\Core\Support\Views::section('booking-agenda')" step-tag="h3"
+                    :fields="$onboarding['fields']" :methods="$onboarding['methods']" :context="$onboarding['context']" />
+            </div>
+        @endif
     @elseif ($base === null)
         <p class="text-center text-sm text-slate-500">Dit blok heeft nog geen pakket met een prijs.</p>
     @else
-        <form x-data="{
+        {{-- `talk`: het gesprek vooraf in plaats van de bestelling. De knop onder de prijzen opent het met hetzelfde event. --}}
+        <div x-data="{ talk: false }" x-on:package-talk.window="talk = @js((bool) $talk)" x-on:core-form-preset.window="talk = false" x-on:package-order.window="talk = false">
+        @if ($talk)
+            <div x-show="talk" x-cloak>
+                <div class="mb-6 text-center">
+                    <p class="text-xl font-bold text-slate-900">Eerst even overleggen</p>
+                    <p class="mt-1 text-slate-600">Kies een moment dat jou past. Je zit nergens aan vast.</p>
+                </div>
+                <div wire:ignore>
+                <x-dynamic-component :component="\Webgoeroe\Core\Support\Views::section('booking-agenda')" step-tag="h3"
+                    :fields="$talk['fields']" :methods="$talk['methods']" :context="$talk['context']" />
+                </div>
+                <p class="mt-5 text-center text-sm"><button type="button" x-on:click="talk = false" class="cursor-pointer font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">Toch meteen bestellen</button></p>
+            </div>
+        @endif
+        <form x-show="! talk" x-data="{
                 f: @js([...array_fill_keys(\App\Livewire\PackageOrderForm::FIELDS, ''), 'addon' => false, 'terms' => false, 'callback' => false, 'website' => '']),
                 sending: false,
                 async send(form) {
@@ -139,15 +166,20 @@
                 </button>
 
                 <p class="mt-5 text-center text-sm text-slate-600">
+                    @if ($talk)
+                        <button type="button" x-on:click="talk = true" class="cursor-pointer font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">{{ $talkLabel }}</button>
+                    @else
                     <button type="button" x-on:click="f.callback = ! f.callback" class="cursor-pointer font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">
                         <span x-show="! f.callback">Eerst een vraag? Laat je bellen</span>
                         <span x-show="f.callback" x-cloak>Toch meteen bestellen</span>
                     </button>
+                    @endif
                     @if ($phone !== '')
-                        of bel zelf <a href="{{ \App\Support\Phone::telHref($phone) }}" class="cursor-pointer whitespace-nowrap font-semibold text-primary-700 hover:text-primary-900">{{ $phone }}</a>
+                        {{ $talk ? 'Of bel' : 'of bel zelf' }} <a href="{{ \App\Support\Phone::telHref($phone) }}" class="cursor-pointer whitespace-nowrap font-semibold text-primary-700 hover:text-primary-900">{{ $phone }}</a>
                     @endif
                 </p>
             </div>
         </form>
+        </div>
     @endif
 </div>
