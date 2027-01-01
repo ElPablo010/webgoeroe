@@ -44,6 +44,7 @@
                             <figcaption>{{ $captions[$visual] }}</figcaption>
                         </figure>
                     @endif
+                    @unless ($loop->last)<x-site.partials.trail />@endunless
                 </article>
             @endforeach
             @if ($closing)<div class="ks-end">{!! $closing !!}</div>@endif
