@@ -8,7 +8,7 @@
 
     @case('message')
         <div class="ks-sc"><div class="ks-sc-h"><span class="ks-sc-av">JB</span><strong>Jouw bedrijf</strong></div>
-            <div class="ks-sc-m"><p class="a">Dag! {{ $message }}</p><p class="c">{{ $job }}, in Lier. Doen jullie dat?</p></div></div>
+            <div class="ks-sc-m"><p class="a">Hoi! {{ $message }}</p><p class="c">{{ $job }}, in Lier. Doen jullie dat?</p></div></div>
         @break
 
     @case('request')
