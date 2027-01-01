@@ -12,7 +12,7 @@ use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
 use Webgoeroe\Core\Filament\Schemas\Sections\RepeaterToggleStyle;
 
 /**
- * Systeemonderdelen: bovenaan de cirkel, daaronder per onderdeel een grote rij
+ * Systeemonderdelen: bovenaan de (optionele) cirkel, daaronder per onderdeel een grote rij
  * met tekst en een getekend voorbeeld (components/site/partials/system-visual).
  */
 class SystemPartsFields
@@ -50,12 +50,13 @@ class SystemPartsFields
                 ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
                 ->schema([
                     TextInput::make('title')->label('Titel')->required()->maxLength(120),
-                    TextInput::make('circle_label')->label('Kort woord in de cirkel')->maxLength(30),
+                    TextInput::make('circle_label')->label('Kort woord in de cirkel')->helperText('Overal leeg = geen cirkel, enkel de rijen.')->maxLength(30),
                     Textarea::make('description')->label('Tekst')->rows(3)->maxLength(500),
                     Select::make('visual')->label('Getekend voorbeeld')->options(self::VISUALS),
                     Toggle::make('circle_only')->label('Enkel in de cirkel tonen')->helperText('Geen eigen rij, bijvoorbeeld omdat een andere sectie dit al uitlegt. De rijen krijgen dan geen nummer meer.'),
                 ])
                 ->defaultItems(0)->reorderable(),
+            TextInput::make('loop_text')->label('Slotzin na de laatste rij (optioneel)')->helperText('Een stippellijn krult vanaf hier terug naar boven.')->maxLength(120),
             RichText::make('closing')
                 ->label('Afsluitende regel')
                 ->toolbarButtons([['bold', 'italic'], ['undo', 'redo']]),

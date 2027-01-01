@@ -196,7 +196,7 @@ hun teksten zijn per kaart aan te passen (één per regel, `|` voor een uur of a
 
 Stijl in `resources/css/klantensysteem.css` (prefix `ks-`). Blokken: `problem_consequence` (rijen in het rood),
 `outcomes` (wat verandert er + paars vlak), `customer_proof` (case met quote, enkel quotes waar de klant mee akkoord is) en
-`system_parts` (cirkel + rijen; getekende voorbeelden in `partials/system-visual`, keuzes en onderschriften in `SystemPartsFields`),
+`system_parts` (rijen met stippellijntjes ertussen, optionele cirkel en slotzin `loop_text`; getekende voorbeelden in `partials/system-visual`, keuzes en onderschriften in `SystemPartsFields`),
 `customer_story` (stappen met een uur naast één gsm die meeverandert, op gsm één stap tegelijk met balkjes, pijlen en vegen; schermen in `partials/story-screen`, keuzes in `CustomerStoryFields`).
 Opties op bestaande blokken: `process_steps.layout = path`, `text_media.list_checks` (vinkjes), `zoom` op `text_media` en `cards` (klik opent de afbeelding groot, `resources/js/zoom.js`), `packages.cta_position = below`, en op `form` een eigen knoptekst
 (`submit_label`) en belregel (`call_phone`, `call_label`), gelezen via `App\Support\FormBlockTexts`. Tests: `VakmannenPageTest`.

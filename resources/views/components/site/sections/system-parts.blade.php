@@ -6,7 +6,8 @@
     $circle   = array_values(array_filter(array_map(fn ($p) => $p['circle_label'] ?? null, $parts)));
     // Staat er iets enkel in de cirkel, dan zouden de nummers van de rijen niet meer kloppen met de cirkel.
     $rows     = array_values(array_filter($parts, fn ($p) => empty($p['circle_only'])));
-    $numbered = count($rows) === count($parts);
+    $numbered = $circle !== [] && count($rows) === count($parts);
+    $loopText = trim((string) ($content['loop_text'] ?? ''));
     $captions = \App\Filament\Schemas\Sections\SystemPartsFields::CAPTIONS;
     $closing  = trim(strip_tags((string) ($content['closing'] ?? ''))) !== '' ? $content['closing'] : null;
 @endphp
@@ -32,7 +33,7 @@
         <div class="ks-rows">
             @foreach ($rows as $i => $part)
                 @php $visual = array_key_exists($part['visual'] ?? '', $captions) ? $part['visual'] : null; @endphp
-                <article class="ks-row {{ $i % 2 ? 'ks-flip' : '' }}">
+                <article class="ks-row {{ $i % 2 ? 'ks-flip' : '' }} {{ $loop->last ? 'ks-trail-last' : '' }}">
                     <div class="ks-t">
                         @if ($numbered)<b class="ks-no">{{ $i + 1 }}</b>@endif
                         <h3>{{ $part['title'] }}</h3>
@@ -44,9 +45,10 @@
                             <figcaption>{{ $captions[$visual] }}</figcaption>
                         </figure>
                     @endif
-                    @unless ($loop->last)<x-site.partials.trail />@endunless
+                    @if (! $loop->last || $loopText !== '')<x-site.partials.trail />@endif
                 </article>
             @endforeach
+            @if ($loopText !== '' && $rows !== [])<x-site.partials.trail-loop :text="$loopText" />@endif
             @if ($closing)<div class="ks-end">{!! $closing !!}</div>@endif
         </div>
     </div>

@@ -154,3 +154,7 @@
 .ks-row{position:relative}.ks-trail{position:absolute;left:0;bottom:-84px;width:calc((100% - 56px)*5/12 + 52px);height:150px;overflow:visible;fill:none;stroke:#8b5cf6;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .ks-trail path{vector-effect:non-scaling-stroke;stroke-dasharray:.1 10}.ks-trail .ks-trail-p{stroke-dasharray:none}.ks-flip .ks-trail{left:auto;right:0;transform:scaleX(-1)}.ks-trail.ks-trail-m{display:none}
 @media(max-width:860px){.ks-rows:has(.ks-trail){gap:96px}.ks-trail{display:none}.ks-trail.ks-trail-m{display:block;left:calc(50% - 100px);right:auto;bottom:-80px;width:200px;height:60px}}
+/* Slot van de rijen: de lijn krult terug naar boven, zo is de cirkel rond. */
+.ks-loop{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:-64px}.ks-loop p{max-width:360px;padding-bottom:22px;text-align:center;font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#6d28d9;text-wrap:balance}
+.ks-loop svg{flex:none;width:220px;height:130px;overflow:visible;fill:none;stroke:#8b5cf6;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.ks-loop path{stroke-dasharray:.1 10}.ks-loop .ks-trail-p{stroke-dasharray:none}.ks-trail-last .ks-trail:not(.ks-trail-m){display:none}
+@media(max-width:860px){.ks-loop{margin-top:0;gap:4px;justify-content:flex-start}.ks-loop .ks-loop-b{display:none}.ks-loop svg{width:118px;height:84px}.ks-loop path{stroke-width:5;stroke-dasharray:.1 15}.ks-loop p{padding-bottom:0;text-align:left}}

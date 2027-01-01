@@ -124,3 +124,14 @@ it('lets a visitor enlarge an image only when asked', function () {
     expect(renderSection('cards', $cards))->not->toContain('data-zoom');
     expect(renderSection('cards', [...$cards, 'zoom' => true]))->toContain('data-zoom="/storage/b.webp"');
 });
+
+it('shows the system rows without a circle and closes the loop after the last row', function () {
+    $content = ['parts' => [['title' => 'Gevonden worden'], ['title' => 'Reviews']]];
+    $html = renderSection('system-parts', $content);
+    expect($html)->not->toContain('ks-no')->not->toContain('ks-loop')
+        ->and(substr_count($html, 'ks-trail-m'))->toBe(1);
+
+    $html = renderSection('system-parts', [...$content, 'loop_text' => 'En die review overtuigt je volgende klant.']);
+    expect($html)->toContain('ks-loop')->toContain('En die review overtuigt je volgende klant.')
+        ->and(substr_count($html, 'ks-trail-m'))->toBe(2);
+});
