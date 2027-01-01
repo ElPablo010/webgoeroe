@@ -347,6 +347,7 @@ class AppServiceProvider extends ServiceProvider
             ->register('client_logos', 'Klantenstrook (logo\'s)', \App\Filament\Schemas\Sections\ClientLogosFields::class)
             ->register('comparison', 'Vergelijking (twee kaarten)', \App\Filament\Schemas\Sections\ComparisonFields::class)
             ->register('cycle', 'Cyclus (cirkel met stappen)', \App\Filament\Schemas\Sections\CycleFields::class)
+            ->register('problem_consequence', 'Probleem en gevolg', \App\Filament\Schemas\Sections\ProblemConsequenceFields::class)
             ->register('packages', 'Pakketten (prijskaarten)', \App\Filament\Schemas\Sections\PackagesFields::class)
             ->register('feature_band', 'Tekst en tegels', \App\Filament\Schemas\Sections\FeatureBandFields::class, withBackground: false)
             // Cases-grid komt uit de module webgoeroe/cases (eigen ontwerp in
