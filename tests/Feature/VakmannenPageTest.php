@@ -1,0 +1,80 @@
+<?php
+
+use App\Filament\Schemas\Sections\SystemPartsFields;
+use App\Models\Page;
+use Illuminate\Support\Facades\Blade;
+use Livewire\Livewire;
+use Webgoeroe\Core\Core;
+use Webgoeroe\Core\Livewire\Forms\CustomFormComponent;
+
+function renderSection(string $view, array $content): string
+{
+    return Blade::render("<x-site.sections.{$view} :content=\"\$content\" />", ['content' => $content]);
+}
+
+it('offers the blocks in the page builder', function (string $type) {
+    expect(Core::blocks()->has($type))->toBeTrue();
+})->with(['outcomes', 'customer_proof', 'system_parts']);
+
+it('shows every part of the system with its drawing and a caption that says it is an example', function () {
+    $visuals = array_keys(SystemPartsFields::VISUALS);
+    $html = renderSection('system-parts', [
+        'heading' => 'Dit zit erin',
+        'center' => 'Elke klant brengt de volgende',
+        'parts' => array_map(fn ($v) => ['title' => "Deel {$v}", 'circle_label' => "Kort {$v}", 'visual' => $v], $visuals),
+    ]);
+
+    foreach ($visuals as $visual) {
+        expect($html)->toContain("Deel {$visual}")->toContain("Kort {$visual}")
+            ->toContain(SystemPartsFields::CAPTIONS[$visual]);
+    }
+    expect(substr_count($html, 'class="ks-stage'))->toBe(6);
+});
+
+it('renders a part without a drawing or with an unknown one', function () {
+    expect(renderSection('system-parts', ['heading' => 'X', 'parts' => [['title' => 'A', 'visual' => 'onbekend'], ['title' => 'B']]]))
+        ->toContain('A')->not->toContain('<figure');
+});
+
+it('shows the results, the dream question and the customer proof', function () {
+    expect(renderSection('outcomes', ['heading' => 'H', 'items' => [['title' => 'Resultaat']], 'dream_heading' => 'Droomvraag?']))
+        ->toContain('Resultaat')->toContain('Droomvraag?');
+    expect(renderSection('customer-proof', ['heading' => 'H', 'quote' => 'Top <b>', 'name' => 'Klant']))
+        ->toContain('"Top &lt;b&gt;"')->toContain('Klant')->not->toContain('<img');
+});
+
+it('keeps the existing look of steps and packages unless the new option is chosen', function () {
+    $steps = ['heading' => 'Een. Twee.', 'steps' => [['title' => 'Stap']]];
+    expect(renderSection('process-steps', $steps))->toContain('01')->not->toContain('ks-steps');
+    expect(renderSection('process-steps', $steps + ['layout' => 'path']))->toContain('ks-steps')->not->toContain('01');
+
+    $packages = ['heading' => 'P', 'packages' => [['name' => 'A']], 'cta_label' => 'Start nu', 'link_type' => 'url', 'href' => '#start', 'cta_note' => 'Opzegbaar'];
+    expect(renderSection('packages', $packages))->toContain('Start nu')->not->toContain('Opzegbaar');
+    expect(renderSection('packages', $packages + ['cta_position' => 'below']))->toContain('Start nu')->toContain('Opzegbaar');
+});
+
+it('uses the button text and phone line of the block, also after a re-render', function () {
+    $form = Core::model('form')::query()->create([
+        'name' => 'Contact', 'button_label' => 'Versturen',
+        'fields' => [['key' => 'name', 'label' => 'Naam', 'type' => 'text', 'required' => true]],
+    ]);
+    $page = Page::query()->create(['title' => 'V', 'slug' => 'v-test', 'locale' => 'nl', 'published' => true]);
+    $section = $page->sections()->create(['section_type' => 'form', 'position' => 0, 'content' => ['submit_label' => 'Start nu', 'call_phone' => '0456 95 25 54']]);
+
+    Livewire::test(CustomFormComponent::class, ['formIds' => [$form->getKey()], 'sectionId' => $section->getKey()])
+        ->assertSee('Start nu')->assertSee('tel:+32456952554', false)->assertDontSee('Versturen')
+        ->call('submit')
+        ->assertSee('Start nu');
+
+    Livewire::test(CustomFormComponent::class, ['formIds' => [$form->getKey()]])
+        ->assertSee('Versturen')->assertDontSee('Liever eerst even bellen');
+});
+
+it('toont de pijl na de laatste stap enkel als de schakelaar aan staat', function () {
+    $render = fn (array $extra) => view('components.site.sections.process-steps', ['content' => [
+        'heading' => 'Zo werkt het', 'layout' => 'path', 'steps' => [['title' => 'A'], ['title' => 'B']], ...$extra,
+    ]])->render();
+
+    expect($render([]))->not->toContain('ks-onward')
+        ->and(substr_count($render(['continues' => true]), 'ks-onward'))->toBe(1);
+});

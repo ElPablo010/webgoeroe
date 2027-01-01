@@ -12,7 +12,7 @@ use Webgoeroe\Core\Filament\Schemas\Components\RichText;
 use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
 
 /**
- * Probleem en gevolg: genummerde kaarten met een getekend beeldje, het probleem
+ * Probleem en gevolg: grote rijen met om en om tekst en een getekend beeld, het probleem
  * en in het rood wat het kost. Onderaan een afsluitende zin.
  */
 class ProblemConsequenceFields
@@ -43,11 +43,11 @@ class ProblemConsequenceFields
                         ->rows(2)
                         ->maxLength(300),
                     Select::make('visual')
-                        ->label('Beeldje')
+                        ->label('Getekend beeld')
                         ->options(ProblemVisual::OPTIONS)
                         ->live(),
                     Textarea::make('visual_text')
-                        ->label('Teksten in het beeldje')
+                        ->label('Teksten in het beeld')
                         ->helperText('Eén tekst per regel, met | voor een uur of aantal. Leeg = de standaardteksten.')
                         ->placeholder(fn (Get $get): string => implode("\n", ProblemVisual::DEFAULTS[$get('visual')] ?? []))
                         ->visible(fn (Get $get): bool => filled($get('visual')))

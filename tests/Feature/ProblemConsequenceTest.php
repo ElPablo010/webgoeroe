@@ -19,15 +19,18 @@ it('shows numbered problems with their consequence and the closing line', functi
             ['title' => 'Niet gevonden', 'description' => 'Uitleg', 'consequence' => 'die belt een ander.', 'visual' => 'google'],
             ['title' => 'Te laat', 'visual' => 'messages'],
             ['title' => 'Traag', 'visual' => 'website'],
+            ['title' => 'Offerte blijft liggen', 'visual' => 'quote'],
             ['title' => 'Weinig reviews', 'visual' => 'reviews'],
         ],
         'closing' => '<p>Van voor af aan.</p>',
     ]))
-        ->toContain('1. Niet gevonden')
+        ->toContain('Niet gevonden')
         ->toContain('Gevolg:</strong> die belt een ander.')
         ->toContain('dakwerker in de buurt')
+        ->toContain('Aanvraag voor een nieuw dak')
         ->toContain('Komt die offerte nog?')
-        ->toContain('jouwwebsite.be laadt nog...')
+        ->toContain('ks-flip')
+        ->toContain('Pagina laadt nog...')
         ->toContain('40 reviews')
         ->toContain('Van voor af aan.');
 });
@@ -39,13 +42,13 @@ it('uses custom picture texts and keeps the default for a missing line', functio
     ]))
         ->toContain('loodgieter in Lier')
         ->toContain('&lt;b&gt;Jan&lt;/b&gt;')
-        ->toContain('Jij? Pagina 3')
+        ->toContain('Jij staat hier')
         ->not->toContain('dakwerker in de buurt');
 });
 
 it('renders a card without a picture or consequence', function () {
     expect(renderProblemConsequence(['heading' => 'X', 'problems' => [['title' => 'A']]]))
-        ->toContain('1. A')
+        ->toContain('>A</h3>')
         ->not->toContain('Gevolg:')
         ->not->toContain('aria-hidden');
 });

@@ -4,9 +4,18 @@ namespace App\Providers;
 
 use App\Filament\Schemas\Sections\CalculatorFields;
 use App\Filament\Schemas\Sections\CaseResultsFields;
+use App\Filament\Schemas\Sections\ClientLogosFields;
+use App\Filament\Schemas\Sections\ComparisonFields;
 use App\Filament\Schemas\Sections\ConversionCalculatorFields;
+use App\Filament\Schemas\Sections\CustomerProofFields;
+use App\Filament\Schemas\Sections\CycleFields;
+use App\Filament\Schemas\Sections\FeatureBandFields;
 use App\Filament\Schemas\Sections\LeadCheckFields;
+use App\Filament\Schemas\Sections\OutcomesFields;
 use App\Filament\Schemas\Sections\PackageOrderFields;
+use App\Filament\Schemas\Sections\PackagesFields;
+use App\Filament\Schemas\Sections\ProblemConsequenceFields;
+use App\Filament\Schemas\Sections\SystemPartsFields;
 use App\Livewire\LeadCheckForm;
 use App\Livewire\PackageOrderForm;
 use App\Mcp\Tools\CreateCase;
@@ -34,9 +43,8 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Section;
-use Illuminate\Database\Eloquent\Builder;
+use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
@@ -46,12 +54,12 @@ use Livewire\Livewire;
 use Webgoeroe\Chat\Support\WidgetVisibility;
 use Webgoeroe\Core\Core;
 use Webgoeroe\Core\Events\PaymentPaid;
-use Webgoeroe\Core\Support\SubmissionLayout;
 use Webgoeroe\Core\Filament\Schemas\Components\MediaPickerField;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
 use Webgoeroe\Core\Filament\Schemas\Components\RichText;
 use Webgoeroe\Core\Filament\Schemas\Sections\CtaLinkSchema;
 use Webgoeroe\Core\Integrations\Meta\ConversionsApi;
+use Webgoeroe\Core\Support\SubmissionLayout;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -344,12 +352,28 @@ class AppServiceProvider extends ServiceProvider
             ->ghl('conversion_calculator', 'omzetcheck')
             ->register('case_results', 'Case-resultaten', CaseResultsFields::class)
             // Blokken van de homepage rond de cyclus (licht design, 12/2026).
-            ->register('client_logos', 'Klantenstrook (logo\'s)', \App\Filament\Schemas\Sections\ClientLogosFields::class)
-            ->register('comparison', 'Vergelijking (twee kaarten)', \App\Filament\Schemas\Sections\ComparisonFields::class)
-            ->register('cycle', 'Cyclus (cirkel met stappen)', \App\Filament\Schemas\Sections\CycleFields::class)
-            ->register('problem_consequence', 'Probleem en gevolg', \App\Filament\Schemas\Sections\ProblemConsequenceFields::class)
-            ->register('packages', 'Pakketten (prijskaarten)', \App\Filament\Schemas\Sections\PackagesFields::class)
-            ->register('feature_band', 'Tekst en tegels', \App\Filament\Schemas\Sections\FeatureBandFields::class, withBackground: false)
+            ->register('client_logos', 'Klantenstrook (logo\'s)', ClientLogosFields::class)
+            ->register('comparison', 'Vergelijking (twee kaarten)', ComparisonFields::class)
+            ->register('cycle', 'Cyclus (cirkel met stappen)', CycleFields::class)
+            ->register('problem_consequence', 'Probleem en gevolg', ProblemConsequenceFields::class)
+            ->register('outcomes', 'Resultaten (wat verandert er)', OutcomesFields::class)
+            ->register('customer_proof', 'Klantbewijs (case met quote)', CustomerProofFields::class)
+            ->register('system_parts', 'Systeemonderdelen (cirkel en voorbeelden)', SystemPartsFields::class)
+            ->extend('process_steps', fn (array $fields): array => [
+                ...$fields,
+                Select::make('layout')
+                    ->label('Weergave van de stappen')
+                    ->options(['numbers' => 'Grote nummers', 'path' => 'Bolletjes met stippellijn'])
+                    ->default('numbers')
+                    ->live(),
+                Toggle::make('continues')
+                    ->label('Pijl na de laatste stap')
+                    ->helperText('Toont na de laatste stap een stippellijn met een pijl: het loopt verder.')
+                    ->visible(fn (Get $get): bool => $get('layout') === 'path'),
+                TextInput::make('cta_note')->label('Tekst onder de knop (optioneel)')->maxLength(120),
+            ])
+            ->register('packages', 'Pakketten (prijskaarten)', PackagesFields::class)
+            ->register('feature_band', 'Tekst en tegels', FeatureBandFields::class, withBackground: false)
             // Cases-grid komt uit de module webgoeroe/cases (eigen ontwerp in
             // components/site/sections/cases-grid).
             // Contactgegevens naast het formulier (e-mail, telefoon, adres), net
@@ -369,6 +393,18 @@ class AppServiceProvider extends ServiceProvider
                             TextInput::make('contact_address')
                                 ->label('Adres')
                                 ->maxLength(255),
+                            TextInput::make('submit_label')
+                                ->label('Knoptekst op deze pagina (optioneel)')
+                                ->helperText('Leeg = de knoptekst van het formulier.')
+                                ->maxLength(40),
+                            TextInput::make('call_phone')
+                                ->label('Telefoonnummer naast de knop (optioneel)')
+                                ->tel()
+                                ->maxLength(64),
+                            TextInput::make('call_label')
+                                ->label('Tekst bij dat nummer')
+                                ->placeholder('Liever eerst even bellen?')
+                                ->maxLength(60),
                         ]),
                 ]);
 
@@ -394,7 +430,7 @@ class AppServiceProvider extends ServiceProvider
                 $fields[] = Section::make('Vertrouwensregel onder de knoppen (optioneel)')
                     ->collapsed()
                     ->schema([
-                        \Webgoeroe\Core\Filament\Schemas\Components\MediaPickerField::make('trust_image', 'Foto', false),
+                        MediaPickerField::make('trust_image', 'Foto', false),
                         Grid::make(['default' => 1, 'md' => 2])->schema([
                             TextInput::make('trust_score')->label('Google-score')->placeholder('4,9')->maxLength(8),
                             TextInput::make('trust_count')->label('Aantal reviews')->placeholder('32')->maxLength(8),

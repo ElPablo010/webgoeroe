@@ -24,7 +24,12 @@ class PackagesFields
     {
         return [
             ...HeadingFields::make(),
-            TextInput::make('cta_label')->label('Linktekst naast de titel (optioneel)')->maxLength(60),
+            TextInput::make('cta_label')->label('Knop- of linktekst (optioneel)')->maxLength(60),
+            Select::make('cta_position')
+                ->label('Plaats van de knop')
+                ->options(['side' => 'Als link naast de titel', 'below' => 'Als knop onder de kaarten'])
+                ->default('side'),
+            TextInput::make('cta_note')->label('Tekst onder de knop (optioneel)')->helperText('Enkel bij een knop onder de kaarten.')->maxLength(120),
             PageLinkField::make(required: false),
             TextInput::make('choose_field')
                 ->label('Knop "Kies …" op elke kaart (optioneel)')

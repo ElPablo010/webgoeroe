@@ -6,6 +6,8 @@
      */
     $id = $form->getKey();
     $last = max(1, count($steps)) - 1;
+    // Knoptekst en belregel van het blok waarin dit formulier staat (leeg = die van het formulier zelf).
+    $blockTexts = \App\Support\FormBlockTexts::for($context === 'inline' ? ($this->sectionId ?? null) : null);
     $visible = collect($fields)->filter(fn ($field) => count($steps) === 0 || (int) $field['step'] === $step + 1);
 @endphp
 
@@ -51,13 +53,19 @@
         @endif
 
         <button type="submit" wire:loading.attr="disabled" wire:target="submit,next"
-                class="relative inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
+                class="relative inline-flex {{ $blockTexts['call_phone'] ? 'flex-[1_1_220px]' : 'flex-1' }} cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
             @if ($step < $last)
                 <span>{{ __('Volgende') }}</span>
             @else
                 <x-core::busy-spinner target="submit" />
-                <span>{{ $form->button_label ?: 'Versturen' }}</span>
+                <span>{{ $blockTexts['submit_label'] ?: ($form->button_label ?: 'Versturen') }}</span>
             @endif
         </button>
+        @if ($blockTexts['call_phone'])
+            <a href="{{ \App\Support\Phone::telHref($blockTexts['call_phone']) }}" class="text-[15px] font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900">
+                {{ $blockTexts['call_label'] ?: 'Liever eerst even bellen?' }}
+                <span class="block text-sm font-medium text-slate-600">{{ $blockTexts['call_phone'] }}</span>
+            </a>
+        @endif
     </div>
 </form>

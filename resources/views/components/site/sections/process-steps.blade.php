@@ -12,13 +12,21 @@
                 @if (! empty($content['eyebrow']))
                     <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
                 @endif
-                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{{ $content['heading'] }}</h2>
+                <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">@if (($content['layout'] ?? null) === 'path')<x-site.partials.sentences :text="$content['heading']" />@else{{ $content['heading'] }}@endif</h2>
                 @if (! empty($content['intro']))
                     <div class="prose prose-lg mx-auto mt-5 prose-p:leading-relaxed prose-p:text-slate-600">{!! $content['intro'] !!}</div>
                 @endif
             </div>
         @endif
 
+        @if (($content['layout'] ?? null) === 'path')
+            {{-- Genummerde bolletjes met een stippellijn ertussen; op gsm onder elkaar. --}}
+            <ol class="ks-steps {{ ! empty($content['continues']) ? 'ks-goes-on' : '' }}">
+                @foreach ($steps as $index => $step)
+                    <li><b>{{ $index + 1 }}</b><h3>{{ $step['title'] ?? '' }}</h3><p>{{ $step['description'] ?? '' }}</p>@if ($loop->last && ! empty($content['continues']))<span class="ks-onward" aria-hidden="true"></span>@endif</li>
+                @endforeach
+            </ol>
+        @else
         {{-- Stappen: editorial nummers met doorlopende verbindingslijn --}}
         <div class="grid gap-12 md:grid-cols-3 md:gap-10">
             @foreach ($steps as $index => $step)
@@ -38,6 +46,7 @@
                 </div>
             @endforeach
         </div>
+        @endif
 
         @php
             $closing = trim(strip_tags((string) ($content['closing'] ?? ''))) !== '' ? $content['closing'] : null;
@@ -46,7 +55,7 @@
         @endphp
         {{-- De knop hangt niet af van de afsluitende tekst: ook zonder tekst blijft hij staan. --}}
         @if ($closing || $hasCta)
-            <div class="mx-auto mt-16 max-w-4xl text-center md:mt-20" data-reveal>
+            <div class="mx-auto {{ ($content['layout'] ?? null) === 'path' ? 'mt-12' : 'mt-16 md:mt-20' }} max-w-4xl text-center" data-reveal>
                 @if ($closing)
                     <div class="text-xl leading-snug text-slate-600 md:text-2xl [&_strong]:font-bold [&_strong]:text-slate-900">
                         {!! $closing !!}
@@ -58,6 +67,9 @@
                         href="{{ $ctaHref }}"
                         class="{{ $closing ? 'mt-8 ' : '' }}inline-flex cursor-pointer items-center justify-center gap-2 rounded-full text-center bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700"
                     >{{ $content['cta_label'] }}</a>
+                @endif
+                @if (! empty($content['cta_note']))
+                    <p class="mt-3.5 text-[15px] text-slate-600">{{ $content['cta_note'] }}</p>
                 @endif
             </div>
         @endif

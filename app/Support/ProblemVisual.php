@@ -3,24 +3,26 @@
 namespace App\Support;
 
 /**
- * The drawn pictures on the cards of the "Probleem en gevolg" block. Every
- * picture has default texts; an editor can replace them, one per line. A line
- * may hold a second text after a pipe (a time, a number of reviews).
+ * The drawn pictures next to the problems of the "Probleem en gevolg" block.
+ * Every picture has default texts; an editor can replace them, one per line.
+ * A line may hold a second text after a pipe (a time, a number of reviews).
  */
 class ProblemVisual
 {
     public const OPTIONS = [
-        'messages' => 'Gemiste oproep en berichtjes',
+        'messages' => 'Gsm met gemiste oproep en berichten',
         'google' => 'Google-zoekresultaat',
+        'quote' => 'Offerte die blijft liggen',
         'reviews' => 'Reviews naast je concurrent',
-        'website' => 'Trage website',
+        'website' => 'Trage, verouderde website',
     ];
 
     public const DEFAULTS = [
-        'google' => ['dakwerker in de buurt', 'Je concurrent', 'Nog een concurrent', 'Jij? Pagina 3'],
-        'website' => ['jouwwebsite.be laadt nog...', 'Waar is het formulier?', 'Bezoeker is weg'],
-        'messages' => ['Gemiste oproep | 10:12', 'Kan je langskomen? | 10:15', 'Komt die offerte nog?'],
-        'reviews' => ['Je concurrent | 40 reviews', 'Jij | 2 reviews'],
+        'google' => ['dakwerker in de buurt', 'Je concurrent | 4,8', 'Nog een concurrent | 4,6', 'En nog een concurrent | 4,5', 'Jij staat hier'],
+        'website' => ['jouwwebsite.be', 'Welkom op onze website', 'Pagina laadt nog...', 'Waar kan ik bellen?', 'Bezoeker is weg'],
+        'messages' => ['18:42', '3 gemiste oproepen | 10:12', 'Kan je langskomen voor mijn dak? | 10:15', 'Aanvraag voor een nieuw dak | 11:40', 'Laat maar, ik heb al iemand gevonden. | 17:55'],
+        'quote' => ['Kan je een offerte maken voor een nieuw dak? | Maandag', 'Ja, die stuur ik je door! | Maandag', '12 dagen later', 'Komt die offerte nog?', 'Offerte nieuw dak | Nog niet verstuurd'],
+        'reviews' => ['Je concurrent | 40 reviews', 'Jij | 2 reviews', 'Je klant kiest deze'],
     ];
 
     /**

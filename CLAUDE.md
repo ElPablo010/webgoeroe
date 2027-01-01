@@ -186,9 +186,19 @@ geeft een 500.
 
 ## Probleem en gevolg
 
-Blok `problem_consequence`: genummerde kaarten met een getekend beeldje, het probleem en in het rood het gevolg.
+Blok `problem_consequence`: grote rijen, om en om tekst en een getekend beeld, het probleem en in het rood het gevolg.
 De beeldjes staan in `App\Support\ProblemVisual` (keuzes en standaardteksten) en `components/site/partials/problem-visual.blade.php`;
 hun teksten zijn per kaart aan te passen (één per regel, `|` voor een uur of aantal). Nieuw beeldje = op beide plekken toevoegen.
+
+---
+
+## Blokken van de vakmannenpagina
+
+Stijl in `resources/css/klantensysteem.css` (prefix `ks-`). Blokken: `problem_consequence` (rijen in het rood),
+`outcomes` (wat verandert er + paars vlak), `customer_proof` (case met quote, enkel quotes waar de klant mee akkoord is) en
+`system_parts` (cirkel + rijen; getekende voorbeelden in `partials/system-visual`, keuzes en onderschriften in `SystemPartsFields`).
+Opties op bestaande blokken: `process_steps.layout = path`, `packages.cta_position = below`, en op `form` een eigen knoptekst
+(`submit_label`) en belregel (`call_phone`, `call_label`), gelezen via `App\Support\FormBlockTexts`. Tests: `VakmannenPageTest`.
 
 ---
 
