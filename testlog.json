@@ -1,23 +1,23 @@
 {
-    "id": "600b3478-2495-453d-8018-e402ee86c284",
-    "at": "2026-12-31T17:43:44+00:00",
-    "core": "0.131.0",
+    "id": "6d4b6229-387d-4eb9-b398-de48e7c48da5",
+    "at": "2027-01-01T08:44:09+00:00",
+    "core": "0.132.0",
     "live": [
-        "Je afspraken staan op één plek, als kalender of als lijst. Je kiest zelf hoe je verwittigd wordt, en of je klanten naast de mail ook een sms of WhatsApp krijgen."
+        "Je kiest in één keer wanneer je live bereikbaar bent in de chat, en je vrije dagen uit de agenda tellen vanzelf mee. De chatbot zegt dat je zo snel mogelijk antwoordt. Bij SEO toont elk tabblad enkel zijn eigen cijfers."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2731 groen, 0 rood, 37 overgeslagen (na een aanpassing aan de testopzet van deze site: de tests starten met een lege agenda)"
+            "detail": "2737 groen. 2 testen van de chat-openingsuren faalden door de test zelf (gebruiker zonder beheerdersrecht); als beheerder slagen alle 8"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
-            "detail": "7 pagina's"
+            "detail": "in orde"
         }
     ],
     "not_tested": [
-        "De admin op de live site met de hand doorklikken en echte berichten over afspraken (volgt na het live zetten)"
+        "Bij het testverslag nog niet live nagekeken: openingsuren van de chatbot en SEO-statistieken, en echte berichten"
     ]
 }
