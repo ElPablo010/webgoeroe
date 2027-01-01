@@ -100,3 +100,9 @@ it('tells the customer story with one phone screen per step', function () {
 it('skips story steps without a known screen and hides an empty story', function () {
     expect(renderSection('customer-story', ['heading' => 'X', 'steps' => [['title' => 'A', 'screen' => 'onbekend']]]))->not->toContain('ks-story');
 });
+
+it('keeps a part in the circle without giving it a row', function () {
+    $parts = [['title' => 'Rij een', 'circle_label' => 'Woord een'], ['title' => 'Rij twee', 'circle_label' => 'Woord twee', 'circle_only' => true]];
+    expect(renderSection('system-parts', ['heading' => 'X', 'parts' => $parts]))
+        ->toContain('Woord twee')->toContain('Rij een')->not->toContain('Rij twee')->not->toContain('ks-no');
+});

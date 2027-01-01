@@ -4,6 +4,9 @@
     $bg       = \Webgoeroe\Core\Filament\Schemas\Sections\SectionBackground::classes($content['background'] ?? null);
     $parts    = array_values(array_filter($content['parts'] ?? [], fn ($p) => ! empty($p['title'])));
     $circle   = array_values(array_filter(array_map(fn ($p) => $p['circle_label'] ?? null, $parts)));
+    // Staat er iets enkel in de cirkel, dan zouden de nummers van de rijen niet meer kloppen met de cirkel.
+    $rows     = array_values(array_filter($parts, fn ($p) => empty($p['circle_only'])));
+    $numbered = count($rows) === count($parts);
     $captions = \App\Filament\Schemas\Sections\SystemPartsFields::CAPTIONS;
     $closing  = trim(strip_tags((string) ($content['closing'] ?? ''))) !== '' ? $content['closing'] : null;
 @endphp
@@ -27,11 +30,11 @@
         @endif
 
         <div class="ks-rows">
-            @foreach ($parts as $i => $part)
+            @foreach ($rows as $i => $part)
                 @php $visual = array_key_exists($part['visual'] ?? '', $captions) ? $part['visual'] : null; @endphp
                 <article class="ks-row {{ $i % 2 ? 'ks-flip' : '' }}">
                     <div class="ks-t">
-                        <b class="ks-no">{{ $i + 1 }}</b>
+                        @if ($numbered)<b class="ks-no">{{ $i + 1 }}</b>@endif
                         <h3>{{ $part['title'] }}</h3>
                         @if (! empty($part['description']))<p>{{ $part['description'] }}</p>@endif
                     </div>

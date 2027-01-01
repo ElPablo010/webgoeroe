@@ -6,6 +6,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Webgoeroe\Core\Filament\Schemas\Components\RichText;
 use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
 use Webgoeroe\Core\Filament\Schemas\Sections\RepeaterToggleStyle;
@@ -52,6 +53,7 @@ class SystemPartsFields
                     TextInput::make('circle_label')->label('Kort woord in de cirkel')->maxLength(30),
                     Textarea::make('description')->label('Tekst')->rows(3)->maxLength(500),
                     Select::make('visual')->label('Getekend voorbeeld')->options(self::VISUALS),
+                    Toggle::make('circle_only')->label('Enkel in de cirkel tonen')->helperText('Geen eigen rij, bijvoorbeeld omdat een andere sectie dit al uitlegt. De rijen krijgen dan geen nummer meer.'),
                 ])
                 ->defaultItems(0)->reorderable(),
             RichText::make('closing')
