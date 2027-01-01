@@ -198,7 +198,7 @@ Stijl in `resources/css/klantensysteem.css` (prefix `ks-`). Blokken: `problem_co
 `outcomes` (wat verandert er + paars vlak), `customer_proof` (case met quote, enkel quotes waar de klant mee akkoord is) en
 `system_parts` (cirkel + rijen; getekende voorbeelden in `partials/system-visual`, keuzes en onderschriften in `SystemPartsFields`),
 `customer_story` (stappen met een uur naast één gsm die meeverandert, op gsm één stap tegelijk met balkjes, pijlen en vegen; schermen in `partials/story-screen`, keuzes in `CustomerStoryFields`).
-Opties op bestaande blokken: `process_steps.layout = path`, `text_media.list_checks` (vinkjes), `packages.cta_position = below`, en op `form` een eigen knoptekst
+Opties op bestaande blokken: `process_steps.layout = path`, `text_media.list_checks` (vinkjes), `zoom` op `text_media` en `cards` (klik opent de afbeelding groot, `resources/js/zoom.js`), `packages.cta_position = below`, en op `form` een eigen knoptekst
 (`submit_label`) en belregel (`call_phone`, `call_label`), gelezen via `App\Support\FormBlockTexts`. Tests: `VakmannenPageTest`.
 
 ---

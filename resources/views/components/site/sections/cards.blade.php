@@ -74,10 +74,15 @@
                     class="group flex flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary-300"
                 >
                     @if (($card['media_type'] ?? 'icon') === 'image' && ! empty($card['image']))
-                        <picture>
-                            <source srcset="{{ $card['image'] }}" type="image/webp">
-                            <img src="{{ $card['image'] }}" alt="{{ $card['title'] ?? '' }}" class="mb-5 aspect-video w-full rounded-xl object-cover">
-                        </picture>
+                        <div class="relative mb-5">
+                            <picture>
+                                <source srcset="{{ $card['image'] }}" type="image/webp">
+                                <img src="{{ $card['image'] }}" alt="{{ $card['title'] ?? '' }}" class="aspect-video w-full rounded-xl object-cover">
+                            </picture>
+                            @if (! empty($content['zoom']))
+                                <x-site.partials.zoom-button :src="$card['image']" :alt="$card['title'] ?? ''" />
+                            @endif
+                        </div>
                     @elseif (! empty($card['icon']))
                         @php $iconComponent = 'lucide-' . str_replace(['_', ' '], '-', strtolower($card['icon'])); @endphp
                         <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-700">

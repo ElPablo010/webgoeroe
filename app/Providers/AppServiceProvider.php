@@ -366,6 +366,9 @@ class AppServiceProvider extends ServiceProvider
                 Toggle::make('list_checks')
                     ->label('Opsomming met vinkjes')
                     ->helperText('Toont de opsomming in de tekst met vinkjes in plaats van bolletjes.'),
+                Toggle::make('zoom')
+                    ->label('Afbeelding vergroten bij een klik')
+                    ->helperText('Een klik of tik opent de afbeelding groot.'),
             ])
             ->extend('process_steps', fn (array $fields): array => [
                 ...$fields,
@@ -463,6 +466,9 @@ class AppServiceProvider extends ServiceProvider
                         ['undo', 'redo'],
                     ]);
                 $fields[] = CtaLinkSchema::repeater('ctas', 'Knoppen onder de kaarten');
+                $fields[] = Toggle::make('zoom')
+                    ->label('Afbeelding vergroten bij een klik')
+                    ->helperText('Een klik of tik opent de afbeelding groot.');
 
                 return $fields;
             })

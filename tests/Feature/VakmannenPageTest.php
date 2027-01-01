@@ -114,3 +114,13 @@ it('shows a text list with check marks only when asked', function () {
     expect(renderSection('text-media', $content))->not->toContain('ks-checks');
     expect(renderSection('text-media', [...$content, 'list_checks' => true]))->toContain('ks-checks')->toContain('Punt');
 });
+
+it('lets a visitor enlarge an image only when asked', function () {
+    $media = ['heading' => 'X', 'media' => ['src' => '/storage/a.webp', 'alt' => 'Overzicht']];
+    expect(renderSection('text-media', $media))->not->toContain('data-zoom');
+    expect(renderSection('text-media', [...$media, 'zoom' => true]))->toContain('data-zoom="/storage/a.webp"')->toContain('Afbeelding vergroten: Overzicht');
+
+    $cards = ['cards' => [['title' => 'Strak', 'media_type' => 'image', 'image' => '/storage/b.webp']]];
+    expect(renderSection('cards', $cards))->not->toContain('data-zoom');
+    expect(renderSection('cards', [...$cards, 'zoom' => true]))->toContain('data-zoom="/storage/b.webp"');
+});

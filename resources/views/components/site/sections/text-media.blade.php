@@ -102,6 +102,9 @@
                         loading="lazy"
                     >
                 </picture>
+                @if (! empty($content['zoom']))
+                    <x-site.partials.zoom-button :src="$mediaSrc" :alt="$content['media']['alt'] ?? ''" />
+                @endif
             @else
                 <div class="aspect-video w-full rounded-2xl bg-slate-100"></div>
             @endif
