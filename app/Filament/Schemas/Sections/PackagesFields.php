@@ -2,7 +2,6 @@
 
 namespace App\Filament\Schemas\Sections;
 
-use App\Support\PackageBooking;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -14,6 +13,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
 use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
 use Webgoeroe\Core\Filament\Schemas\Sections\RepeaterToggleStyle;
+use Webgoeroe\Core\Support\FormAgenda;
 
 /**
  * Pakketten: prijskaarten naast elkaar, één uitgelicht, met een link naar de
@@ -33,8 +33,8 @@ class PackagesFields
             TextInput::make('cta_note')->label('Tekst onder de knop (optioneel)')->helperText('Enkel bij een knop onder de kaarten.')->maxLength(120),
             TextInput::make('talk_label')
                 ->label('Tweede knop: gesprek vooraf (optioneel)')
-                ->placeholder(PackageBooking::TALK_LABEL)
-                ->helperText('Enkel bij een knop onder de kaarten. Opent het gesprek vooraf in het blok Bestellen en betalen op dezelfde pagina.')
+                ->placeholder(FormAgenda::TALK_LABEL)
+                ->helperText('Enkel bij een knop onder de kaarten. Opent het gesprek vooraf van het formulier op dezelfde pagina (Formulieren, tabblad Agenda).')
                 ->maxLength(60),
             PageLinkField::make(required: false),
             TextInput::make('choose_field')

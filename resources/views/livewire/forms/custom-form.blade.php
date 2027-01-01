@@ -4,10 +4,10 @@
          brief = een beknopte balk die bij verzenden het volledige formulier als
          popup opent; popup = enkel de popup (knop of link naar #form-<id>). --}}
     @if ($layout === 'inline')
-        @if ($sent)
+        @if ($form)
+            @include('livewire.forms.partials.custom-form-flow', ['context' => 'inline'])
+        @elseif ($sent)
             @include('livewire.forms.partials.custom-form-success')
-        @elseif ($form)
-            @include('livewire.forms.partials.custom-form-body', ['context' => 'inline'])
         @endif
     @elseif ($form)
         @if ($layout === 'brief')
@@ -45,11 +45,7 @@
                 </button>
                 <h2 class="mb-6 pr-8 text-xl font-bold text-slate-900">{{ $form->name }}</h2>
 
-                @if ($sent)
-                    @include('livewire.forms.partials.custom-form-success')
-                @else
-                    @include('livewire.forms.partials.custom-form-body', ['context' => 'modal'])
-                @endif
+                @include('livewire.forms.partials.custom-form-flow', ['context' => 'modal'])
             </div>
         </div>
     @endif

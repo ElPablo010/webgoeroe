@@ -11,6 +11,10 @@
     $formComponent = \Webgoeroe\Core\Core::formTypes()->component($formType);
 
     $isStacked  = $layout === 'below';
+
+    // Betaalt dit formulier (core 0.138), dan staat het winkelmandje links en is het blok breder.
+    $customForm = \Webgoeroe\Core\Support\CustomForm::isType($formType) ? \Webgoeroe\Core\Core::model('form')::query()->find(\Webgoeroe\Core\Support\CustomForm::idFromType($formType)) : null;
+    $stackedWidth = \Webgoeroe\Core\Support\FormCheckout::enabled($customForm) ? 'max-w-5xl' : 'max-w-2xl';
     $textOrder  = $layout === 'left' ? 'md:order-2' : 'md:order-1';
     $formOrder  = $layout === 'left' ? 'md:order-1' : 'md:order-2';
 @endphp
@@ -86,7 +90,7 @@
                 @endif
             </div>
 
-            <div class="{{ $isStacked ? 'mx-auto w-full max-w-2xl' : $formOrder }}">
+            <div class="{{ $isStacked ? 'mx-auto w-full '.$stackedWidth : $formOrder }}">
                 @if ($formComponent)
                     {{-- Parameters uit het register (o.a. "Telefoonnummer verplicht"). --}}
                     @livewire($formComponent, \Webgoeroe\Core\Core::formTypes()->params($formType, $content, $section))

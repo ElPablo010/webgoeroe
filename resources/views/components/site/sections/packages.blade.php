@@ -82,9 +82,9 @@
         </div>
         @if ($below && ! empty($content['cta_label']) && $href !== '')
             <div class="mt-12 text-center">
-                <a href="{{ $href }}" class="inline-flex cursor-pointer items-center justify-center rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700" onclick="window.dispatchEvent(new Event('package-order'))">{{ $content['cta_label'] }}</a>
+                <a href="{{ $href }}" class="inline-flex cursor-pointer items-center justify-center rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700" onclick="window.dispatchEvent(new Event('form-order'))">{{ $content['cta_label'] }}</a>
                 @if (! empty($content['talk_label']))
-                    <p class="mt-4"><a href="{{ $href }}" onclick="window.dispatchEvent(new Event('{{ \App\Support\PackageBooking::TALK_EVENT }}'))" class="cursor-pointer text-[15px] font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">{{ $content['talk_label'] }}</a></p>
+                    <p class="mt-4"><a href="{{ $href }}" onclick="window.dispatchEvent(new Event('form-talk'))" class="cursor-pointer text-[15px] font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">{{ $content['talk_label'] }}</a></p>
                 @endif
                 @if (! empty($content['cta_note']))<p class="mt-3.5 text-[15px] text-slate-600">{{ $content['cta_note'] }}</p>@endif
             </div>

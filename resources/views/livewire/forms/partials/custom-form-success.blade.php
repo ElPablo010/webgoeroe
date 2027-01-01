@@ -4,8 +4,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
         </svg>
     </div>
-    <h3 class="text-lg font-bold text-slate-900">Aanvraag ontvangen!</h3>
-    <p class="mt-2 text-sm text-slate-600">{{ $sentMessage ?: 'We nemen zo snel mogelijk contact met je op.' }}</p>
+    <h3 class="text-lg font-bold text-slate-900">{{ ($paid ?? false) ? 'Bedankt, je bestelling is rond' : 'Aanvraag ontvangen!' }}</h3>
+    <p class="mt-2 text-sm text-slate-600">{{ ($paid ?? false) && ($booking ?? false) ? 'Kies hieronder een moment om alles even af te stemmen. Daarna gaan wij aan de slag.' : ($sentMessage ?: 'We nemen zo snel mogelijk contact met je op.') }}</p>
     @if (! empty($downloadUrl ?? null))
         <a href="{{ $downloadUrl }}" target="_blank" rel="noopener" download
            class="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white hover:bg-primary-700">

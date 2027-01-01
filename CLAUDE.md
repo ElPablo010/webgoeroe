@@ -216,24 +216,19 @@ Werking en campagnes: `wiki/lekkencheck-werking.md` en `wiki/lekkencheck.md` van
 
 ---
 
-## Bestellen en betalen (maandpakket)
+## Bestellen en betalen via een formulier
 
-Blok **Bestellen en betalen** (`package_order`): één maandpakket met een optionele uitbreiding, meteen online
-betaald. Code: `App\Support\PackageOrder` (prijs, bedrijf, betaling, na de betaling), `App\Livewire\PackageOrderForm`,
-`PackageOrderFields`, views `components/site/sections/package-order.blade.php` en `livewire/package-order.blade.php`.
+Sinds core 0.138 zit dit in de core (Website → Formulieren: veld "Diensten", tabs Betaling en Agenda); het vroegere
+eigen blok `package_order` is weg. Prijs, abonnement, factuur, mails en "gewonnen" doet de core. Hier enkel het ontwerp,
+in `resources/views/livewire/forms`: `partials/custom-form-flow` (terugkeer van de betaling, gesprek vooraf, agenda erna;
+volgt de core-partial `flow`, dus nakijken bij een core-update), `partials/custom-form-cart` en `fields/services`.
 
-- **Prijs** komt altijd uit het blok op de server. Houd ze gelijk met de pakketkaarten (`packages`) op de pagina.
-- **Betalen** = een abonnement van de core (`method: auto`, `start_mode: manual`) met een eerste betaling als mandaat.
-  De maand begint bij de betaling, niet bij de oplevering. Nodig: modules Betalingen en Abonnementen en Mollie of
-  Stripe; anders komt de bestelling binnen als aanvraag en wordt er niets aangerekend.
-- **Na de betaling** (`PaymentPaid`): aanvraag op gewonnen (Meta Purchase), mail naar klant en eigenaar. De factuur
-  maakt de core. Opnieuw bestellen zonder te betalen hergebruikt hetzelfde abonnement en dezelfde betaalpagina.
-- **Afspraken** (`App\Support\PackageBooking`): `onboarding_type` = agenda meteen na de betaling, gegevens ingevuld, link ook in de
-  mail. `talk_type` = gesprek vooraf voor wie twijfelt, in hetzelfde blok; de tweede knop onder de pakketten (`talk_label`) opent
-  het met het browserevent `package-talk`. Enkel gratis soorten uit Agenda → Instellingen.
-- **Kaarten koppelen**: `choose_field: package_order` op het blok Pakketten en anker `aanvraag` op dit blok; een kaart
-  met een andere naam dan het pakket vinkt de uitbreiding aan.
-- Tests: `tests/Feature/PackageOrderTest.php`.
+- **Winkelmandje** links bij de layout "Onder de tekst" (blok wordt breder), anders boven de velden.
+- **Knoppen elders**: het blok Pakketten stuurt `form-order` (Start nu) en `form-talk` (gesprek vooraf openen). Een dienst
+  vooraf kiezen: `core-form-preset` met de sleutel van het veld, of `?dienst=naam`.
+- **Algemene voorwaarden**: een verplicht veld "Meerkeuze" met één keuze; een link schrijf je als `[algemene voorwaarden](/pagina)`.
+- **Prijzen** staan op twee plekken: bij de dienst (Verkoop → Diensten) en op de prijskaarten. Houd ze gelijk.
+- Tests: `tests/Feature/FormOrderTest.php`.
 
 ---
 

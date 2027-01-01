@@ -8,6 +8,11 @@
     $last = max(1, count($steps)) - 1;
     // Knoptekst en belregel van het blok waarin dit formulier staat (leeg = die van het formulier zelf).
     $blockTexts = \App\Support\FormBlockTexts::for($context === 'inline' ? ($this->sectionId ?? null) : null);
+    // Bij een bestelling staat het bedrag op de knop.
+    $ordering = $cart && $canPay;
+    $submitLabel = $blockTexts['submit_label'] ?: ($form->button_label ?: 'Versturen');
+    $submitLabel = $ordering ? ($submitLabel === 'Versturen' ? 'Bestellen' : $submitLabel).' en '.\Webgoeroe\Core\Billing\Vat::money($cart['total']).' betalen' : $submitLabel;
+    $side = $cart && $cartSide && $context === 'inline';
     $visible = collect($fields)->filter(fn ($field) => count($steps) === 0 || (int) $field['step'] === $step + 1);
 @endphp
 
@@ -22,8 +27,17 @@
     </div>
 @endif
 
+@if ($cart)
+    {{-- Winkelmandje: links van de gegevens in een breed blok ("Onder de tekst"), anders erboven. --}}
+    <div class="{{ $side ? 'grid gap-6 lg:grid-cols-5 lg:items-start' : 'space-y-6' }}">
+    <div class="{{ $side ? 'lg:sticky lg:top-28 lg:col-span-2' : '' }}" wire:key="cart-{{ $id }}-{{ $context }}">
+        @include('livewire.forms.partials.custom-form-cart')
+    </div>
+    <div class="{{ $side ? 'rounded-3xl bg-white p-6 text-slate-900 shadow-sm ring-1 ring-slate-200 sm:p-8 lg:col-span-3' : '' }}">
+@endif
 
-<form wire:submit="submit" wire:key="custom-form-{{ $id }}-{{ $context }}" class="grid gap-4 sm:grid-cols-2">
+{{-- Bij een bestelling gaat de advertentieherkomst mee (trackinghaakje van de core), voor de aankoop in Meta. --}}
+<form @if ($paying) x-data wire:submit="submit(window.coreLeadTracking ? window.coreLeadTracking.payload() : null)" @else wire:submit="submit" @endif wire:key="custom-form-{{ $id }}-{{ $context }}" class="grid gap-4 sm:grid-cols-2">
     @if (count($steps) > 1)
         <div class="scroll-mt-24 sm:col-span-2" data-core-form-progress>
             <p class="mb-2 text-sm font-medium text-slate-700">
@@ -58,7 +72,7 @@
                 <span>{{ __('Volgende') }}</span>
             @else
                 <x-core::busy-spinner target="submit" />
-                <span>{{ $blockTexts['submit_label'] ?: ($form->button_label ?: 'Versturen') }}</span>
+                <span>{{ $submitLabel }}</span>
             @endif
         </button>
         @if ($blockTexts['call_phone'])
@@ -69,3 +83,7 @@
         @endif
     </div>
 </form>
+@if ($cart)
+    </div>
+    </div>
+@endif

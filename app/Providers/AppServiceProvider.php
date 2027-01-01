@@ -13,12 +13,10 @@ use App\Filament\Schemas\Sections\CycleFields;
 use App\Filament\Schemas\Sections\FeatureBandFields;
 use App\Filament\Schemas\Sections\LeadCheckFields;
 use App\Filament\Schemas\Sections\OutcomesFields;
-use App\Filament\Schemas\Sections\PackageOrderFields;
 use App\Filament\Schemas\Sections\PackagesFields;
 use App\Filament\Schemas\Sections\ProblemConsequenceFields;
 use App\Filament\Schemas\Sections\SystemPartsFields;
 use App\Livewire\LeadCheckForm;
-use App\Livewire\PackageOrderForm;
 use App\Mcp\Tools\CreateCase;
 use App\Mcp\Tools\CreatePost;
 use App\Mcp\Tools\ListCases;
@@ -37,7 +35,6 @@ use App\Support\AdAttribution;
 use App\Support\AiCoaching;
 use App\Support\LeadCheck;
 use App\Support\LeadCheckExtensions;
-use App\Support\PackageOrder;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -48,13 +45,11 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use Livewire\Livewire;
 use Webgoeroe\Chat\Support\WidgetVisibility;
 use Webgoeroe\Core\Core;
-use Webgoeroe\Core\Events\PaymentPaid;
 use Webgoeroe\Core\Filament\Schemas\Components\MediaPickerField;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
 use Webgoeroe\Core\Filament\Schemas\Components\RichText;
@@ -100,7 +95,6 @@ class AppServiceProvider extends ServiceProvider
 
         $this->registerMcpTools();
         // Vóór registerBlocks(): dat hangt "Wisselen met een ander blok" aan alle bestaande types.
-        $this->registerPackageOrders();
         $this->registerBlocks();
         $this->registerBookings();
         $this->hideChatWidgetOnLandingPages();
@@ -273,28 +267,6 @@ class AppServiceProvider extends ServiceProvider
      * Blokken die enkel deze site heeft, en de extra velden op core-blokken.
      * De publieke views staan in resources/views/components/site/sections.
      */
-    /** Blok "Bestellen en betalen": een maandpakket kopen op de pagina zelf (App\Support\PackageOrder). */
-    protected function registerPackageOrders(): void
-    {
-        Core::blocks()
-            ->register(PackageOrder::TYPE, 'Bestellen en betalen (maandpakket)', PackageOrderFields::class)
-            ->ghl(PackageOrder::TYPE, PackageOrder::TYPE);
-
-        Core::formTypes()
-            ->category(PackageOrder::TYPE, 'Bestelling pakket', fn (): bool => Core::model('page_section')::query()->where('section_type', PackageOrder::TYPE)->exists())
-            ->fieldLabels([
-                'package' => 'Pakket',
-                'monthly' => 'Per maand',
-                'payment' => 'Betaling',
-                'paid_at' => 'Betaald op',
-                'subscription_id' => 'Abonnement nr.',
-                'vat_number' => 'Ondernemingsnummer',
-            ]);
-
-        Livewire::component(PackageOrder::COMPONENT, PackageOrderForm::class);
-        Event::listen(PaymentPaid::class, [PackageOrder::class, 'onPaid']);
-    }
-
     protected function registerBlocks(): void
     {
         Core::blocks()
