@@ -1,43 +1,23 @@
 {
-    "id": "9068831c-30cc-473c-956b-2815674ee799",
-    "at": "2026-12-28T16:35:18+00:00",
-    "core": "0.124.0",
+    "id": "e19e49b0-0e97-40d2-92f1-e6ea6e1ae93a",
+    "at": "2027-01-01T12:01:34+00:00",
+    "core": "0.136.0",
     "live": [
-        "Adminmenu onder kopjes (Klanten, Sales, Inhoud, Marketing, Beheer); Blog en Cases zijn een eigen menu-item",
-        "Brede tabellen, tabbladen en de testlog vallen niet meer van het scherm",
-        "AI-assistenten met één schakelaar; leads-schakelaar bij Advertenties werkt meteen",
-        "Bij een bijlageveld kunnen DXF en DWG toegelaten worden; foto-upload hersteld; pijltjes van inklapbare blokken zonder kader"
+        "Core 0.136.0: de mail van de testlog vertrekt pas nadat de controle na het live zetten binnen is."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2681 van 2716 geslaagd, 35 overgeslagen"
+            "detail": "2767 groen, 0 rood, 37 overgeslagen"
         },
         {
-            "label": "Menu",
+            "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
-            "detail": "lokaal in de browser, desktop en gsm: kopjes dichtklikken, onthouden, cijfertjes, ingeklapte zijbalk"
-        },
-        {
-            "label": "Tabellen en tabbladen",
-            "ok": true,
-            "detail": "alle beheerlijsten nagemeten op 1280 en 390 breed"
-        },
-        {
-            "label": "Bijlage met DXF en DWG",
-            "ok": true,
-            "detail": "lokaal echt ingestuurd via een formulier met zelfgemaakte testbestanden"
-        },
-        {
-            "label": "AI-assistenten en Advertenties",
-            "ok": true,
-            "detail": "lokaal in de browser"
+            "detail": "7 pagina's"
         }
     ],
     "not_tested": [
-        "Safari en Firefox",
-        "Echte tekeningen uit een CAD-programma",
-        "Koppeling met Meta en aanmelden vanuit claude.ai of ChatGPT"
+        "Het versturen van de testlogmail op de live site (wel gedekt door de automatische tests)."
     ]
 }

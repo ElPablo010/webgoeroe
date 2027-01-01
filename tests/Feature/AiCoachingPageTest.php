@@ -88,7 +88,7 @@ it('zet de betaalde soorten klaar in de eigen agenda: startsessie voorgeselectee
     // Opnieuw draaien maakt niets dubbel en verandert niets.
     (require database_path('migrations/2026_11_19_120000_create_ai_coaching_page.php'))->up();
     (require database_path('migrations/2026_11_19_220000_ai_coaching_paid_sessions.php'))->up();
-    expect(collect(Agenda::setting('types'))->pluck('key')->all())->toBe(['startsessie', 'vervolguur'])
+    expect(collect(Agenda::setting('types'))->pluck('key')->all())->toBe(['default', 'startsessie', 'vervolguur'])
         ->and(Page::query()->where('slug', 'ai-coaching')->sole()->sections()->where('section_type', 'booking')->count())->toBe(1);
 });
 

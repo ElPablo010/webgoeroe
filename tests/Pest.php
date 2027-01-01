@@ -31,6 +31,10 @@ pest()->extend(TestCase::class)
                 $this->markTestSkipped($reason);
             }
         }
+
+        // De migraties van deze site zetten eigen afspraaktypes klaar, die core 0.131 omzet naar de platte lijst.
+        // De kerntests gaan uit van een lege agenda.
+        \Webgoeroe\Core\Core::model('setting')::set(\Webgoeroe\Core\Agenda\Agenda::SETTING, []);
     })
     // De standaardtests van de site-basis en de Groei-module draaien vanuit
     // de packages mee.
