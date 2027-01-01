@@ -53,6 +53,7 @@ class PackagesFields
                         TextInput::make('price')->label('Prijs')->placeholder('€47')->maxLength(20),
                         TextInput::make('period')->label('Achter de prijs')->placeholder('/maand')->maxLength(20),
                     ]),
+                    TextInput::make('subtitle')->label('Kleine regel onder de naam (optioneel)')->placeholder('WebGoeroe Groei')->maxLength(60),
                     Grid::make(['default' => 1, 'md' => 2])->schema([
                         TextInput::make('note')->label('Regel onder de prijs')->placeholder('Website €2.500')->maxLength(60),
                         Toggle::make('note_positive')->label('Regel in het groen (bv. "Website gratis")'),

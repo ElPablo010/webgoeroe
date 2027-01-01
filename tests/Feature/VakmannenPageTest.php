@@ -44,6 +44,13 @@ it('shows the results, the dream question and the customer proof', function () {
         ->toContain('"Top &lt;b&gt;"')->toContain('Klant')->not->toContain('<img');
 });
 
+it('shows a small line under the package name only when it is filled in', function () {
+    $html = fn (array $package) => renderSection('packages', ['heading' => 'P', 'packages' => [['name' => 'Het klantensysteem'] + $package]]);
+
+    expect($html(['subtitle' => 'WebGoeroe Groei']))->toContain('WebGoeroe Groei')
+        ->and($html([]))->not->toContain('mt-0.5 text-sm font-medium text-slate-500');
+});
+
 it('keeps the existing look of steps and packages unless the new option is chosen', function () {
     $steps = ['heading' => 'Een. Twee.', 'steps' => [['title' => 'Stap']]];
     expect(renderSection('process-steps', $steps))->toContain('01')->not->toContain('ks-steps');

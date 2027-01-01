@@ -40,6 +40,9 @@
                         <span class="absolute -top-3 left-8 rounded-full bg-primary-600 px-3 py-1 text-xs font-bold text-white">{{ $p['badge'] }}</span>
                     @endif
                     <h3 class="text-lg font-bold {{ $hl ? 'text-primary-700' : 'text-slate-900' }}">{{ $p['name'] }}</h3>
+                    @if (! empty($p['subtitle']))
+                        <p class="mt-0.5 text-sm font-medium text-slate-500">{{ $p['subtitle'] }}</p>
+                    @endif
                     @if (! empty($p['price']))
                         <p class="mt-3 text-4xl font-extrabold tracking-tight text-slate-900">{{ $p['price'] }}@if (! empty($p['period']))<span class="text-base font-medium text-slate-500"> {{ $p['period'] }}</span>@endif</p>
                     @endif
