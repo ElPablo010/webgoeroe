@@ -1,15 +1,15 @@
 {
-    "id": "fb935b7c-a070-431a-b314-1024924b1bac",
-    "at": "2027-01-02T06:43:16+00:00",
-    "core": "0.138.0",
+    "id": "966a2d57-d5cc-47e9-8158-a4ccca0684d2",
+    "at": "2027-01-02T07:06:54+00:00",
+    "core": "0.139.0",
     "live": [
-        "Je plant nu vanaf elk contact, gesprek of aanvraag meteen een actie, en een aanvraag lees je in één oogopslag."
+        "Voor een download kies je nu \"Download\" en zet je je bestand er meteen op. Menu-items kan je uitlichten, met een zinnetje en een icoon erbij."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2772 groen, 0 rood, 37 overgeslagen"
+            "detail": "2779 groen, 0 rood, 37 overgeslagen"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
@@ -18,6 +18,6 @@
         }
     ],
     "not_tested": [
-        "Op de live site is geen actie opgeslagen en niets verstuurd; bellen, mailen en WhatsApp openen vanaf het icoon is niet op een toestel geprobeerd."
+        "Uitgelicht menu-item en linktype Download niet met de hand aangeklikt in de browser"
     ]
 }
