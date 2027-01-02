@@ -1,28 +1,23 @@
 {
-    "id": "24b170ec-8962-4648-b9d4-7cedf00fb8ff",
-    "at": "2027-01-02T08:42:17+00:00",
-    "core": "0.142.0",
+    "id": "4dc7df97-471c-4dd4-954e-10d6779be773",
+    "at": "2027-01-02T12:38:25+00:00",
+    "core": "0.143.0",
     "live": [
-        "Je kan via een formulier diensten laten bestellen, meteen laten betalen en een afspraak laten boeken."
+        "Wie je offerte niet tekent, krijgt nu na 3, 7 en 14 dagen een vriendelijke herinnering per mail. Je kan dat per offerte stoppen of helemaal uitzetten. Je site kan de dag na een afspraak vanzelf per mail om een Google-review vragen. Je kiest per soort afspraak of dat gebeurt, en met welke tekst. Wie je niet kan opnemen, krijgt meteen een sms en laat achter waarover het gaat; ze staan bij je aanvragen, tussen die van de website. Bij Verbruik zie je wat inbegrepen is, wat apart aangerekend wordt en de vorige periodes. Heb je een maandabonnement op factuur, dan staat wat apart aangerekend wordt als één lijn op je maandfactuur. Klanten kunnen via een formulier ook een maandabonnement op factuur bestellen: de eerste maand betalen ze meteen online, daarna krijgen ze elke maand een factuur. Per abonnement kies je of die vanzelf vertrekt, de betaaltermijn en de opzegtermijn. De chatbot en sms'en zitten in je abonnement. Een lange sms telt als twee. Je site kan sms'en zonder dat je zelf een sms-account nodig hebt. De actielijst leest rustiger. Een link die al naar de Engelse (of andere) versie wijst, geeft geen \"pagina niet gevonden\" meer."
     ],
     "tests": [
+        {
+            "label": "Automatische tests",
+            "ok": true,
+            "detail": "2908 groen, 0 rood, 37 overgeslagen"
+        },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
             "detail": "7 pagina's"
-        },
-        {
-            "label": "Bestaande formulieren",
-            "ok": true,
-            "detail": "automatische tests van de gewone formulieren slagen"
-        },
-        {
-            "label": "Automatische tests",
-            "ok": false,
-            "detail": "2796 groen, 3 rood, 37 overgeslagen"
         }
     ],
     "not_tested": [
-        "De 3 rode tests gaan over mandje, agenda en opstartkost: de eigen formulierweergave van deze site toont die nog niet; die functies staan uit"
+        "Echte sms en echte oproep (gemiste oproep, sms via ons), facturen met echte Billit (maandfactuur met verbruik), echte Mollie-betaling, en mails die echt aankomen (herinneringen, reviewvraag). Getest met automatische tests en een lokale testsite met nagebootste verzending."
     ]
 }
