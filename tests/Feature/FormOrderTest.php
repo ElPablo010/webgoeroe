@@ -189,3 +189,17 @@ it('laat de titel van het blok wisselen wanneer de agenda verschijnt', function 
         ->assertSee('x-on:core-form-view="agendaTitle = $event.detail.title"', false)
         ->assertSee('Plan een gesprek');
 });
+
+it('zegt in het winkelmandje hoe de volgende maanden betaald worden', function (bool $invoice, string $text) {
+    $cart = [
+        'lines' => [['label' => 'Het klantensysteem', 'name' => 'WebGoeroe Groei', 'excl' => 14700, 'setup' => 0, 'rate' => '21']],
+        'excl' => 14700, 'vat' => 3087, 'setup_excl' => 0, 'setup_vat' => 0, 'total' => 17787,
+        'monthly' => true, 'invoice' => $invoice,
+    ];
+
+    $this->view('livewire.forms.partials.custom-form-cart', ['cart' => $cart, 'canPay' => true])
+        ->assertSee('Je betaalt nu je eerste maand.')->assertSee($text)->assertDontSee('hetzelfde bedrag');
+})->with([
+    'factuur' => [true, 'Daarna krijg je elke maand een factuur, met 14 dagen om te betalen.'],
+    'domiciliëring' => [false, 'automatisch van je rekening'],
+]);
