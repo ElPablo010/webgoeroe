@@ -1,15 +1,15 @@
 {
-    "id": "5f88e319-b5f6-42a6-bfcb-b3d8af769bd2",
-    "at": "2027-01-02T07:28:29+00:00",
-    "core": "0.140.0",
+    "id": "5fd6bc7a-548f-4c3e-a2d9-ef54a0e5de11",
+    "at": "2027-01-02T07:56:37+00:00",
+    "core": "0.141.0",
     "live": [
-        "De instellingenschermen zijn rustiger: uitleg zie je via het info-icoon naast een veld."
+        "WhatsApp-berichten schakelen niet meer vanzelf over naar een tekst die Meta als reclame ziet."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2782 groen, 0 rood, 37 overgeslagen"
+            "detail": "2783 groen, 0 rood, 37 overgeslagen"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
@@ -18,6 +18,6 @@
         }
     ],
     "not_tested": [
-        "Info-icoontjes in de admin: hoveren en tikken worden na het live zetten apart nagekeken; tikken op een echte gsm niet getest."
+        "Of een melding echt aankomt (er is niets verstuurd) en hoe het scherm eruitziet als Meta een nieuwe tekst als reclame goedkeurt (enkel automatisch getest)."
     ]
 }
