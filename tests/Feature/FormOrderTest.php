@@ -189,3 +189,53 @@ it('laat de titel van het blok wisselen wanneer de agenda verschijnt', function 
         ->assertSee('x-on:core-form-view="agendaTitle = $event.detail.title"', false)
         ->assertSee('Plan een gesprek');
 });
+
+it('zegt in het winkelmandje hoe de volgende maanden betaald worden', function (bool $invoice, string $text) {
+    $cart = [
+        'lines' => [['label' => 'Het klantensysteem', 'name' => 'WebGoeroe Groei', 'excl' => 14700, 'setup' => 0, 'rate' => '21']],
+        'excl' => 14700, 'vat' => 3087, 'setup_excl' => 0, 'setup_vat' => 0, 'total' => 17787,
+        'monthly' => true, 'invoice' => $invoice,
+    ];
+
+    $this->view('livewire.forms.partials.custom-form-cart', ['cart' => $cart, 'canPay' => true])
+        ->assertSee('Je betaalt nu je eerste maand.')->assertSee($text)->assertDontSee('hetzelfde bedrag');
+})->with([
+    'factuur' => [true, 'Daarna krijg je elke maand een factuur, met 14 dagen om te betalen.'],
+    'domiciliëring' => [false, 'automatisch van je rekening'],
+]);
+
+it('bestelt in twee stappen: eerst keuze en contact, dan het bedrijf', function () {
+    klantenOrderStatus('open');
+    $form = klantenOrderForm(['steps' => [['title' => 'Je keuze en je gegevens'], ['title' => 'Je bedrijf']]]);
+    $form->update(['fields' => collect($form->fields)->map(fn (array $field, int $i): array => [...$field, 'step' => $i < 3 ? 1 : 2])->all()]);
+    $keys = array_column($form->refresh()->cleanFields(), 'key');
+    $component = Livewire::test(CustomFormComponent::class, ['formIds' => [$form->getKey()], 'cartSide' => true]);
+
+    // Stap 1 zonder gegevens: blijven staan, nog niets bewaard.
+    $component->assertSee('Stap 1 van 2')->assertSee('Volgende')->assertDontSee('177,87 betalen')
+        ->call('submit')->assertHasErrors()->assertSee('Stap 1 van 2');
+
+    $component->set("answers.{$form->getKey()}.{$keys[1]}", 'Jan Peeters')->set("answers.{$form->getKey()}.{$keys[2]}", 'jan@example.com')
+        ->call('submit')->assertHasNoErrors()->assertSee('Stap 2 van 2')->assertSee('Vorige')
+        ->assertSee('Bestellen en € 177,87 betalen')->assertDontSee('— Je bedrijf');
+    expect(Payment::query()->count())->toBe(0);
+
+    $component->call('submit')->assertHasErrors()->assertSee('Stap 2 van 2');
+});
+
+it('bestelt maandelijks via factuur: eerste maand nu betalen, geen domiciliëring', function () {
+    klantenOrderStatus('paid');
+    $form = klantenOrderForm(['payment' => ['enabled' => true, 'mode' => 'invoice']]);
+    klantenOrderPage($form);
+
+    $this->get('/vakmannen-test')->assertOk()
+        ->assertSee('Daarna krijg je elke maand een factuur, met 14 dagen om te betalen.')
+        ->assertDontSee('automatisch van je rekening')
+        ->assertSee('Bestellen en € 177,87 betalen');
+
+    klantenOrderSubmit($form)->assertHasNoErrors();
+    Payments::trySync(Payment::sole());
+
+    expect(Subscription::sole())->method->toBe('invoice')->status->toBe('active');
+    Http::assertNotSent(fn (Request $request): bool => ($request['sequenceType'] ?? null) === 'first');
+});

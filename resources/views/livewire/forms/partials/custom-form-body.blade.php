@@ -42,7 +42,7 @@
         <div class="scroll-mt-24 sm:col-span-2" data-core-form-progress>
             <p class="mb-2 text-sm font-medium text-slate-700">
                 {{ __('Stap :current van :total', ['current' => $step + 1, 'total' => count($steps)]) }}
-                @if (filled($steps[$step]['title'] ?? null))<span class="text-slate-500">— {{ $steps[$step]['title'] }}</span>@endif
+                @if (filled($steps[$step]['title'] ?? null))<span class="text-slate-500">{{ $steps[$step]['title'] }}</span>@endif
             </p>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin="1" aria-valuemax="{{ count($steps) }}" aria-valuenow="{{ $step + 1 }}">
                 <div class="h-full rounded-full bg-primary-600" style="width: {{ round((($step + 1) / count($steps)) * 100) }}%"></div>
@@ -61,13 +61,13 @@
 
     <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
         @if ($step > 0)
-            <button type="button" wire:click="back" class="cursor-pointer rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400">
+            <button type="button" wire:click="back" class="order-1 w-full cursor-pointer rounded-full sm:order-none sm:w-auto border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400">
                 {{ __('Vorige') }}
             </button>
         @endif
 
         <button type="submit" wire:loading.attr="disabled" wire:target="submit,next"
-                class="relative inline-flex {{ $blockTexts['call_phone'] && ! $talk ? 'flex-[1_1_220px]' : 'flex-1' }} cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
+                class="relative inline-flex {{ $blockTexts['call_phone'] && ! $talk ? 'flex-[1_1_220px]' : ($step > 0 ? 'w-full sm:w-auto sm:flex-1' : 'flex-1') }} cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
             @if ($step < $last)
                 <span>{{ __('Volgende') }}</span>
             @else
@@ -77,7 +77,7 @@
         </button>
         @if ($talk)
             {{-- Overleggen en bellen samen in één regel onder de knop (openTalk() staat in custom-form-flow). --}}
-            <p class="mt-2 w-full text-center text-[15px] text-slate-600">
+            <p class="order-2 mt-2 w-full text-center text-[15px] text-slate-600">
                 <button type="button" x-on:click="openTalk()" class="cursor-pointer font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">{{ \Webgoeroe\Core\Support\FormAgenda::TALK_LABEL }}</button>
                 @if ($blockTexts['call_phone'])
                     Of bel <a href="{{ \App\Support\Phone::telHref($blockTexts['call_phone']) }}" class="cursor-pointer whitespace-nowrap font-semibold text-primary-700 hover:text-primary-900">{{ $blockTexts['call_phone'] }}</a>

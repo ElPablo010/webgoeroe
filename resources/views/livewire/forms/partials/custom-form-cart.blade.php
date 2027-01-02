@@ -28,6 +28,10 @@
         @endif
     </dl>
     @if ($canPay && $cart['monthly'])
-        <p class="mt-4 text-sm leading-relaxed text-slate-500">{{ $setup ? 'Je betaalt nu je eerste maand en de opstartkost. Daarna gaat enkel het maandbedrag elke maand automatisch van je rekening.' : 'Je betaalt nu je eerste maand. Daarna gaat hetzelfde bedrag elke maand automatisch van je rekening.' }}</p>
+        {{-- 'invoice' = "Maandelijks via factuur" (core 0.143); bedragen wisselen door verbruik, dus geen "hetzelfde bedrag". --}}
+        <p class="mt-4 text-sm leading-relaxed text-slate-500">
+            {{ $setup ? 'Je betaalt nu je eerste maand en de opstartkost.' : 'Je betaalt nu je eerste maand.' }}
+            {{ ($cart['invoice'] ?? false) ? 'Daarna krijg je elke maand een factuur, met 14 dagen om te betalen.' : 'Daarna gaat het maandbedrag elke maand automatisch van je rekening.' }}
+        </p>
     @endif
 </div>
