@@ -1,23 +1,28 @@
 {
-    "id": "5fd6bc7a-548f-4c3e-a2d9-ef54a0e5de11",
-    "at": "2027-01-02T07:56:37+00:00",
-    "core": "0.141.0",
+    "id": "24b170ec-8962-4648-b9d4-7cedf00fb8ff",
+    "at": "2027-01-02T08:42:17+00:00",
+    "core": "0.142.0",
     "live": [
-        "WhatsApp-berichten schakelen niet meer vanzelf over naar een tekst die Meta als reclame ziet."
+        "Je kan via een formulier diensten laten bestellen, meteen laten betalen en een afspraak laten boeken."
     ],
     "tests": [
-        {
-            "label": "Automatische tests",
-            "ok": true,
-            "detail": "2783 groen, 0 rood, 37 overgeslagen"
-        },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
             "ok": true,
             "detail": "7 pagina's"
+        },
+        {
+            "label": "Bestaande formulieren",
+            "ok": true,
+            "detail": "automatische tests van de gewone formulieren slagen"
+        },
+        {
+            "label": "Automatische tests",
+            "ok": false,
+            "detail": "2796 groen, 3 rood, 37 overgeslagen"
         }
     ],
     "not_tested": [
-        "Of een melding echt aankomt (er is niets verstuurd) en hoe het scherm eruitziet als Meta een nieuwe tekst als reclame goedkeurt (enkel automatisch getest)."
+        "De 3 rode tests gaan over mandje, agenda en opstartkost: de eigen formulierweergave van deze site toont die nog niet; die functies staan uit"
     ]
 }
