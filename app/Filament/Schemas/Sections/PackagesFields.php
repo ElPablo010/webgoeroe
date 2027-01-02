@@ -68,7 +68,7 @@ class PackagesFields
                         ->itemLabel(fn (array $state): ?string => $state['feature'] ?? null)
                         ->schema([
                             Select::make('feature')->label('Punt')->required()
-                                ->options(fn (Get $get): array => collect($get('features') ?? [])->mapWithKeys(fn ($f) => [$f => $f])->all()),
+                                ->options(fn (Get $get): array => collect($get('../../features') ?? [])->mapWithKeys(fn ($f) => [$f => $f])->all()),
                             Textarea::make('hint')->label('Uitleg')->rows(2)->required()->maxLength(300),
                         ])
                         ->defaultItems(0),
