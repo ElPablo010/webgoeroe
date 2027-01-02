@@ -1,6 +1,6 @@
 @php
     /*
-     * Diensten om te bestellen (core 0.138), in de stijl van WebGoeroe: naam voor de bezoeker,
+     * Diensten om te bestellen (core 0.142), in de stijl van WebGoeroe: naam voor de bezoeker,
      * het lijntje eronder en de prijs. Variabelen: $field, $model, $inputId.
      */
     $multiple = ! empty($field['settings']['multiple']);

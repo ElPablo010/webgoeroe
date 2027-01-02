@@ -169,3 +169,23 @@ it('zegt duidelijk wanneer de betaling mislukte of nog openstaat', function (str
 
     $this->get('/vakmannen-test?betaling='.Payment::sole()->token)->assertOk()->assertSee($text);
 })->with([['failed', 'Je betaling is niet gelukt'], ['open', 'Verder naar betalen']]);
+
+it('rekent een opstartkost één keer mee', function () {
+    klantenOrderStatus('open');
+    $form = klantenOrderForm();
+    Product::query()->where('name', 'WebGoeroe Groei')->update(['setup_excl_cents' => 10000]);
+    klantenOrderPage($form);
+
+    $this->get('/vakmannen-test')->assertOk()
+        ->assertSee('Het klantensysteem: opstartkost (eenmalig)')->assertSee('Daarna per maand')
+        ->assertSee('Bestellen en € 298,87 betalen');
+});
+
+it('laat de titel van het blok wisselen wanneer de agenda verschijnt', function () {
+    klantenOrderStatus('open');
+    klantenOrderPage(klantenOrderForm());
+
+    $this->get('/vakmannen-test')->assertOk()
+        ->assertSee('x-on:core-form-view="agendaTitle = $event.detail.title"', false)
+        ->assertSee('Plan een gesprek');
+});

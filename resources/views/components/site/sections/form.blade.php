@@ -12,7 +12,7 @@
 
     $isStacked  = $layout === 'below';
 
-    // Betaalt dit formulier (core 0.138), dan staat het winkelmandje links en is het blok breder.
+    // Betaalt dit formulier (core 0.142), dan staat het winkelmandje links en is het blok breder.
     $customForm = \Webgoeroe\Core\Support\CustomForm::isType($formType) ? \Webgoeroe\Core\Core::model('form')::query()->find(\Webgoeroe\Core\Support\CustomForm::idFromType($formType)) : null;
     $stackedWidth = \Webgoeroe\Core\Support\FormCheckout::enabled($customForm) ? 'max-w-5xl' : 'max-w-2xl';
     $textOrder  = $layout === 'left' ? 'md:order-2' : 'md:order-1';
@@ -20,12 +20,14 @@
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
-    <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
-        <div class="grid gap-12 @unless ($isStacked) md:grid-cols-2 md:items-start @endunless">
+    {{-- Toont het formulier een agenda (core-form-view), dan staat enkel de titel daarvan er gecentreerd boven. --}}
+    <div class="mx-auto max-w-6xl px-6 py-20 md:py-24" x-data="{ agendaTitle: null }" x-on:core-form-view="agendaTitle = $event.detail.title">
+        <h2 x-show="agendaTitle" x-cloak style="display: none" x-text="agendaTitle" class="mb-8 text-center text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"></h2>
+        <div class="grid gap-12 @unless ($isStacked) md:items-start @endunless" @unless ($isStacked) :class="agendaTitle ? '' : 'md:grid-cols-2'" @endunless>
 
             {{-- Onder de tekst: tekst gecentreerd en het formulier smaller, zodat het
                  niet over de volle breedte van de pagina loopt. --}}
-            <div class="{{ $isStacked ? 'mx-auto max-w-2xl text-center' : $textOrder }}">
+            <div x-show="! agendaTitle" class="{{ $isStacked ? 'mx-auto max-w-2xl text-center' : $textOrder }}">
                 @if (! empty($content['eyebrow']))
                     <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
                 @endif
@@ -90,7 +92,7 @@
                 @endif
             </div>
 
-            <div class="{{ $isStacked ? 'mx-auto w-full '.$stackedWidth : $formOrder }}">
+            <div @if ($isStacked) class="mx-auto w-full {{ $stackedWidth }}" @else :class="agendaTitle ? '' : '{{ $formOrder }}'" @endif>
                 @if ($formComponent)
                     {{-- Parameters uit het register (o.a. "Telefoonnummer verplicht"). --}}
                     @livewire($formComponent, \Webgoeroe\Core\Core::formTypes()->params($formType, $content, $section))

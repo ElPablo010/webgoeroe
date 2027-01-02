@@ -218,10 +218,10 @@ Werking en campagnes: `wiki/lekkencheck-werking.md` en `wiki/lekkencheck.md` van
 
 ## Bestellen en betalen via een formulier
 
-Sinds core 0.138 zit dit in de core (Website → Formulieren: veld "Diensten", tabs Betaling en Agenda); het vroegere
+Sinds core 0.142 zit dit in de core (Website → Formulieren: veld "Diensten", tabs Betaling en Agenda); het vroegere
 eigen blok `package_order` is weg. Prijs, abonnement, factuur, mails en "gewonnen" doet de core. Hier enkel het ontwerp,
 in `resources/views/livewire/forms`: `partials/custom-form-flow` (terugkeer van de betaling, gesprek vooraf, agenda erna;
-volgt de core-partial `flow`, dus nakijken bij een core-update), `partials/custom-form-cart` en `fields/services`.
+volgt de core-partials `flow` en `cart`, dus nakijken bij een core-update), `partials/custom-form-cart` en `fields/services`.
 
 - **Winkelmandje** links bij de layout "Onder de tekst" (blok wordt breder), anders boven de velden.
 - **Knoppen elders**: het blok Pakketten stuurt `form-order` (Start nu) en `form-talk` (gesprek vooraf openen). Een dienst

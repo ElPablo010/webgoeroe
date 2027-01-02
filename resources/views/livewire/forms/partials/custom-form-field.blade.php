@@ -10,13 +10,17 @@
     // Hangt een ander veld van dit antwoord af (voorwaarde), dan meteen bijwerken (core 0.69).
     $live = collect($fields ?? [])->contains(fn ($other) => ($other['show_if']['field'] ?? null) === $field['key']);
     $wire = $live ? 'wire:model.live' : 'wire:model';
+    // Met een btw-nummer is de bedrijfsnaam verplicht: dan verschijnt ook het sterretje (core 0.142).
+    $vatKey = ($field['target'] ?? null) === 'company' && ! $field['required']
+        ? (collect($fields ?? [])->firstWhere('target', 'vat_number')['key'] ?? null)
+        : null;
 @endphp
 <div wire:key="field-{{ $id }}-{{ $field['key'] }}-{{ $context }}" class="{{ $field['width'] === 'half' ? '' : 'sm:col-span-2' }}">
     @if ($custom && $custom::ownsLabel())
         @include($custom::view(), ['field' => $field, 'model' => $model, 'inputId' => $inputId, 'classes' => $input, 'context' => $context, 'live' => $live, 'formId' => $id, 'formFields' => $fields ?? [], 'formAnswers' => (array) ($answers[$id] ?? [])])
     @elseif ($field['type'] === 'checkboxes')
         <p class="mb-1.5 block text-sm font-semibold text-slate-800">
-            {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
+            {{ $field['label'] }} @if ($field['required'])<x-core::required class="text-rose-600" />@elseif ($vatKey)<x-core::required class="text-rose-600" x-show="String($wire.answers[{{ $id }}]?.['{{ $vatKey }}'] ?? '').trim() !== ''" x-cloak />@endif
         </p>
         <div class="grid gap-2 {{ count($field['options']) > 1 ? 'sm:grid-cols-2' : '' }}">
             @foreach ($field['options'] as $option)
@@ -34,11 +38,11 @@
     @else
         @if ($custom && $custom::hasOptions() && ! $custom::ownsLabel())
             <p class="mb-1.5 block text-sm font-semibold text-slate-800">
-                {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
+                {{ $field['label'] }} @if ($field['required'])<x-core::required class="text-rose-600" />@elseif ($vatKey)<x-core::required class="text-rose-600" x-show="String($wire.answers[{{ $id }}]?.['{{ $vatKey }}'] ?? '').trim() !== ''" x-cloak />@endif
             </p>
         @else
             <label for="{{ $inputId }}" class="mb-1.5 block text-sm font-semibold text-slate-800">
-                {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
+                {{ $field['label'] }} @if ($field['required'])<x-core::required class="text-rose-600" />@elseif ($vatKey)<x-core::required class="text-rose-600" x-show="String($wire.answers[{{ $id }}]?.['{{ $vatKey }}'] ?? '').trim() !== ''" x-cloak />@endif
             </label>
         @endif
 

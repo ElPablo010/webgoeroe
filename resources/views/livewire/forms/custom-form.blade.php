@@ -39,11 +39,12 @@
              @if ($layout === 'popup') @core-form-open.window="if ($event.detail.id == {{ $form->getKey() }}) $wire.open = true" @endif
              class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center"
              role="dialog" aria-modal="true" aria-label="{{ $form->name }}" data-core-form-popup="{{ $form->getKey() }}">
-            <div class="relative my-8 w-full max-w-2xl rounded-2xl bg-white p-6 text-left text-slate-900 shadow-2xl ring-1 ring-slate-200 sm:p-8" @click.outside="$wire.open = false">
+            <div class="relative my-8 w-full max-w-2xl rounded-2xl bg-white p-6 text-left text-slate-900 shadow-2xl ring-1 ring-slate-200 sm:p-8" @click.outside="$wire.open = false"
+                 x-data="{ agendaTitle: null }" x-on:core-form-view="agendaTitle = $event.detail.title">
                 <button type="button" @click="$wire.open = false" class="absolute right-4 top-4 cursor-pointer rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="{{ __('Sluiten') }}">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h2 class="mb-6 pr-8 text-xl font-bold text-slate-900">{{ $form->name }}</h2>
+                <h2 class="mb-6 text-xl font-bold text-slate-900" :class="agendaTitle ? 'px-8 text-center' : 'pr-8'" x-text="agendaTitle || @js($form->name)">{{ $form->name }}</h2>
 
                 @include('livewire.forms.partials.custom-form-flow', ['context' => 'modal'])
             </div>

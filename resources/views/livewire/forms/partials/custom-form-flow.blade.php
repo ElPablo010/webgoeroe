@@ -1,6 +1,6 @@
 @php
     /*
-     * Alles rond het formulier (volgt de partial `flow` van core 0.138): de terugkeer van de betaalpagina,
+     * Alles rond het formulier (volgt de partial `flow` van core 0.142): de terugkeer van de betaalpagina,
      * het gesprek vooraf, het formulier en de agenda erna. Een knop elders op de pagina opent het gesprek
      * vooraf met het browserevent `form-talk`, en `form-order` keert terug naar het formulier.
      */
@@ -19,7 +19,10 @@
             this.talk = true;
             window.dispatchEvent(new CustomEvent('booking-prefill', { detail }));
         },
-    }" x-on:form-talk.window="openTalk()" x-on:form-order.window="talk = false" x-on:core-form-preset.window="talk = false" wire:key="flow-{{ $id }}-{{ $context }}">
+    }" x-on:form-talk.window="openTalk()" x-on:form-order.window="talk = false" x-on:core-form-preset.window="talk = false"
+    {{-- Bij de agenda hoort een andere titel: het formulierblok (of de popup) luistert hiernaar (core 0.142). --}}
+    x-effect="$dispatch('core-form-view', { title: talk ? 'Plan een gesprek' : (@js((bool) $after) && $wire.sent ? 'Kies nu je afspraak' : null) })"
+    wire:key="flow-{{ $id }}-{{ $context }}">
     <div x-show="! talk" wire:key="flow-main-{{ $id }}-{{ $context }}">
         @if ($state === 'open')
             <div class="mx-auto max-w-2xl rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 sm:p-8" role="status" x-init="$el.scrollIntoView({ block: 'center' })">
@@ -44,10 +47,7 @@
 
     @if ($talk)
         <div x-show="talk" x-cloak style="display: none" wire:key="flow-talk-{{ $id }}-{{ $context }}">
-            <div class="mb-6 text-center">
-                <p class="text-xl font-bold text-slate-900">Eerst even overleggen</p>
-                <p class="mt-1 text-slate-600">Kies een moment dat jou past. Je zit nergens aan vast.</p>
-            </div>
+            <p class="mb-6 text-center text-slate-600">Kies een moment dat jou past. Je zit nergens aan vast.</p>
             <div wire:ignore>
                 <x-dynamic-component :component="$talk['view']" step-tag="h3" :fields="$talk['fields']" :context="$talk['context']" />
             </div>
