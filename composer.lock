@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6e997dcc2ff6c1d457404f9816a5fb3b",
+    "content-hash": "b147ee0d4849de807363e5462669a0bc",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -3445,16 +3445,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.13.2",
+            "version": "2.13.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "1c5249bb58fd1996c3d28ebcd4c3458f45d0de66"
+                "reference": "cec95a471f788e9af85f8e1b1b2fc510d9d09445"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/1c5249bb58fd1996c3d28ebcd4c3458f45d0de66",
-                "reference": "1c5249bb58fd1996c3d28ebcd4c3458f45d0de66",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/cec95a471f788e9af85f8e1b1b2fc510d9d09445",
+                "reference": "cec95a471f788e9af85f8e1b1b2fc510d9d09445",
                 "shasum": ""
             },
             "require": {
@@ -3544,8 +3544,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-31T11:53:51+00:00",
-            "published-time": "2026-12-31T12:02:37+00:00"
+            "time": "2027-01-01T23:12:24+00:00",
+            "published-time": "2027-01-02T00:45:52+00:00"
         },
         {
             "name": "league/config",
@@ -10925,16 +10925,16 @@
         },
         {
             "name": "webgoeroe/core",
-            "version": "v0.136.0",
+            "version": "v0.137.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/core.git",
-                "reference": "c24a62f1a6ba8f806aa51967bc41b5d5e263397a"
+                "reference": "2beb3c235c5b3c6c52e76a4665a1e2ab2f185f1f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/core/zipball/c24a62f1a6ba8f806aa51967bc41b5d5e263397a",
-                "reference": "c24a62f1a6ba8f806aa51967bc41b5d5e263397a",
+                "url": "https://api.github.com/repos/ElPablo010/core/zipball/2beb3c235c5b3c6c52e76a4665a1e2ab2f185f1f",
+                "reference": "2beb3c235c5b3c6c52e76a4665a1e2ab2f185f1f",
                 "shasum": ""
             },
             "require": {
@@ -10975,10 +10975,10 @@
             ],
             "description": "Site-basis van De WebGoeroe: page-builder met blokken, media, menu's, redirects, header/footer, SEO (sitemap, robots, llms.txt, JSON-LD) en formulieren voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/core/tree/v0.136.0",
+                "source": "https://github.com/ElPablo010/core/tree/v0.137.0",
                 "issues": "https://github.com/ElPablo010/core/issues"
             },
-            "time": "2027-01-01T11:42:21+00:00"
+            "time": "2027-01-02T06:12:40+00:00"
         }
     ],
     "packages-dev": [
