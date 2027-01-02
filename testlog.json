@@ -1,15 +1,15 @@
 {
-    "id": "58b4a428-c2b5-40a5-9ac3-99648406ff12",
-    "at": "2027-01-02T06:20:07+00:00",
-    "core": "0.137.0",
+    "id": "fb935b7c-a070-431a-b314-1024924b1bac",
+    "at": "2027-01-02T06:43:16+00:00",
+    "core": "0.138.0",
     "live": [
-        "Je WhatsApp-berichten blijven vertrekken, ook als Meta een nieuwe tekst weigert."
+        "Je plant nu vanaf elk contact, gesprek of aanvraag meteen een actie, en een aanvraag lees je in één oogopslag."
     ],
     "tests": [
         {
             "label": "Automatische tests",
             "ok": true,
-            "detail": "2768 groen, 0 rood, 37 overgeslagen"
+            "detail": "2772 groen, 0 rood, 37 overgeslagen"
         },
         {
             "label": "Belangrijkste pagina's laden (lokaal)",
@@ -18,6 +18,6 @@
         }
     ],
     "not_tested": [
-        "Of Meta de nieuwe tekst van de eigenaarsmelding goedkeurt en of die melding echt aankomt (er is niets verstuurd)."
+        "Op de live site is geen actie opgeslagen en niets verstuurd; bellen, mailen en WhatsApp openen vanaf het icoon is niet op een toestel geprobeerd."
     ]
 }
