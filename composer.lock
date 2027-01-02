@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "20d53ef4b9ac5ff78a1aa45a22295790",
+    "content-hash": "610fc1355126ad17a8e616f2a3338b25",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5422,16 +5422,16 @@
         },
         {
             "name": "php-http/discovery",
-            "version": "1.22.0",
+            "version": "1.22.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/discovery.git",
-                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce"
+                "reference": "f6ea5201bf87dbde06df0aa86a7f5ee9fab3c1f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/discovery/zipball/8fdd81fe05de32d28b33391771124a6080f6b8ce",
-                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce",
+                "url": "https://api.github.com/repos/php-http/discovery/zipball/f6ea5201bf87dbde06df0aa86a7f5ee9fab3c1f1",
+                "reference": "f6ea5201bf87dbde06df0aa86a7f5ee9fab3c1f1",
                 "shasum": ""
             },
             "require": {
@@ -5492,10 +5492,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/discovery/issues",
-                "source": "https://github.com/php-http/discovery/tree/1.22.0"
+                "source": "https://github.com/php-http/discovery/tree/1.22.1"
             },
-            "time": "2026-12-22T15:19:57+00:00",
-            "published-time": "2026-12-22T15:21:17+00:00"
+            "time": "2027-01-02T09:53:35+00:00",
+            "published-time": "2027-01-02T09:54:05+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -10619,16 +10619,16 @@
         },
         {
             "name": "web-token/jwt-library",
-            "version": "4.4.0",
+            "version": "4.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-library.git",
-                "reference": "72aa2ebbd6ff7e53d411346e7a27dfcd53e4ccf4"
+                "reference": "f4f5220fc1b8ef3a1366141d0ce164f4d7106a38"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/72aa2ebbd6ff7e53d411346e7a27dfcd53e4ccf4",
-                "reference": "72aa2ebbd6ff7e53d411346e7a27dfcd53e4ccf4",
+                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/f4f5220fc1b8ef3a1366141d0ce164f4d7106a38",
+                "reference": "f4f5220fc1b8ef3a1366141d0ce164f4d7106a38",
                 "shasum": ""
             },
             "require": {
@@ -10694,7 +10694,7 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-library/tree/4.4.0"
+                "source": "https://github.com/web-token/jwt-library/tree/4.4.1"
             },
             "funding": [
                 {
@@ -10706,12 +10706,12 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-24T17:38:06+00:00",
-            "published-time": "2026-12-24T17:58:34+00:00"
+            "time": "2027-01-02T09:09:11+00:00",
+            "published-time": "2027-01-02T10:07:07+00:00"
         },
         {
             "name": "web-token/jwt-rsa15",
-            "version": "4.4.0",
+            "version": "4.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-rsa15.git",
@@ -10768,14 +10768,14 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-rsa15/tree/4.4.0"
+                "source": "https://github.com/web-token/jwt-rsa15/tree/4.4.1"
             },
             "time": "2026-12-24T10:43:04+00:00",
-            "published-time": "2026-12-24T17:58:34+00:00"
+            "published-time": "2027-01-02T10:07:08+00:00"
         },
         {
             "name": "web-token/jwt-unsecured",
-            "version": "4.4.0",
+            "version": "4.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-unsecured.git",
@@ -10832,10 +10832,10 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-unsecured/tree/4.4.0"
+                "source": "https://github.com/web-token/jwt-unsecured/tree/4.4.1"
             },
             "time": "2026-12-24T10:43:04+00:00",
-            "published-time": "2026-12-24T17:58:35+00:00"
+            "published-time": "2027-01-02T10:07:07+00:00"
         },
         {
             "name": "webgoeroe/blog",
@@ -10925,16 +10925,16 @@
         },
         {
             "name": "webgoeroe/core",
-            "version": "v0.142.0",
+            "version": "v0.143.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ElPablo010/core.git",
-                "reference": "ce70dc685416dd0fc0c57a48beae50070bb129bd"
+                "reference": "26beb3876590bd4ce91d8bf1fdfe5da320847353"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ElPablo010/core/zipball/ce70dc685416dd0fc0c57a48beae50070bb129bd",
-                "reference": "ce70dc685416dd0fc0c57a48beae50070bb129bd",
+                "url": "https://api.github.com/repos/ElPablo010/core/zipball/26beb3876590bd4ce91d8bf1fdfe5da320847353",
+                "reference": "26beb3876590bd4ce91d8bf1fdfe5da320847353",
                 "shasum": ""
             },
             "require": {
@@ -10975,10 +10975,10 @@
             ],
             "description": "Site-basis van De WebGoeroe: page-builder met blokken, media, menu's, redirects, header/footer, SEO (sitemap, robots, llms.txt, JSON-LD) en formulieren voor Laravel + Filament-sites.",
             "support": {
-                "source": "https://github.com/ElPablo010/core/tree/v0.142.0",
+                "source": "https://github.com/ElPablo010/core/tree/v0.143.0",
                 "issues": "https://github.com/ElPablo010/core/issues"
             },
-            "time": "2027-01-02T08:17:25+00:00"
+            "time": "2027-01-02T11:45:55+00:00"
         }
     ],
     "packages-dev": [
