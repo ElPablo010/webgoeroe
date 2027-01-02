@@ -20,11 +20,11 @@
         </p>
         <div class="grid gap-2 {{ count($field['options']) > 1 ? 'sm:grid-cols-2' : '' }}">
             @foreach ($field['options'] as $option)
-                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
-                    <input type="checkbox" value="{{ $option }}" {!! $wire !!}="{{ $model }}" class="h-4 w-4 rounded border-slate-300 bg-white text-primary-600 focus:ring-primary-200">
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                    <input type="checkbox" value="{{ $option }}" {!! $wire !!}="{{ $model }}" class="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 bg-white text-primary-600 focus:ring-primary-200">
                     @if (str_contains((string) $option, ']('))
                         {{-- Een link in de keuze als [tekst](/pagina), bv. bij de algemene voorwaarden. Opent in een nieuw tabblad. --}}
-                        <span class="text-[15px] [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_a]:underline-offset-2">{!! str_replace('<a ', '<a target="_blank" rel="noopener" ', str($option)->inlineMarkdown(['html_input' => 'escape', 'allow_unsafe_links' => false])) !!}</span>
+                        <span class="[&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_a]:underline-offset-2">{!! str_replace('<a ', '<a target="_blank" rel="noopener" ', str($option)->inlineMarkdown(['html_input' => 'escape', 'allow_unsafe_links' => false])) !!}</span>
                     @else
                         {{ $option }}
                     @endif

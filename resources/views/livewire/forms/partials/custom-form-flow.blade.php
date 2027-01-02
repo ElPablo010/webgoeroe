@@ -40,9 +40,6 @@
             @include('livewire.forms.partials.custom-form-body', ['context' => $context])
         @endif
 
-        @if ($talk && ! $sent && $state !== 'open')
-            <p class="mt-6 text-center text-[15px]"><button type="button" x-on:click="openTalk()" class="{{ $link }}">{{ \Webgoeroe\Core\Support\FormAgenda::TALK_LABEL }}</button></p>
-        @endif
     </div>
 
     @if ($talk)

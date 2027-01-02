@@ -67,7 +67,7 @@
         @endif
 
         <button type="submit" wire:loading.attr="disabled" wire:target="submit,next"
-                class="relative inline-flex {{ $blockTexts['call_phone'] ? 'flex-[1_1_220px]' : 'flex-1' }} cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
+                class="relative inline-flex {{ $blockTexts['call_phone'] && ! $talk ? 'flex-[1_1_220px]' : 'flex-1' }} cursor-pointer items-center justify-center gap-2 rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60">
             @if ($step < $last)
                 <span>{{ __('Volgende') }}</span>
             @else
@@ -75,7 +75,15 @@
                 <span>{{ $submitLabel }}</span>
             @endif
         </button>
-        @if ($blockTexts['call_phone'])
+        @if ($talk)
+            {{-- Overleggen en bellen samen in één regel onder de knop (openTalk() staat in custom-form-flow). --}}
+            <p class="mt-2 w-full text-center text-[15px] text-slate-600">
+                <button type="button" x-on:click="openTalk()" class="cursor-pointer font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">{{ \Webgoeroe\Core\Support\FormAgenda::TALK_LABEL }}</button>
+                @if ($blockTexts['call_phone'])
+                    Of bel <a href="{{ \App\Support\Phone::telHref($blockTexts['call_phone']) }}" class="cursor-pointer whitespace-nowrap font-semibold text-primary-700 hover:text-primary-900">{{ $blockTexts['call_phone'] }}</a>
+                @endif
+            </p>
+        @elseif ($blockTexts['call_phone'])
             <a href="{{ \App\Support\Phone::telHref($blockTexts['call_phone']) }}" class="text-[15px] font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900">
                 {{ $blockTexts['call_label'] ?: 'Liever eerst even bellen?' }}
                 <span class="block text-sm font-medium text-slate-600">{{ $blockTexts['call_phone'] }}</span>

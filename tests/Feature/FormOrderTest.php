@@ -100,6 +100,16 @@ it('toont het winkelmandje links, het bedrag op de knop en het gesprek vooraf', 
         ->assertDontSeeText('onboarding');
 });
 
+it('zet overleggen en bellen samen in één regel', function () {
+    klantenOrderStatus('open');
+    $section = klantenOrderPage(klantenOrderForm())->sections()->first();
+    $section->update(['content' => [...$section->content, 'call_phone' => '0456 95 25 54', 'call_label' => 'Liever even bellen?']]);
+
+    $html = $this->get('/vakmannen-test')->assertOk()->assertSee('Of bel')->assertDontSee('Liever even bellen?')->getContent();
+
+    expect(substr_count($html, 'Liever eerst even overleggen?'))->toBe(1);
+});
+
 it('zet het winkelmandje boven de velden in de andere layouts', function () {
     klantenOrderStatus('open');
     klantenOrderPage(klantenOrderForm(), 'right');
