@@ -222,3 +222,20 @@ it('bestelt in twee stappen: eerst keuze en contact, dan het bedrijf', function 
 
     $component->call('submit')->assertHasErrors()->assertSee('Stap 2 van 2');
 });
+
+it('bestelt maandelijks via factuur: eerste maand nu betalen, geen domiciliëring', function () {
+    klantenOrderStatus('paid');
+    $form = klantenOrderForm(['payment' => ['enabled' => true, 'mode' => 'invoice']]);
+    klantenOrderPage($form);
+
+    $this->get('/vakmannen-test')->assertOk()
+        ->assertSee('Daarna krijg je elke maand een factuur, met 14 dagen om te betalen.')
+        ->assertDontSee('automatisch van je rekening')
+        ->assertSee('Bestellen en € 177,87 betalen');
+
+    klantenOrderSubmit($form)->assertHasNoErrors();
+    Payments::trySync(Payment::sole());
+
+    expect(Subscription::sole())->method->toBe('invoice')->status->toBe('active');
+    Http::assertNotSent(fn (Request $request): bool => ($request['sequenceType'] ?? null) === 'first');
+});
