@@ -203,3 +203,22 @@ it('zegt in het winkelmandje hoe de volgende maanden betaald worden', function (
     'factuur' => [true, 'Daarna krijg je elke maand een factuur, met 14 dagen om te betalen.'],
     'domiciliëring' => [false, 'automatisch van je rekening'],
 ]);
+
+it('bestelt in twee stappen: eerst keuze en contact, dan het bedrijf', function () {
+    klantenOrderStatus('open');
+    $form = klantenOrderForm(['steps' => [['title' => 'Je keuze en je gegevens'], ['title' => 'Je bedrijf']]]);
+    $form->update(['fields' => collect($form->fields)->map(fn (array $field, int $i): array => [...$field, 'step' => $i < 3 ? 1 : 2])->all()]);
+    $keys = array_column($form->refresh()->cleanFields(), 'key');
+    $component = Livewire::test(CustomFormComponent::class, ['formIds' => [$form->getKey()], 'cartSide' => true]);
+
+    // Stap 1 zonder gegevens: blijven staan, nog niets bewaard.
+    $component->assertSee('Stap 1 van 2')->assertSee('Volgende')->assertDontSee('177,87 betalen')
+        ->call('submit')->assertHasErrors()->assertSee('Stap 1 van 2');
+
+    $component->set("answers.{$form->getKey()}.{$keys[1]}", 'Jan Peeters')->set("answers.{$form->getKey()}.{$keys[2]}", 'jan@example.com')
+        ->call('submit')->assertHasNoErrors()->assertSee('Stap 2 van 2')->assertSee('Vorige')
+        ->assertSee('Bestellen en € 177,87 betalen')->assertDontSee('— Je bedrijf');
+    expect(Payment::query()->count())->toBe(0);
+
+    $component->call('submit')->assertHasErrors()->assertSee('Stap 2 van 2');
+});
