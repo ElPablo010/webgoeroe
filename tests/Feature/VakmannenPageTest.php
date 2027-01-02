@@ -3,10 +3,14 @@
 use App\Filament\Schemas\Sections\CustomerStoryFields;
 use App\Filament\Schemas\Sections\SystemPartsFields;
 use App\Models\Page;
+use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Blade;
 use Livewire\Livewire;
 use Webgoeroe\Core\Core;
+use Webgoeroe\Core\Filament\Resources\Pages\PageResource;
 use Webgoeroe\Core\Livewire\Forms\CustomFormComponent;
+use Webgoeroe\Core\Support\PageContent;
 
 function renderSection(string $view, array $content): string
 {
@@ -141,4 +145,23 @@ it('shows the system rows without a circle and closes the loop after the last ro
     $html = renderSection('system-parts', [...$content, 'loop_text' => 'En die review overtuigt je volgende klant.']);
     expect($html)->toContain('ks-loop')->toContain('En die review overtuigt je volgende klant.')
         ->and(substr_count($html, 'ks-trail-m'))->toBe(2);
+});
+
+it('opens and saves the page in the admin with every block, hints included', function () {
+    $this->actingAs(User::factory()->create());
+    Filament::setCurrentPanel('admin');
+    $page = Page::create(['title' => 'Vakmannen', 'slug' => 'vakmannen-bewerken', 'published' => false]);
+    PageContent::replaceSections($page, [
+        ['type' => 'customer_proof', 'data' => ['heading' => 'Bewijs', 'image' => '/storage/website-media/case.webp', 'quote' => 'Top.', 'name' => 'Raaminzicht']],
+        ['type' => 'customer_story', 'data' => ['heading' => 'Verhaal', 'steps' => [['time' => '10u12', 'title' => 'Sofie belt', 'screen' => 'call']]]],
+        ['type' => 'packages', 'data' => ['heading' => 'Prijs', 'packages' => [[
+            'name' => 'Het klantensysteem', 'price' => '€147', 'features' => ['Eén overzicht (CRM)'],
+            'feature_hints' => [['feature' => 'Eén overzicht (CRM)', 'hint' => 'Alles op één plek.']],
+        ]]]],
+    ]);
+
+    Livewire::test(PageResource::getPages()['edit']->getPage(), ['record' => $page->getKey()])
+        ->call('save')->assertHasNoFormErrors();
+
+    expect(PageContent::sections($page->refresh())[2]['data']['packages'][0]['feature_hints'][0]['hint'])->toBe('Alles op één plek.');
 });

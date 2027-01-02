@@ -18,7 +18,7 @@
         @if (! empty($content['quote']))
             <figure class="ks-case {{ $src ? '' : 'ks-noimg' }}" data-reveal>
                 @if ($src)
-                    <img src="{{ $src }}" alt="{{ is_array($image) ? ($image['alt'] ?? '') : '' }}" loading="lazy">
+                    <img src="{{ $src }}" alt="{{ (is_array($image) ? ($image['alt'] ?? '') : '') ?: 'Website van '.($content['name'] ?? '') }}" loading="lazy">
                 @endif
                 <div>
                     <blockquote>"{{ $content['quote'] }}"</blockquote>
