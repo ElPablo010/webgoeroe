@@ -184,6 +184,25 @@ geeft een 500.
 
 ---
 
+## Probleem en gevolg
+
+Blok `problem_consequence`: grote rijen, om en om tekst en een getekend beeld, het probleem en in het rood het gevolg.
+De beeldjes staan in `App\Support\ProblemVisual` (keuzes en standaardteksten) en `components/site/partials/problem-visual.blade.php`;
+hun teksten zijn per kaart aan te passen (één per regel, `|` voor een uur of aantal). Nieuw beeldje = op beide plekken toevoegen.
+
+---
+
+## Blokken van de vakmannenpagina
+
+Stijl in `resources/css/klantensysteem.css` (prefix `ks-`). Blokken: `problem_consequence` (rijen in het rood),
+`outcomes` (wat verandert er + paars vlak), `customer_proof` (case met quote, enkel quotes waar de klant mee akkoord is) en
+`system_parts` (rijen met stippellijntjes ertussen, optionele cirkel en slotzin `loop_text`; getekende voorbeelden in `partials/system-visual`, keuzes en onderschriften in `SystemPartsFields`),
+`customer_story` (stappen met een uur naast één gsm die meeverandert, op gsm één stap tegelijk met balkjes, pijlen en vegen; schermen in `partials/story-screen`, keuzes in `CustomerStoryFields`).
+Opties op bestaande blokken: `process_steps.layout = path`, `text_media.list_checks` (vinkjes), `zoom` op `text_media` en `cards` (klik opent de afbeelding groot, `resources/js/zoom.js`), `packages.cta_position = below`, en op `form` een eigen knoptekst
+(`submit_label`) en belregel (`call_phone`, `call_label`), gelezen via `App\Support\FormBlockTexts`. Tests: `VakmannenPageTest`.
+
+---
+
 ## Lekkencheck
 
 Het blok **Lekkencheck** (`lead_check`) zat tot core 0.27 in de core; sinds core
@@ -194,6 +213,22 @@ veldlabels, Livewire `lead-check`, haakjes voor herkomst en het Meta-serverevent
 `App\Filament\Schemas\Sections\LeadCheckFields`, views
 `components/site/sections/lead-check.blade.php` en `livewire/lead-check.blade.php`.
 Werking en campagnes: `wiki/lekkencheck-werking.md` en `wiki/lekkencheck.md` van het project.
+
+---
+
+## Bestellen en betalen via een formulier
+
+Sinds core 0.142 zit dit in de core (Website → Formulieren: veld "Diensten", tabs Betaling en Agenda); het vroegere
+eigen blok `package_order` is weg. Prijs, abonnement, factuur, mails en "gewonnen" doet de core. Hier enkel het ontwerp,
+in `resources/views/livewire/forms`: `partials/custom-form-flow` (terugkeer van de betaling, gesprek vooraf, agenda erna;
+volgt de core-partials `flow` en `cart`, dus nakijken bij een core-update), `partials/custom-form-cart` en `fields/services`.
+
+- **Winkelmandje** links bij de layout "Onder de tekst" (blok wordt breder), anders boven de velden.
+- **Knoppen elders**: het blok Pakketten stuurt `form-order` (Start nu) en `form-talk` (gesprek vooraf openen). Een dienst
+  vooraf kiezen: `core-form-preset` met de sleutel van het veld, of `?dienst=naam`.
+- **Algemene voorwaarden**: een verplicht veld "Meerkeuze" met één keuze; een link schrijf je als `[algemene voorwaarden](/pagina)`.
+- **Prijzen** staan op twee plekken: bij de dienst (Verkoop → Diensten) en op de prijskaarten. Houd ze gelijk.
+- Tests: `tests/Feature/FormOrderTest.php`.
 
 ---
 

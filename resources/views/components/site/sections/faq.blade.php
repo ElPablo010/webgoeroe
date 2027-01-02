@@ -56,7 +56,7 @@
                         x-collapse.duration.300ms
                     >
                         <div class="px-5 pb-5">
-                            <div class="prose max-w-none prose-p:leading-relaxed prose-p:text-slate-600">{!! $item['answer'] ?? '' !!}</div>
+                            <div class="prose max-w-none prose-p:leading-relaxed prose-p:text-slate-600 [&>:first-child]:mt-0 [&>:last-child]:mb-0">{!! $item['answer'] ?? '' !!}</div>
                         </div>
                     </div>
                 </div>

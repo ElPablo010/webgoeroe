@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Webgoeroe\Core\Filament\Schemas\Components\PageLinkField;
 use Webgoeroe\Core\Filament\Schemas\Sections\HeadingFields;
 use Webgoeroe\Core\Filament\Schemas\Sections\RepeaterToggleStyle;
+use Webgoeroe\Core\Support\FormAgenda;
 
 /**
  * Pakketten: prijskaarten naast elkaar, één uitgelicht, met een link naar de
@@ -24,7 +25,17 @@ class PackagesFields
     {
         return [
             ...HeadingFields::make(),
-            TextInput::make('cta_label')->label('Linktekst naast de titel (optioneel)')->maxLength(60),
+            TextInput::make('cta_label')->label('Knop- of linktekst (optioneel)')->maxLength(60),
+            Select::make('cta_position')
+                ->label('Plaats van de knop')
+                ->options(['side' => 'Als link naast de titel', 'below' => 'Als knop onder de kaarten'])
+                ->default('side'),
+            TextInput::make('cta_note')->label('Tekst onder de knop (optioneel)')->helperText('Enkel bij een knop onder de kaarten.')->maxLength(120),
+            TextInput::make('talk_label')
+                ->label('Tweede knop: gesprek vooraf (optioneel)')
+                ->placeholder(FormAgenda::TALK_LABEL)
+                ->helperText('Enkel bij een knop onder de kaarten. Opent het gesprek vooraf van het formulier op dezelfde pagina (Formulieren, tabblad Agenda).')
+                ->maxLength(60),
             PageLinkField::make(required: false),
             TextInput::make('choose_field')
                 ->label('Knop "Kies …" op elke kaart (optioneel)')
@@ -42,6 +53,7 @@ class PackagesFields
                         TextInput::make('price')->label('Prijs')->placeholder('€47')->maxLength(20),
                         TextInput::make('period')->label('Achter de prijs')->placeholder('/maand')->maxLength(20),
                     ]),
+                    TextInput::make('subtitle')->label('Kleine regel onder de naam (optioneel)')->placeholder('WebGoeroe Groei')->maxLength(60),
                     Grid::make(['default' => 1, 'md' => 2])->schema([
                         TextInput::make('note')->label('Regel onder de prijs')->placeholder('Website €2.500')->maxLength(60),
                         Toggle::make('note_positive')->label('Regel in het groen (bv. "Website gratis")'),

@@ -40,7 +40,7 @@
                 @endif
             @endif
             @if (! empty($content['intro']))
-                <div class="prose prose-lg mt-5 max-w-none prose-p:leading-relaxed prose-p:text-slate-600">{!! $content['intro'] !!}</div>
+                <div class="prose prose-lg mt-5 max-w-none prose-p:leading-relaxed prose-p:text-slate-600{{ ! empty($content['list_checks']) ? ' ks-checks' : '' }}">{!! $content['intro'] !!}</div>
             @endif
             @if (! empty($ctas))
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -102,6 +102,9 @@
                         loading="lazy"
                     >
                 </picture>
+                @if (! empty($content['zoom']))
+                    <x-site.partials.zoom-button :src="$mediaSrc" :alt="$content['media']['alt'] ?? ''" />
+                @endif
             @else
                 <div class="aspect-video w-full rounded-2xl bg-slate-100"></div>
             @endif

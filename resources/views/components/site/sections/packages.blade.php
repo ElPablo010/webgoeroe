@@ -5,13 +5,14 @@
     $isFirst = $content['is_first'] ?? false;
     $packages = array_values(array_filter($content['packages'] ?? [], fn ($p) => ! empty($p['name'])));
     $href = \Webgoeroe\Core\Support\Url::resolveCtaHref($content, '');
+    $below = ($content['cta_position'] ?? null) === 'below';
     $cols = match (count($packages)) { 1 => '', 2 => 'md:grid-cols-2', 4 => 'sm:grid-cols-2 xl:grid-cols-4', default => 'md:grid-cols-3' };
 @endphp
 
 <x-site.sections.wrapper :content="$content" class="{{ $bg }}">
     <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
-        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div class="max-w-2xl">
+        <div class="flex flex-col justify-between gap-4 {{ $below ? 'text-center' : 'md:flex-row md:items-end' }}">
+            <div class="{{ $below ? 'mx-auto max-w-3xl text-balance' : 'max-w-2xl' }}">
                 @if (! empty($content['eyebrow']))
                     <x-core::eyebrow :content="$content" class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-600" />
                 @endif
@@ -26,7 +27,7 @@
                     <div class="prose prose-lg mt-4 prose-p:leading-relaxed prose-p:text-slate-600">{!! $content['intro'] !!}</div>
                 @endif
             </div>
-            @if (! empty($content['cta_label']) && $href !== '')
+            @if (! $below && ! empty($content['cta_label']) && $href !== '')
                 <a href="{{ $href }}" class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-primary-700 hover:text-primary-900">{{ $content['cta_label'] }} <x-lucide-arrow-right class="h-4 w-4" /></a>
             @endif
         </div>
@@ -39,6 +40,9 @@
                         <span class="absolute -top-3 left-8 rounded-full bg-primary-600 px-3 py-1 text-xs font-bold text-white">{{ $p['badge'] }}</span>
                     @endif
                     <h3 class="text-lg font-bold {{ $hl ? 'text-primary-700' : 'text-slate-900' }}">{{ $p['name'] }}</h3>
+                    @if (! empty($p['subtitle']))
+                        <p class="mt-0.5 text-sm font-medium text-slate-500">{{ $p['subtitle'] }}</p>
+                    @endif
                     @if (! empty($p['price']))
                         <p class="mt-3 text-4xl font-extrabold tracking-tight text-slate-900">{{ $p['price'] }}@if (! empty($p['period']))<span class="text-base font-medium text-slate-500"> {{ $p['period'] }}</span>@endif</p>
                     @endif
@@ -76,8 +80,17 @@
                 </article>
             @endforeach
         </div>
+        @if ($below && ! empty($content['cta_label']) && $href !== '')
+            <div class="mt-12 text-center">
+                <a href="{{ $href }}" class="inline-flex cursor-pointer items-center justify-center rounded-full bg-primary-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700" onclick="window.dispatchEvent(new Event('form-order'))">{{ $content['cta_label'] }}</a>
+                @if (! empty($content['talk_label']))
+                    <p class="mt-4"><a href="{{ $href }}" onclick="window.dispatchEvent(new Event('form-talk'))" class="cursor-pointer text-[15px] font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900">{{ $content['talk_label'] }}</a></p>
+                @endif
+                @if (! empty($content['cta_note']))<p class="mt-3.5 text-[15px] text-slate-600">{{ $content['cta_note'] }}</p>@endif
+            </div>
+        @endif
         @if (! empty($content['footnote']))
-            <p class="mt-6 text-center text-sm text-slate-500">{{ $content['footnote'] }}</p>
+            <p class="{{ $below ? 'mt-1' : 'mt-6' }} text-center text-sm text-slate-500">{{ $content['footnote'] }}</p>
         @endif
     </div>
 </x-site.sections.wrapper>

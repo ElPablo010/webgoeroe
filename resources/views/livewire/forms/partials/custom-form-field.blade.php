@@ -10,30 +10,39 @@
     // Hangt een ander veld van dit antwoord af (voorwaarde), dan meteen bijwerken (core 0.69).
     $live = collect($fields ?? [])->contains(fn ($other) => ($other['show_if']['field'] ?? null) === $field['key']);
     $wire = $live ? 'wire:model.live' : 'wire:model';
+    // Met een btw-nummer is de bedrijfsnaam verplicht: dan verschijnt ook het sterretje (core 0.142).
+    $vatKey = ($field['target'] ?? null) === 'company' && ! $field['required']
+        ? (collect($fields ?? [])->firstWhere('target', 'vat_number')['key'] ?? null)
+        : null;
 @endphp
 <div wire:key="field-{{ $id }}-{{ $field['key'] }}-{{ $context }}" class="{{ $field['width'] === 'half' ? '' : 'sm:col-span-2' }}">
     @if ($custom && $custom::ownsLabel())
         @include($custom::view(), ['field' => $field, 'model' => $model, 'inputId' => $inputId, 'classes' => $input, 'context' => $context, 'live' => $live, 'formId' => $id, 'formFields' => $fields ?? [], 'formAnswers' => (array) ($answers[$id] ?? [])])
     @elseif ($field['type'] === 'checkboxes')
         <p class="mb-1.5 block text-sm font-semibold text-slate-800">
-            {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
+            {{ $field['label'] }} @if ($field['required'])<x-core::required class="text-rose-600" />@elseif ($vatKey)<x-core::required class="text-rose-600" x-show="String($wire.answers[{{ $id }}]?.['{{ $vatKey }}'] ?? '').trim() !== ''" x-cloak />@endif
         </p>
-        <div class="grid gap-2 sm:grid-cols-2">
+        <div class="grid gap-2 {{ count($field['options']) > 1 ? 'sm:grid-cols-2' : '' }}">
             @foreach ($field['options'] as $option)
-                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
-                    <input type="checkbox" value="{{ $option }}" {!! $wire !!}="{{ $model }}" class="h-4 w-4 rounded border-slate-300 bg-white text-primary-600 focus:ring-primary-200">
-                    {{ $option }}
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                    <input type="checkbox" value="{{ $option }}" {!! $wire !!}="{{ $model }}" class="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 bg-white text-primary-600 focus:ring-primary-200">
+                    @if (str_contains((string) $option, ']('))
+                        {{-- Een link in de keuze als [tekst](/pagina), bv. bij de algemene voorwaarden. Opent in een nieuw tabblad. --}}
+                        <span class="[&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_a]:underline-offset-2">{!! str_replace('<a ', '<a target="_blank" rel="noopener" ', str($option)->inlineMarkdown(['html_input' => 'escape', 'allow_unsafe_links' => false])) !!}</span>
+                    @else
+                        {{ $option }}
+                    @endif
                 </label>
             @endforeach
         </div>
     @else
         @if ($custom && $custom::hasOptions() && ! $custom::ownsLabel())
             <p class="mb-1.5 block text-sm font-semibold text-slate-800">
-                {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
+                {{ $field['label'] }} @if ($field['required'])<x-core::required class="text-rose-600" />@elseif ($vatKey)<x-core::required class="text-rose-600" x-show="String($wire.answers[{{ $id }}]?.['{{ $vatKey }}'] ?? '').trim() !== ''" x-cloak />@endif
             </p>
         @else
             <label for="{{ $inputId }}" class="mb-1.5 block text-sm font-semibold text-slate-800">
-                {{ $field['label'] }} @if ($field['required'])<span class="text-rose-600">*</span>@endif
+                {{ $field['label'] }} @if ($field['required'])<x-core::required class="text-rose-600" />@elseif ($vatKey)<x-core::required class="text-rose-600" x-show="String($wire.answers[{{ $id }}]?.['{{ $vatKey }}'] ?? '').trim() !== ''" x-cloak />@endif
             </label>
         @endif
 
